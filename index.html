@@ -2970,7 +2970,7 @@ var RAWURL='https://raw.githubusercontent.com/food7651-source/ai-team/data/list.
 function getJ(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 function editing(){var a=document.activeElement;return a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)}
 function loadPrices(){return Promise.all([getJ('list.json'),getJ(RAWURL+'?t='+Math.floor(Date.now()/120000))]).then(function(r){var d=r[0],e=r[1];if(e&&e.items&&(!d||!d.items||String(e.updated)>String(d.updated)))d=e;
- if(!d||!d.items){showSrc();return}PL.items=d.items;PL.src=d.src||{};PL.updated=d.updated||'';PL.idx=d.idx||[];PL.map={};d.items.forEach(function(i){PL.map[i[0]]=i});
+ if(!d||!d.items){showSrc();return}PL.items=d.items;PL.src=d.src||{};PL.updated=d.updated||'';PL.idx=d.idx||[];PL.ext=d.ext||{};PL.map={};d.items.forEach(function(i){PL.map[i[0]]=i});
  Object.keys(LIVE).forEach(function(k){var m=PL.map[k];if(m){m[4]=LIVE[k][0];m[5]=LIVE[k][1]}});showSrc();renderTick();if(RAW.length&&!editing())setHold()})}
 /* 상단 시세 띠: 코인은 업비트 실시간, 지수는 5분마다 */
 var LIVE={},SPK={},TKC=[['BTC','비트코인'],['ETH','이더리움']];
@@ -3047,7 +3047,7 @@ function myDetail(h){var a=myS(h),tot=HOLD.reduce(function(x,y){return x+y.value
 function card2(h){var c=el('div','hc'+(OPEN[h.id]?' open':''));var top=el('div','top');var nm=el('div','nm');nm.appendChild(flagOf(h));var t=el('div');t.appendChild(el('b',null,h.name));
  t.appendChild(el('small',null,[h.code,h.market||(h.cur==='USD'?'미국':h.group==='현금'?'':'한국'),h.account].filter(Boolean).join(' · ')));nm.appendChild(t);top.appendChild(nm);
  var pr=el('div','pr'),l=el('div'),r=el('div','r');
- if(h.qty>0){l.appendChild(el('i',null,h.live?'현재가 ('+(h.cur==='USD'?'미국':'국내')+' 최근 가격)':'현재가 (직접 입력)'));var pb=el('b',null,h.price>0?fP(h.price,h.cur):'-');pb.className=h.chg>0?'up':h.chg<0?'dn':'';l.appendChild(pb);if(h.live){var cs=el('div',h.chg>0?'up':h.chg<0?'dn':'',pct(h.chg));cs.style.fontSize='14px';l.appendChild(cs)}}
+ if(h.qty>0){l.appendChild(el('i',null,h.live?'현재가 ('+(h.cur==='USD'?'미국':'국내')+' 최근 가격)':'현재가 (직접 입력)'));var pb=el('b',null,h.price>0?fP(h.price,h.cur):'-');pb.className=h.chg>0?'up':h.chg<0?'dn':'';l.appendChild(pb);if(h.live){var cs=el('div',h.chg>0?'up':h.chg<0?'dn':'',pct(h.chg));cs.style.fontSize='14px';l.appendChild(cs)}var xo=(PL.ext||{})[h.code];if(xo&&h.live){var xs=el('div',xo[2]>0?'up':xo[2]<0?'dn':'',xo[0]+' '+fP(xo[1],h.cur)+' '+pct(xo[2])+(xo[3]?' · '+xo[3]:''));xs.style.cssText='font-size:12px;margin-top:2px';l.appendChild(xs)}}
  else{l.appendChild(el('i',null,h.group));l.appendChild(el('b',null,'현금성'))}
  r.appendChild(el('i',null,'평가금액'));r.appendChild(el('b',null,sW(h.value)));if(h.cost>0){var tr=(h.value-h.cost)/h.cost*100,ts=el('div',tr>0?'up':tr<0?'dn':'',(h.value-h.cost>=0?'+':'')+sW(h.value-h.cost)+' ('+pct(tr)+')');ts.style.fontSize='14px';r.appendChild(ts)}
  pr.appendChild(l);pr.appendChild(r);top.appendChild(pr);c.appendChild(top);

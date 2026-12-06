@@ -66,6 +66,32 @@ def fnum(v):
 
 
 US_LIVE = {}
+EXT = {}
+
+
+def over(r, code, reg):
+    """프리장·애프터장·NXT 시간외 가격 (정규장 종가 대비 등락)"""
+    if str(r.get("marketStatus") or "").upper() == "OPEN":
+        return  # 정규장 중에는 정규장 가격만
+    o = r.get("overMarketPriceInfo") or {}
+    px = fnum(o.get("overPrice"))
+    if not px or not reg:
+        return
+    ty, st = str(o.get("tradingSessionType") or "").upper(), str(o.get("overMarketStatus") or "").upper()
+    if "PRE" in ty:
+        lab = "프리장"
+    elif "AFTER" in ty:
+        lab = "애프터장"
+    elif st == "OPEN":
+        lab = "시간외"
+    elif abs(px / reg - 1) > 1e-6:
+        lab = "시간외 마감"
+    else:
+        return
+    if st and st != "OPEN" and lab in ("프리장", "애프터장"):
+        lab += " 마감"
+    t = str(o.get("localTradedAt") or "")[11:16]
+    EXT[code] = [lab, px, round((px / reg - 1) * 100, 2), t]
 
 
 def naver_us_names():
@@ -87,6 +113,7 @@ def naver_us_names():
                 px, ch = fnum(r.get("closePrice")), fnum(r.get("fluctuationsRatio"))
                 if sym and px and px > 0:
                     US_LIVE[sym.upper()] = (px, ch or 0.0)
+                    over(r, sym.upper(), px)
     return names
 
 
@@ -107,17 +134,18 @@ def kr_live():
                 px, ch = fnum(r.get("closePrice")), fnum(r.get("fluctuationsRatio"))
                 if code and px and px > 0:
                     live[code] = (px, ch or 0.0)
+                    over(r, code, px)
     return live
 
 
-IDX = [("^KS11", "코스피"), ("^KQ11", "코스닥"), ("^IXIC", "나스닥"), ("^GSPC", "S&P500"), ("KRW=X", "원/달러"), ("GC=F", "금 (온스)")]
+IDX = [("^KS11", "코스피"), ("^KQ11", "코스닥"), ("^IXIC", "나스닥"), ("^GSPC", "S&P500"), ("NQ=F", "나스닥 선물"), ("KRW=X", "원/달러"), ("GC=F", "금 (온스)")]
 
 
 def indices():
     out = []
     for sym, name in IDX:
         try:
-            j = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=5m", headers=UA, timeout=20).json()
+            j = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=5m&includePrePost=true", headers=UA, timeout=20).json()
             res = j["chart"]["result"][0]
             meta = res["meta"]
             px = float(meta["regularMarketPrice"])
@@ -327,6 +355,8 @@ def main():
     out = {"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": src, "items": items}
     idx = indices()
     out["idx"] = idx if len(idx) >= 3 else old.get("idx", idx)
+    out["ext"] = EXT
+    print("ext", len(EXT))
     print("idx", len(idx))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
