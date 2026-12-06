@@ -83,7 +83,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
 .mform{display:grid;gap:10px}.mform label{display:grid;gap:4px;font-size:13px;font-weight:600}.mform input,.mform select{font:400 15px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}.pbtn{flex:1;border:0;border-radius:10px;padding:10px;background:var(--ink);color:var(--bg);font:600 14px "IBM Plex Sans KR",sans-serif}.hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.hrow .nm{flex:1;min-width:0}.hrow .nm small{display:block;color:var(--muted);font-size:12px}.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 8px;font:13px "IBM Plex Sans KR",sans-serif}.up{color:var(--coral)}.dn{color:var(--col)}
 .gh{font:400 18px Jua,'IBM Plex Sans KR',sans-serif;margin:18px 2px 6px}.warn{background:var(--surface);border:1px solid var(--coral);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
 .fd{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}.fd i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}.fd .w{background:var(--coral)}.fd .o{background:var(--ok)}.fd .n{background:var(--col)}
-.sug{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);max-height:260px;overflow:auto;display:none;font-weight:400}.sug.on{display:block}.sug button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:9px 10px;font:14px "IBM Plex Sans KR",sans-serif}.sug button small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.sug{background:var(--surface);border:1px solid var(--line);border-radius:10px;max-height:300px;overflow:auto;display:none;margin-top:-4px}.sug.on{display:block}.sug button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:9px 10px;font:14px "IBM Plex Sans KR",sans-serif}.sug button small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sh{font:600 14px "IBM Plex Sans KR",sans-serif;margin:12px 0 4px}.ul{margin:4px 0;padding-left:18px;color:var(--muted)}.ul li{margin:3px 0}
 .detail{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.detail.on{display:flex}
 .dtop{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}.dtop h2{font-size:20px}.dtop small{color:var(--muted);font-size:12px}
@@ -142,12 +143,19 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
     <div class="card"><h2>계좌별</h2><div id="m-acc"><p>등록한 자산이 없어요.</p></div></div>
     <div class="card"><h2 id="m-ftitle">자산 추가</h2>
       <form id="m-form" class="mform">
-        <label style="position:relative">이름 (검색)<input name="name" required maxlength="60" autocomplete="off" placeholder="종목·ETF·코인 이름이나 티커" role="combobox" aria-autocomplete="list" aria-controls="m-sug" aria-expanded="false"><div id="m-sug" class="sug" role="listbox"></div></label>
-        <label>계좌<select name="account"><option>일반</option><option>퇴직연금</option><option>연금저축</option><option>ISA</option><option>예금·현금</option></select></label>
-        <label>자산 종류<select name="group"><option>국내주식</option><option>미국주식</option><option>채권</option><option>금</option><option>코인</option><option>현금</option></select></label>
-        <p style="font-size:12px;margin:0">ETF는 담고 있는 자산 기준으로 고르세요. 예: 미국S&amp;P500 ETF는 미국주식</p>
-        <label>평가금액(원)<input name="value" required inputmode="numeric" placeholder="지금 가치"></label>
-        <label>매입금액(원, 선택)<input name="cost" inputmode="numeric" placeholder="산 금액"></label>
+        <label>종목 검색<input name="name" required maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="이름이나 티커 (예: 삼성, nvda, 배당)" aria-controls="m-sug"></label>
+        <div id="m-sug" class="sug" role="listbox" aria-label="검색 결과"></div>
+        <div class="two"><label>계좌<select name="account"><option>일반</option><option>퇴직연금</option><option>연금저축</option><option>ISA</option><option>예금·현금</option></select></label>
+        <label>자산 종류<select name="group"><option>국내주식</option><option>미국주식</option><option>채권</option><option>금</option><option>코인</option><option>현금</option></select></label></div>
+        <p style="font-size:12px;margin:0">ETF는 담고 있는 자산 기준이에요. 검색해서 고르면 자동으로 맞춰져요.</p>
+        <div class="two"><label>통화<select name="cur"><option value="KRW">원</option><option value="USD">달러</option></select></label>
+        <label>수량<input name="qty" inputmode="decimal" placeholder="예: 10"></label></div>
+        <div class="two"><label>평균 매입가<input name="avg" inputmode="decimal" placeholder="1주당 산 가격"></label>
+        <label>현재가<input name="price" inputmode="decimal" placeholder="지금 1주 가격"></label></div>
+        <p id="m-calc" style="font-size:13px;margin:0;color:var(--ink)"></p>
+        <details id="m-amt"><summary style="font-size:13px;cursor:pointer">수량 없이 금액으로 입력 (예금·현금 등)</summary>
+          <div class="two" style="margin-top:8px"><label>평가금액(원)<input name="value" inputmode="numeric" placeholder="지금 가치"></label>
+          <label>매입금액(원)<input name="cost" inputmode="numeric" placeholder="넣은 돈"></label></div></details>
         <div style="display:flex;gap:8px"><button type="submit" class="pbtn" id="m-save">추가</button><button type="button" class="close" id="m-cancel" style="display:none;margin:0">취소</button></div>
         <p id="m-err" style="color:var(--coral);margin:0"></p>
       </form></div>
@@ -2208,7 +2216,10 @@ var AIP={};ALLOC.forEach(function(a){AIP[a[0]]=a[1]});
 var HOLD=[],DB=null,LOCAL=false,EDIT=null,BUSY=false,LSK='aiteam.holdings';
 function lsGet(){try{var a=JSON.parse(localStorage.getItem(LSK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function lsSet(a){try{localStorage.setItem(LSK,JSON.stringify(a));return true}catch(e){return false}}
-function clean(x){return {id:String(x.id||('h'+Date.now()+Math.floor(Math.random()*1e4))),name:String(x.name||'').slice(0,60),account:String(x.account||'일반'),group:GROUPS.indexOf(x.group)>=0?x.group:'현금',value:Number(x.value)||0,cost:Number(x.cost)||0}}
+function fxRate(){var h=(R.hist||{}).USDKRW,p=h&&h.pts&&h.pts[h.pts.length-1];return p&&+p[1]>0?+p[1]:1320}
+function clean(x){var q=Number(x.qty)||0,a=Number(x.avg)||0,pr=Number(x.price)||0,cur=x.cur==='USD'?'USD':'KRW',k=cur==='USD'?fxRate():1,v=Number(x.value)||0,c=Number(x.cost)||0;
+ if(q>0&&a>0){c=q*a*k;v=pr>0?q*pr*k:(v||c)}
+ return {id:String(x.id||('h'+Date.now()+Math.floor(Math.random()*1e4))),name:String(x.name||'').slice(0,60),account:String(x.account||'일반'),group:GROUPS.indexOf(x.group)>=0?x.group:'현금',qty:q,avg:a,price:pr,cur:cur,mv:Number(x.value)||0,mc:Number(x.cost)||0,value:v,cost:c}}
 function loadLocal(){HOLD=lsGet().map(clean);$('m-state').textContent=HOLD.length?'보유 '+HOLD.length+'개 · 평가금액은 직접 입력한 값이에요':'아직 등록한 자산이 없어요. 아래에서 추가하세요.';renderMine()}
 function saveHold(id,d){
  if(DB){return (id?DB.collection('holdings').doc(id):DB.collection('holdings').doc()).set(d)}
@@ -2234,13 +2245,13 @@ function renderMine(){
  var ba={};HOLD.forEach(function(h){var a=ba[h.account]||(ba[h.account]={v:0,c:0,hasC:true});a.v+=h.value||0;if(h.cost>0)a.c+=h.cost;else a.hasC=false});
  Object.keys(ba).forEach(function(k){var a=ba[k];var r=el('div','row');var n=el('span',null,k);n.style.flex='1';r.appendChild(n);var t=won(a.v);if(a.hasC&&a.c>0){var pr=(a.v-a.c)/a.c*100;t+=' ('+(pr>=0?'+':'')+pr.toFixed(1)+'%)'}r.appendChild(el('b',null,t));acc.appendChild(r)});
  HOLD.slice().sort(function(a,b){return (b.value||0)-(a.value||0)}).forEach(function(h){
-  var r=el('div','hrow');var n=el('div','nm');n.appendChild(document.createTextNode(h.name));n.appendChild(el('small',null,h.account+' · '+h.group));r.appendChild(n);
-  var v=el('div');v.style.textAlign='right';v.appendChild(el('div',null,won(h.value)));if(h.cost>0){var pr=(h.value-h.cost)/h.cost*100;var s2=el('small',pr>=0?'up':'dn',(pr>=0?'+':'')+pr.toFixed(1)+'%');s2.style.fontSize='12px';v.appendChild(s2)}r.appendChild(v);
+  var r=el('div','hrow');var n=el('div','nm');n.appendChild(document.createTextNode(h.name));n.appendChild(el('small',null,h.account+' · '+h.group));if(h.qty>0){var u=h.cur==='USD'?'$':'',w=h.cur==='USD'?'':'원',f2=function(x){return u+(+x).toLocaleString('ko-KR',{maximumFractionDigits:2})+w};n.appendChild(el('small',null,h.qty.toLocaleString('ko-KR')+'주 · 평단 '+f2(h.avg)+(h.price>0?' → 현재 '+f2(h.price):' · 현재가 미입력')))}r.appendChild(n);
+  var v=el('div');v.style.textAlign='right';v.appendChild(el('div',null,won(h.value)));if(h.cost>0){var pl=h.value-h.cost,pr=pl/h.cost*100;var s2=el('small',pr>=0?'up':'dn',(pl>=0?'+':'')+won(pl)+' ('+(pr>=0?'+':'')+pr.toFixed(1)+'%)');s2.style.fontSize='12px';s2.style.display='block';v.appendChild(s2)}r.appendChild(v);
   if(DB||LOCAL){var eb=el('button','mini','수정');eb.type='button';eb.onclick=function(){startEdit(h)};r.appendChild(eb);var db2=el('button','mini','삭제');db2.type='button';db2.onclick=function(){if(confirm(h.name+' 을(를) 삭제할까요?'))delHold(h.id).catch(function(e){$('m-err').textContent='삭제하지 못했어요 ('+e.code+')'})};r.appendChild(db2)}
   list.appendChild(r)});
 }
-function startEdit(h){EDIT=h.id;var f=$('m-form');f.name.value=h.name;f.account.value=h.account;f.group.value=h.group;f.value.value=h.value;f.cost.value=h.cost||'';$('m-ftitle').textContent='자산 수정';$('m-save').textContent='저장';$('m-cancel').style.display='';f.scrollIntoView({behavior:'smooth'})}
-function resetForm(){EDIT=null;$('m-form').reset();$('m-ftitle').textContent='자산 추가';$('m-save').textContent='추가';$('m-cancel').style.display='none';$('m-err').textContent=''}
+function startEdit(h){EDIT=h.id;var f=$('m-form');f.name.value=h.name;f.account.value=h.account;f.group.value=h.group;f.cur.value=h.cur||'KRW';f.qty.value=h.qty||'';f.avg.value=h.avg||'';f.price.value=h.price||'';f.value.value=h.qty?'':(h.mv||h.value||'');f.cost.value=h.qty?'':(h.mc||h.cost||'');$('m-amt').open=!h.qty;calcHint();$('m-ftitle').textContent='자산 수정';$('m-save').textContent='저장';$('m-cancel').style.display='';f.scrollIntoView({behavior:'smooth'})}
+function resetForm(){EDIT=null;$('m-form').reset();$('m-calc').textContent='';$('m-ftitle').textContent='자산 추가';$('m-save').textContent='추가';$('m-cancel').style.display='none';$('m-err').textContent=''}
 
 function pctOf(t){var m=String(t||'').match(/(\d+(?:\.\d+)?)\s*%/);return m?parseFloat(m[1]):null}
 function normName(t){return String(t||'').replace(/\(.*?\)/g,'').replace(/\s+/g,'').toLowerCase()}
@@ -2280,28 +2291,32 @@ var BUILTIN=[['삼성전자','국내주식'],['SK하이닉스','국내주식'],[
 ['VOO','미국주식'],['SPY','미국주식'],['QQQ','미국주식'],['TLT','채권'],['GLD','금'],
 ['예금','현금'],['CMA','현금'],['파킹통장','현금']];
 function typeGroup(t){t=String(t||'');if(/채권|국채/.test(t))return '채권';if(/금$|^금/.test(t))return '금';if(/현금|MMF|머니/.test(t))return '현금';if(/국내/.test(t))return '국내주식';return '미국주식'}
-function sugList(){var L=[],seen={};function add(n,g,k){var key=normName(n);if(!key||seen[key])return;seen[key]=1;L.push({n:n,g:g,k:k})}
- (R.stocks||[]).forEach(function(s){add(s.name,s.region==='코인'?'코인':s.region==='국내'?'국내주식':'미국주식',s.region==='코인'?'코인':s.region==='국내'?'국내 종목':'해외 종목')});
- (R.etfs||[]).forEach(function(e){add(e.name,typeGroup(e.type),'ETF · '+e.type)});
- BUILTIN.forEach(function(b){add(b[0],b[1],b[1])});
+function sugList(){var L=[],seen={};function add(n,g,k,c){var key=normName(n);if(!key||seen[key])return;seen[key]=1;L.push({n:n,g:g,k:k,c:c})}
+ (R.etfs||[]).forEach(function(e){add(e.name,typeGroup(e.type),'ETF · '+e.type,e.market==='미국 상장'?'USD':'KRW')});
+ (R.stocks||[]).forEach(function(s){add(s.name,s.region==='코인'?'코인':s.region==='국내'?'국내주식':'미국주식',s.region==='코인'?'코인':s.region==='국내'?'국내 종목':'해외 종목',s.region==='국내'?'KRW':'USD')});
+ BUILTIN.forEach(function(b){var us=/\([A-Z.]+\)/.test(b[0])||/^[A-Z]{2,5}$/.test(b[0]);add(b[0],b[1],b[1],us?'USD':'KRW')});
  return L}
 var SUG=null;
+function pickSug(x){var f=$('m-form');f.name.value=x.n;f.group.value=x.g;f.cur.value=x.c||'KRW';if(x.g==='현금'){$('m-amt').open=true}$('m-sug').style.display='none';calcHint();(x.g==='현금'?f.value:f.qty).focus()}
 function showSug(){var inp=$('m-form').name,box=$('m-sug'),q=normName(inp.value);SUG=SUG||sugList();box.textContent='';
- if(!q){box.classList.remove('on');inp.setAttribute('aria-expanded','false');return}
- var hit=SUG.filter(function(x){var n=normName(x.n),tk=(x.n.match(/\(([A-Z.]+)\)/)||[])[1];return n.indexOf(q)>=0||(tk&&tk.toLowerCase().indexOf(q)===0)}).slice(0,8);
- if(!hit.length){box.classList.remove('on');inp.setAttribute('aria-expanded','false');return}
- hit.forEach(function(x){var b=el('button');b.type='button';b.setAttribute('role','option');b.appendChild(el('span',null,x.n));b.appendChild(el('small',null,x.k));
-  b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){inp.value=x.n;$('m-form').group.value=x.g;box.classList.remove('on');inp.setAttribute('aria-expanded','false');$('m-form').value.focus()};box.appendChild(b)});
- box.classList.add('on');inp.setAttribute('aria-expanded','true')}
-$('m-form').name.addEventListener('input',showSug);
-$('m-form').name.addEventListener('focus',showSug);
-$('m-form').name.addEventListener('blur',function(){setTimeout(function(){$('m-sug').classList.remove('on')},150)});
+ var hit=q?SUG.filter(function(x){var n=normName(x.n),tk=(x.n.match(/\(([A-Z.]+)\)/)||[])[1]||(/^[A-Z.]{2,6}$/.test(x.n)?x.n:'');return n.indexOf(q)>=0||(tk&&tk.toLowerCase().indexOf(q)===0)}):SUG.slice(0,8);
+ hit=hit.slice(0,10);
+ if(!hit.length){var no=el('p',null,'목록에 없어요. 이름을 그대로 입력하고 자산 종류를 직접 고르세요.');no.style.cssText='margin:8px 10px;font-size:13px';box.appendChild(no);box.style.display='block';return}
+ if(!q){var hd=el('p',null,'자주 찾는 종목');hd.style.cssText='margin:6px 10px 2px;font-size:12px;color:var(--muted)';box.appendChild(hd)}
+ hit.forEach(function(x){var b=el('button');b.type='button';b.setAttribute('role','option');b.appendChild(el('span',null,x.n));b.appendChild(el('small',null,x.k));b.onclick=function(){pickSug(x)};box.appendChild(b)});
+ box.style.display='block'}
+['input','keyup','compositionend','focus'].forEach(function(ev){$('m-form').name.addEventListener(ev,showSug)});
+document.addEventListener('click',function(e){if(!e.target.closest('#m-sug')&&e.target!==$('m-form').name)$('m-sug').style.display='none'});
+function calcHint(){var f=$('m-form'),q=num(f.qty.value),a=num(f.avg.value),pr=num(f.price.value),k=f.cur.value==='USD'?fxRate():1,t='';
+ if(q>0&&a>0){var c=q*a*k;t='매입금액 '+won(c);if(pr>0){var v=q*pr*k,pl=v-c;t+=' → 평가금액 '+won(v)+' · 손익 '+(pl>=0?'+':'')+won(pl)+' ('+(pl>=0?'+':'')+(pl/c*100).toFixed(1)+'%)'}else t+=' · 현재가를 넣으면 손익이 계산돼요';if(k!==1)t+=' (환율 '+k.toLocaleString('ko-KR')+'원 적용)'}
+ $('m-calc').textContent=t}
+['qty','avg','price','cur'].forEach(function(n){$('m-form')[n].addEventListener('input',calcHint);$('m-form')[n].addEventListener('change',calcHint)});
 $('m-cancel').onclick=resetForm;
 $('m-form').addEventListener('submit',function(e){
- e.preventDefault();if((!DB&&!LOCAL)||BUSY)return;var f=e.target;var val=num(f.value.value),cost=num(f.cost.value);
+ e.preventDefault();if((!DB&&!LOCAL)||BUSY)return;var f=e.target;var val=num(f.value.value),cost=num(f.cost.value),q=num(f.qty.value),a=num(f.avg.value),pr=num(f.price.value);
  if(!f.name.value.trim()){$('m-err').textContent='이름을 입력하세요';return}
- if(!(val>=0)){$('m-err').textContent='평가금액을 숫자로 입력하세요';return}
- var d={name:f.name.value.trim(),account:f.account.value,group:f.group.value,value:val,cost:cost>0?cost:0,updated:new Date().toISOString()};
+ var hasQ=q>0&&a>0;if(!hasQ&&!(val>0)){$('m-err').textContent='수량과 평균 매입가를 넣거나, 금액으로 입력을 열어 평가금액을 넣으세요';return}
+ var d={name:f.name.value.trim(),account:f.account.value,group:f.group.value,cur:f.cur.value,qty:hasQ?q:0,avg:hasQ?a:0,price:hasQ&&pr>0?pr:0,value:hasQ?0:val,cost:hasQ?0:(cost>0?cost:0),updated:new Date().toISOString()};
  BUSY=true;$('m-save').disabled=true;
  saveHold(EDIT,d).then(resetForm,function(er){$('m-err').textContent=er.code==='invalid_argument'?'저장 권한이 없어요':'저장하지 못했어요 ('+er.code+')'}).then(function(){BUSY=false;$('m-save').disabled=false});
 });
@@ -2328,7 +2343,7 @@ $('m-form').addEventListener('submit',function(e){
  DB=db;var timer=setTimeout(function(){st.textContent='저장된 자산을 아직 불러오지 못했어요. 연결을 확인하세요.'},10000);
  db.collection('holdings').onSnapshot(function(snap){
   if(!snap.metadata.fromCache){clearTimeout(timer)}
-  HOLD=snap.docs.map(function(d){var x=d.data()||{};return {id:d.id,name:String(x.name||''),account:String(x.account||'일반'),group:GROUPS.indexOf(x.group)>=0?x.group:'현금',value:Number(x.value)||0,cost:Number(x.cost)||0}});
+  HOLD=snap.docs.map(function(d){return clean(Object.assign({},d.data()||{},{id:d.id}))});
   st.textContent=HOLD.length?'보유 '+HOLD.length+'개 · 평가금액은 직접 입력한 값이에요':'아직 등록한 자산이 없어요. 아래에서 추가하세요.';
   renderMine();
  },function(e){clearTimeout(timer);st.textContent='자산을 불러오지 못했어요 ('+e.code+')'});
