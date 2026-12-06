@@ -20,6 +20,11 @@ html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 14px/1.5 "IBM Plex Sans KR",system-ui,sans-serif;padding-bottom:76px}
 h1,h2{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;margin:0}
 header{padding:16px 16px 8px}
+.tick{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tick::-webkit-scrollbar{display:none}
+.tk{flex:none;display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:112px}
+.tk small{grid-column:1/-1;font-size:11px;color:var(--muted);white-space:nowrap}.tk small i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-left:4px;vertical-align:middle;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.tk small i{animation:none}}
+.tk b{font-size:14px;font-weight:600;white-space:nowrap}.tk em{font-style:normal;font-size:12px;white-space:nowrap}.tk svg{grid-column:1/-1;width:100%;height:18px;margin-top:2px}
 h1{font-size:24px}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px}
@@ -127,6 +132,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
 <header>
   <h1>AI 분석팀</h1>
   <div class="sum" id="sum"></div>
+  <div class="tick" id="tick" aria-label="시세"></div>
 </header>
 <main>
   <section id="t-office" class="on">
@@ -2960,7 +2966,36 @@ function delHold(id){
  if(DB)return DB.collection('holdings').doc(id).delete();
  if(!lsSet(lsGet().filter(function(x){return x.id!==id})))return Promise.reject({code:'storage'});loadLocal();return Promise.resolve()}
 function rawOf(id){for(var i=0;i<RAW.length;i++)if(String(RAW[i].id)===String(id)){var o=JSON.parse(JSON.stringify(RAW[i]));delete o.id;return o}return null}
-function loadPrices(){return fetch('list.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.items)return;PL.items=d.items;PL.src=d.src||{};PL.updated=d.updated||'';PL.map={};d.items.forEach(function(i){PL.map[i[0]]=i});showSrc();if(RAW.length)setHold()}).catch(function(){showSrc()})}
+var RAWURL='https://raw.githubusercontent.com/food7651-source/ai-team/data/list.json';
+function getJ(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+function editing(){var a=document.activeElement;return a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)}
+function loadPrices(){return Promise.all([getJ('list.json'),getJ(RAWURL+'?t='+Math.floor(Date.now()/120000))]).then(function(r){var d=r[0],e=r[1];if(e&&e.items&&(!d||!d.items||String(e.updated)>String(d.updated)))d=e;
+ if(!d||!d.items){showSrc();return}PL.items=d.items;PL.src=d.src||{};PL.updated=d.updated||'';PL.idx=d.idx||[];PL.map={};d.items.forEach(function(i){PL.map[i[0]]=i});
+ Object.keys(LIVE).forEach(function(k){var m=PL.map[k];if(m){m[4]=LIVE[k][0];m[5]=LIVE[k][1]}});showSrc();renderTick();if(RAW.length&&!editing())setHold()})}
+/* 상단 시세 띠: 코인은 업비트 실시간, 지수는 5분마다 */
+var LIVE={},SPK={},TKC=[['BTC','비트코인'],['ETH','이더리움']];
+function spark(a,up){if(!a||a.length<2)return '';var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),r=mx-mn||1;return '<svg viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="'+(up?'var(--coral)':'var(--col)')+'" stroke-width="1.6" vector-effect="non-scaling-stroke" points="'+a.map(function(v,i){return (i*100/(a.length-1)).toFixed(1)+','+(16-(v-mn)/r*14).toFixed(1)}).join(' ')+'"/></svg>'}
+function nIdx(v,k){return k==='KRW=X'?(+v).toLocaleString('ko-KR',{maximumFractionDigits:1})+'원':(+v).toLocaleString('en-US',{maximumFractionDigits:2})}
+function tkItems(){var L=[];TKC.forEach(function(c){var m=PL.map[c[0]];if(m)L.push({k:c[0],n:c[1],v:'₩'+Math.round(m[4]).toLocaleString('ko-KR'),c:+m[5]||0,s:SPK[c[0]],live:!!LIVE[c[0]],coin:1})});
+ (PL.idx||[]).forEach(function(x){L.push({k:x[0],n:x[1],v:nIdx(x[2],x[0]),c:+x[3]||0,s:x[4]})});return L}
+function renderTick(){var el2=$('tick');if(!el2)return;var L=tkItems();if(!L.length){el2.style.display='none';return}el2.style.display='';
+ el2.innerHTML=L.map(function(x){var up=x.c>=0;return '<button type="button" class="tk" data-k="'+esc(x.k)+'"><small>'+esc(x.n)+(x.live?'<i title="실시간"></i>':'')+'</small><b>'+esc(x.v)+'</b><em class="'+(up?'up':'dn')+'">'+(up?'+':'')+x.c.toFixed(2)+'%</em>'+spark(x.s,up)+'</button>'}).join('')}
+$('tick').onclick=function(e){var b=e.target.closest('.tk');if(!b)return;var x=tkItems().filter(function(i){return i.k===b.dataset.k})[0];if(!x)return;var a=x.s||[],up=x.c>=0;
+ var big='<p>차트 자료가 아직 없어요.</p>';if(a.length>1){var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),r=mx-mn||1,W=320,H=160,f=function(v){return x.coin?Math.round(v).toLocaleString('ko-KR'):nIdx(v,x.k)};
+  big='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(x.n)+' 흐름"><polyline fill="none" stroke="'+(up?'var(--coral)':'var(--col)')+'" stroke-width="2" points="'+a.map(function(v,i){return (8+i*(W-16)/(a.length-1)).toFixed(1)+','+(H-14-(v-mn)/r*(H-30)).toFixed(1)}).join(' ')+'"/><text x="8" y="11" font-size="11" fill="var(--muted)">최고 '+esc(f(mx))+'</text><text x="8" y="'+(H-1)+'" font-size="11" fill="var(--muted)">최저 '+esc(f(mn))+'</text></svg>'}
+ openDetail(x.n,x.coin?'업비트 실시간 · 최근 12시간 (10분봉)':'오늘 흐름 (5분봉) · '+(PL.updated||'')+' 갱신',card(esc(x.v)+' <span class="'+(up?'up':'dn')+'" style="font-size:15px">'+(up?'+':'')+x.c.toFixed(2)+'%</span>','<div class="chart">'+big+'</div><p style="font-size:12px">'+(x.coin?'코인은 업비트에서 몇 초마다 실시간으로 바뀌어요.':'지수·환율·금은 장중 5분마다 갱신돼요.')+'</p>'))};
+function coinCandles(){TKC.forEach(function(c){getJ('https://api.upbit.com/v1/candles/minutes/10?market=KRW-'+c[0]+'&count=72').then(function(a){if(a&&a.length&&a[0].trade_price){SPK[c[0]]=a.map(function(x){return x.trade_price}).reverse();renderTick()}})})}
+var WS=null,lastR=0,lastS={};
+function liveOn(){if(WS||document.hidden||typeof WebSocket==='undefined')return;var codes=TKC.map(function(c){return 'KRW-'+c[0]});HOLD.forEach(function(h){if(h.group==='코인'&&h.code&&codes.indexOf('KRW-'+h.code)<0)codes.push('KRW-'+h.code)});
+ try{WS=new WebSocket('wss://api.upbit.com/websocket/v1')}catch(e){WS=null;return}WS.binaryType='blob';
+ WS.onopen=function(){WS.send(JSON.stringify([{ticket:'ai-team'},{type:'ticker',codes:codes},{format:'SIMPLE'}]))};
+ WS.onmessage=function(ev){(typeof ev.data==='string'?Promise.resolve(ev.data):ev.data.text()).then(function(t){var j;try{j=JSON.parse(t)}catch(e){return}var k=String(j.cd||'').replace('KRW-','');if(!k||!j.tp)return;
+  var px=+j.tp,ch=Math.round((+j.scr||0)*10000)/100;LIVE[k]=[px,ch];var m=PL.map[k];if(m){m[4]=px;m[5]=ch}
+  var now=Date.now();if(SPK[k]&&(!lastS[k]||now-lastS[k]>60000)){SPK[k].push(px);if(SPK[k].length>90)SPK[k].shift();lastS[k]=now}
+  renderTick();if(now-lastR>5000&&RAW.length&&!editing()&&$('t-mine').classList.contains('on')&&!$('detail').classList.contains('on')){lastR=now;setHold()}})};
+ WS.onclose=function(){WS=null;if(!document.hidden)setTimeout(liveOn,5000)};WS.onerror=function(){try{WS.close()}catch(e){}}}
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(WS)try{WS.close()}catch(e){}}else{loadPrices();coinCandles();liveOn()}});
+setInterval(function(){if(!document.hidden)loadPrices()},300000);
 function showSrc(){var s2=PL.src||{};$('q-src').textContent=PL.items.length?('종목 '+PL.items.length.toLocaleString('ko-KR')+'개 · 국내 '+(s2.kr||'-')+' 종가 · ETF '+(s2.etf||'준비 중')+' · 미국 '+(s2.us||'-')+' · 코인 '+(s2.coin||'준비 중')+' 기준'):'가격 목록을 불러오지 못해서 주요 종목만 검색돼요.'}
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function num(v){v=String(v||'').replace(/[^0-9.]/g,'');return v?Number(v):NaN}
@@ -3114,7 +3149,7 @@ function openAdd(it,manual,cash){var bx=$('addp');bx.textContent='';bx.style.dis
  var cc=el('button','close','취소');cc.type='button';cc.style.margin='0';cc.onclick=function(){bx.style.display='none'};bt.appendChild(ok);bt.appendChild(cc);bx.appendChild(bt);bx.appendChild(msg);
  bx.scrollIntoView({behavior:'smooth',block:'start'});(cash?vI:manual?nameI:qI).focus()}
 $('add-cash').onclick=function(){openAdd(['','예금','','KRW',0,0,'현금'],false,true)};
-loadPrices();
+loadPrices().then(function(){coinCandles();liveOn()});
 // ---- 월급날·퇴직연금
 var PK='aiteam.pay';function pGet(){try{return JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch(e){return {}}}function pSet(o){try{localStorage.setItem(PK,JSON.stringify(o))}catch(e){}}
 function tgt(k){var o={};((HZ[k]||HZ.short).alloc||[]).forEach(function(a){o[a.name]=+a.pct||0});return o}
