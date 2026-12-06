@@ -65,6 +65,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
 .panel{background:var(--surface);width:100%;max-height:70%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
 .panel ul{padding-left:18px;margin:8px 0;color:var(--muted)}
 .mform{display:grid;gap:10px}.mform label{display:grid;gap:4px;font-size:13px;font-weight:600}.mform input,.mform select{font:400 15px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}.pbtn{flex:1;border:0;border-radius:10px;padding:10px;background:var(--ink);color:var(--bg);font:600 14px "IBM Plex Sans KR",sans-serif}.hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.hrow .nm{flex:1;min-width:0}.hrow .nm small{display:block;color:var(--muted);font-size:12px}.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 8px;font:13px "IBM Plex Sans KR",sans-serif}.up{color:var(--coral)}.dn{color:var(--col)}
+.gh{font:400 18px Jua,'IBM Plex Sans KR',sans-serif;margin:18px 2px 6px}.warn{background:var(--surface);border:1px solid var(--coral);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
 .sh{font:600 14px "IBM Plex Sans KR",sans-serif;margin:12px 0 4px}.ul{margin:4px 0;padding-left:18px;color:var(--muted)}.ul li{margin:3px 0}
 .detail{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.detail.on{display:flex}
 .dtop{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}.dtop h2{font-size:20px}.dtop small{color:var(--muted);font-size:12px}
@@ -98,7 +99,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
       <div class="bar" id="bar"></div><div id="rows"></div></div>
   </section>
   <section id="t-stock">
-    <div class="card"><h2>장기투자 종목 노트</h2><p>증권사 설문과 최신 리포트를 모은 리서치 노트예요. 추천이 아니고, 목표가는 증권사 의견이에요. 종목을 누르면 자세히 볼 수 있어요.</p></div>
+    <div class="card"><h2>장기투자 종목 노트</h2><p>국내외 고성장 후보와 대형 우량주를 모은 리서치 노트예요. 추천이 아니고, 종목을 누르면 실적, 10배 시나리오, 리스크를 볼 수 있어요.</p></div>
     <div id="s-list"></div>
     <div class="card"><h2>주의 업종</h2><ul class="ul" id="s-watch"></ul></div>
   </section>
@@ -888,75 +889,101 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
   },
   "종목 발굴": {
    "status": "done",
-   "bubble": "후보 5종목 정리",
+   "bubble": "국내외 12종목 정리",
    "asof": "12/6 기준",
-   "summary": "증권사 설문과 최신 리포트로 관심 후보 5종목을 정리했어요. 반도체는 목표가가 내려가는 중에도 주도주 1순위이고, 헬스케어는 선호가 가장 크게 오르고 있어요. 자세한 실적과 목표가는 종목 노트 탭에 있어요. 추천이 아니에요.",
+   "summary": "국내 대형주에 더해 해외 고성장 후보 7종목을 추가했어요. 양자컴퓨터(아이온큐, 디웨이브), 휴머노이드(어질리티), AI 데이터센터·클라우드(어플라이드 디지털, 아이렌), 음성 AI(사운드하운드), 배달 로봇(서브)이에요. 대부분 적자라 변동성이 매우 커요. 추천이 아니에요.",
    "table": [
     [
      "종목",
-     "12/4 종가",
-     "증권사 목표가"
+     "시가총액·주가",
+     "핵심 숫자"
     ],
     [
-     "삼성전자",
-     "188,800원",
-     "노무라 59만원 (하향)"
+     "아이온큐",
+     "34.65달러 (12/3)",
+     "3Q 매출 +336%, 수주잔고 12억달러"
+    ],
+    [
+     "디웨이브",
+     "약 36억달러",
+     "1~9월 수주 +611%, 고점 대비 -70%"
+    ],
+    [
+     "어질리티",
+     "약 20.7억달러",
+     "조건부 주문 약 3억달러"
+    ],
+    [
+     "어플라이드 디지털",
+     "약 34.7억달러",
+     "분기 매출 +322%"
+    ],
+    [
+     "아이렌",
+     "약 50.2억달러",
+     "수주잔고 203억달러"
+    ],
+    [
+     "사운드하운드",
+     "약 14.1억달러",
+     "2027 매출 가이던스 3.5~4억달러"
+    ],
+    [
+     "서브 로보틱스",
+     "약 2억달러",
+     "2026 매출 가이던스 1,200만달러"
     ],
     [
      "SK하이닉스",
      "1,253,000원",
-     "105만~380만원, 컨센서스 약 293만원"
+     "목표가 105만~380만원"
     ],
     [
      "셀트리온",
      "약 21만원대",
-     "27만~35만원, 평균 29.6만원"
-    ],
-    [
-     "삼성바이오로직스",
-     "확인 못함",
-     "삼성증권 180만원"
-    ],
-    [
-     "삼성SDS",
-     "약 19만원대",
-     "25만~30만원, 6개월 평균 28.7만원"
+     "목표가 27만~35만원"
     ]
    ],
    "analysis": [
-    "반도체: 증권사 10곳 중 8곳이 2027년 주도 업종으로 꼽았지만, 최근 목표가 하향이 이어지고 있어요. 노무라는 낸드 가격, 미국 규제, 장기공급계약 가정을 이유로 낮췄어요.",
-    "헬스케어: 국내 23개 증권사 설문에서 선호도가 가장 크게 올랐고, 미국 Schwab도 최선호로 상향했어요.",
-    "AI 서비스: 삼성SDS는 클라우드와 AI 데이터센터로 2027년 영업이익 +35% 전망이 있지만, 오픈AI발 수익화 우려의 직접 영향권이에요."
+    "고성장 후보는 세 테마로 모였어요. 첫째 양자컴퓨터: NSA의 양자내성암호 촉구로 12/3 아이온큐 +20%, 디웨이브 +13%, 리게티 +16% 급등했어요. 둘째 AI 인프라 소형주: 매출이 몇 배씩 늘지만 부채와 자금 조달이 부담이에요. 셋째 로봇: 아직 매출은 작지만 실제 현장 배치가 시작됐어요.",
+    "분석팀 해석: 10배가 되려면 시가총액이 작고, 매출이 몇 배로 커질 근거(수주잔고, 가이던스)가 있어야 해요. 수주잔고가 시가총액보다 큰 아이렌, 가이던스가 큰 사운드하운드가 숫자상 근거가 있는 편이고, 디웨이브와 어질리티는 아직 기대 비중이 커요.",
+    "국내 대형주(반도체, 헬스케어, AI 서비스)는 안정성 참고용으로 아래에 남겨뒀어요. 국내 소형 고성장주는 아직 출처를 확보하지 못해서 매일 아침 조사에 넣었어요."
    ],
    "outlook": [
-    "원전·발전설비는 12개월 선행 PER 40배대인데 이익은 제자리라는 경고가 있어요.",
-    "로봇과 배터리 소재는 실적보다 기대가 앞선 고평가라는 지적이 있어요."
+    "양자주는 테마 뉴스에 하루 ±20%씩 움직여서, 뉴스 확인이 특히 중요해요.",
+    "AI 인프라 소형주는 이번 주 FOMC 금리 결정과 AI 투자 회수 논란에 민감해요.",
+    "어질리티는 2027년 상반기 Digit 5 초기 공급이 첫 시험대예요.",
+    "스페이스X 보호예수 해제(12/8)가 성장주 전반 수급에 영향을 줄 수 있어요."
    ],
    "charts": [],
    "sources": [
     [
+     "IonQ 3분기 실적",
+     "https://finance.yahoo.com/technology/ai/articles/ionq-announces-record-3q26-revenues-210500840.html"
+    ],
+    [
+     "D-Wave 3분기 실적",
+     "https://www.stocktitan.net/news/QBTS/d-wave-reports-third-quarter-2026-4l7rpx777rxa.html"
+    ],
+    [
+     "Motley Fool 12/3 양자주",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
+    ],
+    [
+     "야후 파이낸스 소형 AI주",
+     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+    ],
+    [
+     "Motley Fool 휴머노이드",
+     "https://www.fool.com/investing/2026/12/05/the-humanoid-robot-stock-nobody-is-talking-about-could-be-2027s-biggest-winner/"
+    ],
+    [
+     "스페이스X 보호예수 일정",
+     "https://www.investing.com/analysis/spacex-lockup-countdown-when-shares-may-become-safer-to-buy-200682574"
+    ],
+    [
      "이투데이 2027 증시 대전망",
      "https://www.etoday.co.kr/news/view/2654796"
-    ],
-    [
-     "한국경제 증권가 선호주",
-     "https://www.hankyung.com/article/2026120624061"
-    ],
-    [
-     "노무라 목표가 하향 정리",
-     "https://www.vlsi.kr/ko/nomura-samsung-sk-hynix-target-cut-7-facts-ko/"
-    ],
-    [
-     "헤럴드경제 SK하이닉스 목표가",
-     "https://mbiz.heraldcorp.com/article/10956840"
-    ],
-    [
-     "뉴스핌 삼성SDS 다올투자증권 리포트",
-     "https://www.newspim.com/news/view/20261127000871"
-    ],
-    [
-     "뉴스핌 셀트리온 하나증권 리포트",
-     "https://www.newspim.com/news/view/20261123000181"
     ]
    ]
   },
@@ -1043,6 +1070,225 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
  },
  "stocks": [
   {
+   "track": "high",
+   "name": "아이온큐 (IONQ)",
+   "sector": "미국 · 양자컴퓨터",
+   "price": "34.65달러 (12/3, +20.3%)",
+   "mcap": "확인 못함",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "3분기(7~9월) 매출 1억7,380만달러, 전년 대비 +336%",
+    "2026년 매출 가이던스 5억500만~5억1,500만달러로 상향",
+    "수주잔고 12억달러로 두 배 넘게 증가",
+    "조정 EBITDA -1억3,360만달러로 아직 영업 적자",
+    "현금 17억달러, 10월 20억달러 증자 반영 시 37억달러"
+   ],
+   "thesis": [
+    "양자컴퓨터 상장사 중 매출 규모가 가장 크고 빠르게 늘고 있어요.",
+    "12/3 NSA가 양자내성암호 전환을 촉구하자 하루 20% 넘게 올랐어요.",
+    "현금이 많아 당분간 자금 걱정은 적은 편이에요."
+   ],
+   "tenx": "이미 매출 5억달러대라 10배는 양자컴퓨터가 실제 상용 시장으로 크게 열려야 가능한 시나리오예요.",
+   "risks": [
+    "영업 적자 지속, 대규모 증자로 주식 수가 늘어나는 희석",
+    "테마 뉴스에 따라 하루 ±20%씩 움직이는 높은 변동성",
+    "12/3 급등은 회사 뉴스가 아니라 업종 심리 때문이었어요."
+   ],
+   "sources": [
+    [
+     "IonQ 3분기 실적 발표 (야후 파이낸스)",
+     "https://finance.yahoo.com/technology/ai/articles/ionq-announces-record-3q26-revenues-210500840.html"
+    ],
+    [
+     "Motley Fool 12/3 양자주 급등",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
+    ]
+   ]
+  },
+  {
+   "track": "high",
+   "name": "디웨이브 (QBTS)",
+   "sector": "미국 · 양자컴퓨터",
+   "price": "9.51달러 (12/4, -10.6%) · 52주 6.08~32.39달러",
+   "mcap": "약 36억달러",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "3분기 매출 450만달러, 전년 대비 +21%",
+    "3분기 수주 190만달러(-19%), 1~9월 누적 수주 3,740만달러(+611%)",
+    "3분기 순손실 4,820만달러",
+    "현금·유가증권 5억340만달러"
+   ],
+   "thesis": [
+    "NSA 경고 직후 하루 13% 급등, 콜옵션 거래가 평소의 두 배를 넘었어요.",
+    "누적 수주가 크게 늘어 장기 성장 신호로 보는 시각이 있어요."
+   ],
+   "tenx": "시가총액 약 36억달러에서 10배면 약 360억달러예요. 지금 매출(분기 450만달러)로는 설명이 안 돼서, 매출이 수십 배로 커져야 해요.",
+   "risks": [
+    "52주 고점 대비 약 -70%로, 이미 반토막 넘게 빠진 적이 있어요.",
+    "매출이 아주 작고 적자, 기대만으로 움직이는 종목",
+    "분기 수주는 오히려 줄었어요."
+   ],
+   "sources": [
+    [
+     "D-Wave 3분기 실적 (StockTitan)",
+     "https://www.stocktitan.net/news/QBTS/d-wave-reports-third-quarter-2026-4l7rpx777rxa.html"
+    ],
+    [
+     "Motley Fool 12/3 양자주 급등",
+     "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
+    ]
+   ]
+  },
+  {
+   "track": "high",
+   "name": "어질리티 로보틱스 (AGLT)",
+   "sector": "미국 · 휴머노이드 로봇",
+   "price": "8.54달러 (12/4) · 11월 상장",
+   "mcap": "약 20.7억달러",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "1~9월 매출 36만달러로 전년(174만달러)보다 감소",
+    "1~9월 순손실 4억5,870만달러(상당 부분 주식보상)",
+    "조건부 다년 주문 약 3억달러",
+    "현금 6,490만달러 + 합병 자금 약 3억3,410만달러"
+   ],
+   "thesis": [
+    "휴머노이드 Digit가 GXO 물류창고에서 상자 10만 개 넘게 옮겼고, 2027년 초 두 곳에 추가 배치돼요.",
+    "도요타 캐나다, 셰플러, AGCO와도 협력하고 있어요.",
+    "5세대 Digit 5를 2027년 상반기 초기 공급, 연말 본격 판매 계획",
+    "연 1만 대 생산 가능한 공장 보유"
+   ],
+   "tenx": "시가총액 약 20억달러에서 10배면 약 200억달러예요. 조건부 주문 3억달러가 실제 매출로 바뀌고 반복 주문이 이어져야 가능한 시나리오예요.",
+   "risks": [
+    "매출이 아직 거의 없고 오히려 줄었어요.",
+    "현금 소진 속도가 전년의 두 배라 추가 증자 가능성",
+    "주문이 조건부라 취소될 수 있어요."
+   ],
+   "sources": [
+    [
+     "Motley Fool 휴머노이드 로봇주",
+     "https://www.fool.com/investing/2026/12/05/the-humanoid-robot-stock-nobody-is-talking-about-could-be-2027s-biggest-winner/"
+    ]
+   ]
+  },
+  {
+   "track": "high",
+   "name": "어플라이드 디지털 (APLD)",
+   "sector": "미국 · AI 데이터센터",
+   "price": "확인 못함",
+   "mcap": "약 34.7억달러 (11/24)",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "회계 1분기 매출 3억4,190만달러, 전년 대비 +322%",
+    "이자 비용 때문에 예상보다 큰 적자"
+   ],
+   "thesis": [
+    "AI 데이터센터 단지를 지어 대형 클라우드 기업에 장기 임대해요.",
+    "매출 성장 속도가 매우 빨라요."
+   ],
+   "tenx": "시가총액 약 35억달러에서 10배면 약 350억달러예요. 임대 계약이 계속 늘고 부채 부담을 이겨내야 해요.",
+   "risks": [
+    "부채가 많아 금리 상승에 약해요.",
+    "이번 오픈AI발 AI 투자 회수 의문이 직접 악재가 될 수 있어요."
+   ],
+   "sources": [
+    [
+     "야후 파이낸스 2027 소형 AI주 5선",
+     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+    ]
+   ]
+  },
+  {
+   "track": "high",
+   "name": "아이렌 (IREN)",
+   "sector": "미국 · AI 클라우드",
+   "price": "확인 못함",
+   "mcap": "약 50.2억달러 (11/24)",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "AI 클라우드 매출 2억달러, 전 분기 대비 +182%",
+    "수주잔고 203억달러"
+   ],
+   "thesis": [
+    "전력, 데이터센터, GPU를 직접 갖고 AI 연산을 빌려줘요.",
+    "수주잔고가 시가총액의 4배 수준이에요(203억달러 대 50억달러)."
+   ],
+   "tenx": "시가총액 약 50억달러에서 10배면 약 500억달러예요. 수주잔고를 제때 매출로 바꿔야 해요.",
+   "risks": [
+    "설비 구축이 지연되고 있어요.",
+    "약 60억달러의 신규 자금 조달이 필요해요.",
+    "AI 수요 둔화 시 직접 타격"
+   ],
+   "sources": [
+    [
+     "야후 파이낸스 2027 소형 AI주 5선",
+     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+    ]
+   ]
+  },
+  {
+   "track": "high",
+   "name": "사운드하운드 AI (SOUN)",
+   "sector": "미국 · 음성 AI",
+   "price": "확인 못함",
+   "mcap": "약 14.1억달러 (11/24)",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "2027년 매출 가이던스 3억5천만~4억달러",
+    "아직 적자, 이익률 하락 중"
+   ],
+   "thesis": [
+    "자동차, TV, 음식 주문용 음성 AI 에이전트를 공급해요.",
+    "회사 가이던스대로면 2027년 매출이 시가총액의 약 4분의 1 수준이에요."
+   ],
+   "tenx": "시가총액 약 14억달러에서 10배면 약 140억달러예요. 가이던스 달성과 흑자 전환이 함께 필요해요.",
+   "risks": [
+    "이익률이 떨어지고 있어요.",
+    "대형 기술 기업과 경쟁"
+   ],
+   "sources": [
+    [
+     "야후 파이낸스 2027 소형 AI주 5선",
+     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+    ]
+   ]
+  },
+  {
+   "track": "high",
+   "name": "서브 로보틱스 (SERV)",
+   "sector": "미국 · 배달 로봇",
+   "price": "확인 못함",
+   "mcap": "약 2억달러 (11/24)",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "3분기 매출 280만달러",
+    "2026년 매출 가이던스 1,200만달러로 상향",
+    "큰 적자"
+   ],
+   "thesis": [
+    "AI 인도 배달 로봇을 운영하고, 로봇 대수가 빠르게 늘고 있어요.",
+    "후보 중 시가총액이 가장 작아요."
+   ],
+   "tenx": "시가총액 약 2억달러에서 10배면 약 20억달러예요. 후보 중 숫자상 가장 가깝지만, 그만큼 실패 위험도 커요.",
+   "risks": [
+    "추가 자금 조달 가능성",
+    "매출 규모가 아주 작아요."
+   ],
+   "sources": [
+    [
+     "야후 파이낸스 2027 소형 AI주 5선",
+     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+    ]
+   ]
+  },
+  {
    "name": "삼성전자",
    "sector": "반도체",
    "price": "188,800원 (12/4, -6.07%)",
@@ -1078,7 +1324,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "KB증권 장마감 코멘트 12/4",
      "https://kbthink.com/investment/today-pick/2612/261204-2.html"
     ]
-   ]
+   ],
+   "track": "core"
   },
   {
    "name": "SK하이닉스",
@@ -1128,7 +1375,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "헤럴드경제 SK하이닉스 목표가",
      "https://mbiz.heraldcorp.com/article/10956840"
     ]
-   ]
+   ],
+   "track": "core"
   },
   {
    "name": "셀트리온",
@@ -1192,7 +1440,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "한국경제 증권가 선호주",
      "https://www.hankyung.com/article/2026120624061"
     ]
-   ]
+   ],
+   "track": "core"
   },
   {
    "name": "삼성바이오로직스",
@@ -1225,7 +1474,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "한국경제 증권가 선호주",
      "https://www.hankyung.com/article/2026120624061"
     ]
-   ]
+   ],
+   "track": "core"
   },
   {
    "name": "삼성SDS",
@@ -1291,14 +1541,16 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "한국경제 증권가 선호주",
      "https://www.hankyung.com/article/2026120624061"
     ]
-   ]
+   ],
+   "track": "core"
   }
  ],
  "watch": [
   "원전·발전설비: 12개월 선행 PER 40배대인데 내년 영업이익은 제자리",
   "로봇: 실적보다 미래 기대만으로 높은 밸류에이션",
   "배터리 소재: 실적 회복 가시성이 낮아 고평가 부담",
-  "바이오텍: 기대가 실적을 앞질러 추격 매수 경계"
+  "바이오텍: 기대가 실적을 앞질러 추격 매수 경계",
+  "스페이스X(SPCX): 12/8 직원 보호예수 해제로 최대 약 8억 주가 풀릴 수 있다는 분석, 단기 매물 부담 (시가총액이 이미 커서 10배 후보에선 제외)"
  ],
  "hist": {
   "KOSPI": {
@@ -1421,7 +1673,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
     ]
    ]
   }
- }
+ },
+ "highnote": "10배 후보는 대부분 적자이고, 매출보다 기대로 움직여요. 디웨이브처럼 1년 안에 고점 대비 -70%까지 빠진 사례도 있어요. 후보 정리이지 추천이 아니에요."
 }
 </script>
 <script>
@@ -1497,10 +1750,13 @@ $('office').addEventListener('click',function(e){
 });
 // 종목 노트
 (function(){var L=R.stocks||[];
- $('s-list').innerHTML=L.map(function(s,i){var t=(s.targets||[]).map(function(x){return x[1]});return '<button type="button" class="card scard" data-s="'+i+'"><b style="font-size:16px">'+esc(s.name)+'</b><span class="tag2">'+esc(s.sector)+'</span><p style="margin:6px 0 0">'+esc(s.price)+'</p><p style="margin:2px 0 0">증권사 목표가: '+esc(t.join(' · ')||'확인 못함')+'</p></button>'}).join('');
+ function sbtn(s,i){var t=(s.targets||[]).map(function(x){return x[1]});return '<button type="button" class="card scard" data-s="'+i+'"><b style="font-size:16px">'+esc(s.name)+'</b><span class="tag2">'+esc(s.sector)+'</span><p style="margin:6px 0 0">'+esc(s.price)+'</p>'+(s.mcap?'<p style="margin:2px 0 0">시가총액: '+esc(s.mcap)+'</p>':'')+(t.length?'<p style="margin:2px 0 0">증권사 목표가: '+esc(t.join(' · '))+'</p>':'')+'</button>'}
+ var hiH='',coH='';L.forEach(function(s,i){if(s.track==='high')hiH+=sbtn(s,i);else coH+=sbtn(s,i)});
+ $('s-list').innerHTML=(hiH?'<h3 class="gh">10배 후보 · 고성장 고위험</h3><p class="warn">'+esc(R.highnote||'')+'</p>'+hiH:'')+(coH?'<h3 class="gh">대형 우량주 · 참고</h3>'+coH:'');
  $('s-watch').innerHTML=(R.watch||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
  $('s-list').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var s=L[b.dataset.s];
-  var h=card('주가와 목표가','<p class="lead">'+esc(s.price)+'</p>'+tbl([['증권사','목표가','비고']].concat(s.targets||[]))+'<p style="margin-top:8px">컨센서스: '+esc(s.consensus)+'</p>');
+  var h=card('주가와 목표가','<p class="lead">'+esc(s.price)+'</p>'+(s.mcap?'<p>시가총액: '+esc(s.mcap)+'</p>':'')+((s.targets||[]).length?tbl([['증권사','목표가','비고']].concat(s.targets)):'<p>증권사 목표가: 확인 못함</p>')+'<p style="margin-top:8px">컨센서스: '+esc(s.consensus)+'</p>');
+  if(s.tenx)h+=card('10배가 되려면','<p class="para">'+esc(s.tenx)+'</p>');
   h+=card('실적 전망','<ul class="ul">'+(s.earnings||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
   h+=card('투자 포인트','<ul class="ul">'+(s.thesis||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
   h+=card('리스크','<ul class="ul">'+(s.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
