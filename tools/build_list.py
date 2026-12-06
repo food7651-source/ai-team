@@ -58,6 +58,16 @@ US_KO = {"AAPL":"애플","MSFT":"마이크로소프트","NVDA":"엔비디아","A
 "SCHD":"슈왑 미국 배당","SPY":"S&P500 SPDR","VOO":"뱅가드 S&P500","QQQ":"나스닥100 인베스코","JEPI":"JP모건 커버드콜","JEPQ":"JP모건 나스닥 커버드콜","TQQQ":"나스닥100 3배","SOXL":"반도체 3배","TLT":"미국 장기국채","GLD":"금 SPDR","IBIT":"아이셰어즈 비트코인"}
 
 
+def fnum(v):
+    try:
+        return float(str(v).replace(",", "").replace("%", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+US_LIVE = {}
+
+
 def naver_us_names():
     names = {}
     for ex in ("NASDAQ", "NYSE", "AMEX"):
@@ -74,7 +84,49 @@ def naver_us_names():
                 nm = r.get("stockName") or r.get("stockNameKor")
                 if sym and nm and re.search(r"[가-힣]", nm):
                     names[sym.upper()] = nm.strip()
+                px, ch = fnum(r.get("closePrice")), fnum(r.get("fluctuationsRatio"))
+                if sym and px and px > 0:
+                    US_LIVE[sym.upper()] = (px, ch or 0.0)
     return names
+
+
+def kr_live():
+    """네이버 시가총액 목록으로 국내 주식 장중 가격 (marcap 종가 위에 덮어쓰기)"""
+    live = {}
+    for mk in ("KOSPI", "KOSDAQ"):
+        for page in range(1, 30):
+            try:
+                j = requests.get(f"https://m.stock.naver.com/api/stocks/marketValue/{mk}?page={page}&pageSize=100", headers=UA, timeout=20).json()
+            except Exception:
+                break
+            rows = j.get("stocks") if isinstance(j, dict) else j
+            if not rows:
+                break
+            for r in rows:
+                code = str(r.get("itemCode") or r.get("reutersCode") or "")
+                px, ch = fnum(r.get("closePrice")), fnum(r.get("fluctuationsRatio"))
+                if code and px and px > 0:
+                    live[code] = (px, ch or 0.0)
+    return live
+
+
+IDX = [("^KS11", "코스피"), ("^KQ11", "코스닥"), ("^IXIC", "나스닥"), ("^GSPC", "S&P500"), ("KRW=X", "원/달러"), ("GC=F", "금 (온스)")]
+
+
+def indices():
+    out = []
+    for sym, name in IDX:
+        try:
+            j = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=5m", headers=UA, timeout=20).json()
+            res = j["chart"]["result"][0]
+            meta = res["meta"]
+            px = float(meta["regularMarketPrice"])
+            prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or 0)
+            closes = [round(c, 2) for c in (res.get("indicators", {}).get("quote", [{}])[0].get("close") or []) if c]
+            out.append([sym, name, round(px, 2), round((px / prev - 1) * 100, 2) if prev else 0.0, closes[-80:]])
+        except Exception as e:
+            print("FAILED idx", sym, e, file=sys.stderr)
+    return out
 
 
 def coins():
@@ -243,6 +295,28 @@ def main():
             r.append(r[1])
             r[1] = k
     parts["us"] = us
+    # 장중 가격 덮어쓰기 (국내: 네이버 시총 목록, 미국: 네이버 해외 시총 목록)
+    now = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+    try:
+        kl = kr_live()
+        n = 0
+        for r in parts["kr"]:
+            v = kl.get(r[0])
+            if v:
+                r[4], r[5] = v[0], round(v[1], 2); n += 1
+        print("kr live", n)
+        if n > 500:
+            src["kr"] = now
+    except Exception as e:
+        print("FAILED kr live", e, file=sys.stderr)
+    n = 0
+    for r in parts["us"]:
+        v = US_LIVE.get(r[0].upper())
+        if v:
+            r[4], r[5] = v[0], round(v[1], 2); n += 1
+    print("us live", n)
+    if n > 1000:
+        src["us"] = now
     parts["usetf"] = us_etfs(old_map)
     for r in parts["usetf"]:
         k = ko.get(r[0])
@@ -251,6 +325,9 @@ def main():
     src["usetf"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
     items = parts["etf"] + parts["kr"] + parts["coin"] + parts["usetf"] + parts["us"]
     out = {"updated": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "src": src, "items": items}
+    idx = indices()
+    out["idx"] = idx if len(idx) >= 3 else old.get("idx", idx)
+    print("idx", len(idx))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print("total", len(items))
