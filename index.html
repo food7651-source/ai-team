@@ -2195,22 +2195,70 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
     [
      "KODEX 200",
      "069500",
-     100,
-     "국내 대형주 200개를 한 번에"
+     50,
+     "국내 대형주 200개를 한 번에, 바탕"
+    ],
+    [
+     "삼성전자",
+     "005930",
+     20,
+     "증권사 6곳 모두 2027 추천, 급락장 기관 순매수"
+    ],
+    [
+     "SK하이닉스",
+     "000660",
+     10,
+     "HBM 주도, 미래에셋 목표가 310만원 유지"
+    ],
+    [
+     "셀트리온",
+     "068270",
+     10,
+     "헬스케어로 반도체 쏠림 분산"
+    ],
+    [
+     "삼성에스디에스",
+     "018260",
+     10,
+     "국내 AI 서비스, 증권사 리포트 5곳 추천"
     ]
    ],
    "미국주식": [
     [
      "TIGER 미국S&P500",
      "360750",
-     60,
-     "미국 대형주 500개, 보수 0.0068%"
+     40,
+     "미국 대형주 500개, 바탕"
     ],
     [
      "TIGER 미국배당다우존스",
      "458730",
-     40,
+     20,
      "배당 성장주, 연 2.91% 월배당"
+    ],
+    [
+     "퀄컴",
+     "QCOM",
+     10,
+     "AI 칩 다변화, 적정가치 대비 약 25% 여력"
+    ],
+    [
+     "KLA",
+     "KLAC",
+     10,
+     "반도체 검사장비 1위, 매도 의견 0"
+    ],
+    [
+     "암젠",
+     "AMGN",
+     10,
+     "헬스케어 최선호(Schwab), AI와 상관 낮음"
+    ],
+    [
+     "펩시코",
+     "PEP",
+     10,
+     "배당 4.2%, PER 17.9배로 우량주 중 가장 쌈"
     ]
    ],
    "채권": [
@@ -2290,7 +2338,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
    ],
    "코인": []
   },
-  "note": "내가 가진 종목은 추매로 먼저 넣고, 나머지는 분석팀 상품안이에요. 참고용이며 추천이 아니에요."
+  "note": "내가 가진 종목은 추매로 먼저 넣고, 나머지는 분석팀 상품안이에요. 장기는 ETF로 바탕을 깔고 개별 유망주를 더했어요. 참고용이며 추천이 아니에요."
  }
 }
 </script>
@@ -2626,17 +2674,18 @@ function ownVerdict(h,g,a,k){var r=h.cost>0?(h.value/h.cost-1)*100:null,t=[];
  else if(r!==null&&r>30)t.push('수익 구간이라 목표 비중까지만 추매');
  else t.push('비중 맞추는 추매');
  return t.join(' · ')}
-function splitTable(out,H,X,T,k,own){var V=GROUPS.reduce(function(a,g){return a+(H[g]||0)},0)+X,P=((R.plan||{})[k||'long'])||{};own=own||[];
- function row(name,sub,amt,px,cur,w){var pk=px>0?px*(cur==='USD'?fxRate():1):0,sh=pk>0?Math.floor(amt/pk):0;
-  return '<tr><td style="padding-left:12px">└ '+name+'<small style="display:block;color:var(--muted)">'+esc(sub)+'</small></td><td>'+(amt>0?won(amt):'-')+(amt>0&&pk>0?'<small style="display:block;color:var(--muted)">약 '+sh+'주 (1주 '+won(pk)+')</small>':'')+'</td><td>'+w+'</td></tr>'}
+function splitTable(out,H,X,T,k,own,pen){var V=GROUPS.reduce(function(a,g){return a+(H[g]||0)},0)+X,P=((R.plan||{})[k||'long'])||{};own=own||[];
+ function row(name,sub,amt,px,cur,w){var pk=px>0?px*(cur==='USD'?fxRate():1):0,sh=pk>0?Math.floor(amt/pk):0,st='';
+  if(amt>0&&pk>0)st=sh>=1?'약 '+sh+'주 (1주 '+won(pk)+')':cur==='USD'?'소수점 약 '+(amt/pk).toFixed(2)+'주 (1주 '+won(pk)+')':'1주 '+won(pk)+'라 이번 금액으론 부족, 다음 달과 합쳐 사기';
+  return '<tr><td style="padding-left:12px">└ '+name+'<small style="display:block;color:var(--muted)">'+esc(sub)+'</small></td><td>'+(amt>0?won(amt):'-')+(st?'<small style="display:block;color:var(--muted)">'+st+'</small>':'')+'</td><td>'+w+'</td></tr>'}
  var rows=GROUPS.filter(function(g){return out[g]>0||(T[g]||0)>0}).map(function(g){var a=out[g]||0,after=V?((H[g]||0)+a)/V*100:0;
   var head='<tr><td><b>'+esc(g)+'</b></td><td><b>'+won(a)+'</b></td><td style="white-space:nowrap">'+after.toFixed(0)+'% / '+(T[g]||0)+'%</td></tr>';
-  var mine=own.filter(function(h){return h.group===g&&h.qty>0}),codes=mine.map(function(h){return h.code}),pr=(P[g]||[]).filter(function(x){return codes.indexOf(x[1])<0});
+  var mine=own.filter(function(h){return h.group===g&&h.qty>0}),codes=mine.map(function(h){return h.code}),pr=(P[g]||[]).filter(function(x){var pi=PL.map[x[1]];return codes.indexOf(x[1])<0&&(!pen||!pi||pi[2]==='ETF')});
   var aOwn=!mine.length?0:!pr.length?a:Math.floor(a*0.6/1000)*1000,aNew=a-aOwn,mv=mine.reduce(function(s2,h){return s2+h.value},0)||1,tw=pr.reduce(function(s2,x){return s2+(+x[2]||0)},0)||1;
   var html=mine.map(function(h){var amt=Math.floor(aOwn*h.value/mv/1000)*1000,inPlan=(P[g]||[]).some(function(x){return x[1]===h.code});
    return row('<b>내 보유</b> '+esc(h.name),ownVerdict(h,g,amt,k)+(inPlan?' · 분석팀 상품안에도 있어요':''),amt,h.price,h.cur,'추매')}).join('');
   if(!a)return head+html;
-  return head+html+pr.map(function(x){var amt=Math.floor(aNew*(+x[2]||0)/tw/1000)*1000,pi=PL.map[x[1]];return row(esc(x[0]),x[3]||'',amt,pi?+pi[4]:0,pi&&pi[3]==='USD'?'USD':'KRW',(mine.length?'새로 ':'')+(+x[2])+'%')}).join('')}).join('');
+  return head+html+pr.map(function(x){var amt=Math.floor(aNew*(+x[2]||0)/tw/1000)*1000,pi=PL.map[x[1]];var ind=pi&&pi[2]!=='ETF'&&pi[2]!=='US ETF';return row(esc(x[0])+(ind?' <span class="tag2" style="margin-left:2px">개별</span>':''),x[3]||'',amt,pi?+pi[4]:0,pi&&pi[3]==='USD'?'USD':'KRW',(mine.length?'새로 ':'')+(+x[2])+'%')}).join('')}).join('');
  return '<table class="tbl" style="margin-top:8px"><thead><tr><th>자산·상품</th><th>넣을 금액</th><th>넣은 뒤/목표 · 방식</th></tr></thead><tbody>'+rows+'</tbody></table><p style="font-size:12px;margin:6px 0 0">'+esc((R.plan||{}).note||'')+(own.some(function(h){return h.qty>0})?' 보유 종목이 있는 자산군은 60%를 내 종목 추매(평가금액 비율대로), 40%를 새 상품에 나눴어요.':'')+'</p>'}
 function segVal(id){var b=document.querySelector('#'+id+' button.on');return b?b.dataset.h:'long'}
 ['p-seg','r-seg'].forEach(function(id){document.querySelectorAll('#'+id+' button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)})}})});
@@ -2667,10 +2716,11 @@ function penPlan(){var X=num($('r-amt').value),k=segVal('r-seg'),o=$('r-out');if
  else ins.push('지금 퇴직연금 위험자산 비중 '+rNow.toFixed(1)+'% → 넣은 뒤 '+rAfter.toFixed(1)+'% (DC·IRP 한도 70%)');
  if(rNow>70)ins.push('지금 이미 70%를 넘어서, 새 돈은 채권형 같은 안전자산부터 채우도록 나눴어요.');
  ins.push(sh.entry==='분할'?'추가 매수 판단(참고): 단기 관점이 "'+(sh.stance||'')+'"예요. 들어온 돈을 한 번에 사기보다 2~3번 나눠 사는 방식이 가격 변동 부담을 줄여요.':'추가 매수 판단(참고): 단기 관점상 나눠 살 특별한 이유는 크지 않아요.');
+ ins.push('퇴직연금(DC·IRP)은 개별 주식을 살 수 없어서 상품안에서 개별 종목은 빼고 ETF만 나눴어요. 개별 유망주는 월급날 배분(일반 계좌)에서 보여줘요.');
  ins.push('장기 관점: 퇴직연금은 매년 들어오는 돈을 꾸준히 넣는 게 기본이에요. 금은 위험자산으로 보수적으로 계산했어요.');
  P.filter(function(h){return h.qty>0}).forEach(function(h){var r=h.cost>0?(h.value/h.cost-1)*100:0;ins.push(h.name+': '+(r>=0?'+':'')+r.toFixed(1)+'% · '+(RISKY.indexOf(h.group)>=0?'위험자산':'안전자산')+' · 오늘 '+(h.chg>=0?'+':'')+h.chg.toFixed(2)+'%')});
  var el2=(R.etfs||[]).filter(function(e){return /위험자산|안전자산/.test(e.pension)}).map(function(e){return e.name+' ('+(/안전/.test(e.pension)?'안전':'위험')+')'});
- o.innerHTML='<p class="lead" style="margin-top:10px">넣을 돈 <b>'+won(X)+'</b></p>'+splitTable(out,H,X,T,k,P)+'<ul class="ul">'+ins.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p style="font-size:12px">퇴직연금에서 살 수 있는 ETF 예: '+esc(el2.join(', '))+'</p><p style="font-size:12px">참고용이며 투자 권유가 아니에요.</p>'}
+ o.innerHTML='<p class="lead" style="margin-top:10px">넣을 돈 <b>'+won(X)+'</b></p>'+splitTable(out,H,X,T,k,P,1)+'<ul class="ul">'+ins.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><p style="font-size:12px">퇴직연금에서 살 수 있는 ETF 예: '+esc(el2.join(', '))+'</p><p style="font-size:12px">참고용이며 투자 권유가 아니에요.</p>'}
 $('p-go').onclick=payPlan;$('r-go').onclick=penPlan;
 (function(){var c=pGet();if(c.sal)$('p-sal').value=c.sal;if(c.spend)$('p-spend').value=c.spend;if(c.save)$('p-save').value=c.save;$('p-day').value=c.day||25;
  if(c.h==='short')document.querySelectorAll('#p-seg button').forEach(function(x){x.classList.toggle('on',x.dataset.h==='short')});
