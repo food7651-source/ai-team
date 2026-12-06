@@ -31,6 +31,22 @@ section.on{display:block}
 .office{background:var(--floor);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px 10px}
 .desk-card{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
 .desk-card.chief{grid-column:1/-1}
+.prog{height:6px;background:var(--line);border-radius:99px;margin:8px 0;overflow:hidden}.prog span{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.log{margin:0;padding-left:20px;font-size:13px;max-height:260px;overflow:auto}.log li{padding:3px 0;color:var(--muted)}.log li b{color:var(--ink);font-weight:600}
+.desk-card .char,.desk-card .bub{transition:opacity .4s,transform .4s}
+.desk-card.st-off .char{opacity:.18}.desk-card.st-off .bub{opacity:.5}
+.desk-card.st-col .head,.desk-card.st-ana .head{animation:nod .7s ease-in-out infinite}
+.desk-card.st-col .body,.desk-card.st-ana .body{animation:type .35s steps(2) infinite}
+@keyframes type{50%{transform:translateY(1px) scaleX(1.04)}}
+.desk-card.st-col .desk::before{background:#2F6FB0;box-shadow:0 0 8px #2F6FB0}
+.desk-card.st-ana .desk::before{background:#D48A1C;box-shadow:0 0 8px #D48A1C}
+.desk-card.st-rep .char{animation:rep 1s ease-in-out}
+@keyframes rep{40%{transform:translateY(-14px)}100%{transform:none}}
+.desk-card.st-done .bub{border-color:var(--ok)}.desk-card.st-done .desk::before{background:#2E8B57}
+.bub.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.85)}100%{transform:none}}
+.s-col .dot{background:var(--col)}.s-ana .dot{background:var(--work)}
+@media (prefers-reduced-motion:reduce){.desk-card *{animation:none!important;transition:none!important}}
 .bub{display:inline-block;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;position:relative;margin-bottom:8px}
 .bub::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .char{width:34px;margin:0 auto;position:relative;z-index:1}
@@ -67,6 +83,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
 .mform{display:grid;gap:10px}.mform label{display:grid;gap:4px;font-size:13px;font-weight:600}.mform input,.mform select{font:400 15px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}.pbtn{flex:1;border:0;border-radius:10px;padding:10px;background:var(--ink);color:var(--bg);font:600 14px "IBM Plex Sans KR",sans-serif}.hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.hrow .nm{flex:1;min-width:0}.hrow .nm small{display:block;color:var(--muted);font-size:12px}.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 8px;font:13px "IBM Plex Sans KR",sans-serif}.up{color:var(--coral)}.dn{color:var(--col)}
 .gh{font:400 18px Jua,'IBM Plex Sans KR',sans-serif;margin:18px 2px 6px}.warn{background:var(--surface);border:1px solid var(--coral);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
 .fd{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}.fd i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}.fd .w{background:var(--coral)}.fd .o{background:var(--ok)}.fd .n{background:var(--col)}
+.sug{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);max-height:260px;overflow:auto;display:none;font-weight:400}.sug.on{display:block}.sug button{display:flex;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:9px 10px;font:14px "IBM Plex Sans KR",sans-serif}.sug button small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
 .sh{font:600 14px "IBM Plex Sans KR",sans-serif;margin:12px 0 4px}.ul{margin:4px 0;padding-left:18px;color:var(--muted)}.ul li{margin:3px 0}
 .detail{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.detail.on{display:flex}
 .dtop{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}.dtop h2{font-size:20px}.dtop small{color:var(--muted);font-size:12px}
@@ -87,7 +104,14 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
   <div class="sum" id="sum"></div>
 </header>
 <main>
-  <section id="t-office" class="on"><div class="office" id="office"></div></section>
+  <section id="t-office" class="on">
+    <div class="card" style="padding:12px 14px"><div style="display:flex;align-items:center;gap:8px"><b style="flex:1" id="o-title">오늘 아침 작업 다시 보기</b><button type="button" class="mini" id="o-replay">다시 보기</button></div>
+      <div class="prog"><span id="o-prog"></span></div>
+      <div class="chips"><button type="button" class="mini" data-q="att">오늘 출근 현황</button><button type="button" class="mini" data-q="busy">누가 제일 바빴어?</button><button type="button" class="mini" data-q="sum">오늘 결론만</button><button type="button" class="mini" data-q="risk">이번 주 조심할 일정</button></div>
+      <p id="o-ans" class="lead" style="font-size:14px;margin:8px 0 0"></p></div>
+    <div class="office" id="office"></div>
+    <div class="card" style="margin-top:12px"><h2>업무 기록</h2><p style="font-size:12px;margin:0 0 6px">매일 아침 7시 46분에 실제로 한 조사 결과를 순서대로 다시 보여줘요.</p><ol class="log" id="o-log"></ol></div>
+  </section>
   <section id="t-view">
     <div class="card"><h2>오늘의 투자 관점</h2><p id="v-regime" style="color:var(--ink);font-weight:600"></p>
       <h3 class="sh">근거</h3><ul class="ul" id="v-basis"></ul>
@@ -100,7 +124,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
       <div class="bar" id="bar"></div><div id="rows"></div></div>
   </section>
   <section id="t-stock">
-    <div class="card"><h2>장기투자 종목·ETF</h2><p>국내외 장기 보유 후보와 ETF를 모은 리서치 노트예요. 종목마다 추천 근거를 표시했고, 누르면 실적, 배당, 리스크를 볼 수 있어요. 추천이 아니에요.</p></div>
+    <div class="card"><h2>장기투자 종목·ETF·코인</h2><p>국내외 장기 보유 후보, 코인, ETF를 모은 리서치 노트예요. 종목마다 추천 근거를 표시했고, 누르면 실적, 배당, 리스크를 볼 수 있어요. 추천이 아니에요.</p></div>
     <div id="s-list"></div>
     <h3 class="gh">ETF</h3><div id="e-list"></div>
     <div class="card"><h2>퇴직연금 규칙</h2><ul class="ul" id="e-rule"></ul></div>
@@ -118,7 +142,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
     <div class="card"><h2>계좌별</h2><div id="m-acc"><p>등록한 자산이 없어요.</p></div></div>
     <div class="card"><h2 id="m-ftitle">자산 추가</h2>
       <form id="m-form" class="mform">
-        <label>이름<input name="name" required maxlength="60" placeholder="예: TIGER 미국S&amp;P500"></label>
+        <label style="position:relative">이름 (검색)<input name="name" required maxlength="60" autocomplete="off" placeholder="종목·ETF·코인 이름이나 티커" role="combobox" aria-autocomplete="list" aria-controls="m-sug" aria-expanded="false"><div id="m-sug" class="sug" role="listbox"></div></label>
         <label>계좌<select name="account"><option>일반</option><option>퇴직연금</option><option>연금저축</option><option>ISA</option><option>예금·현금</option></select></label>
         <label>자산 종류<select name="group"><option>국내주식</option><option>미국주식</option><option>채권</option><option>금</option><option>코인</option><option>현금</option></select></label>
         <p style="font-size:12px;margin:0">ETF는 담고 있는 자산 기준으로 고르세요. 예: 미국S&amp;P500 ETF는 미국주식</p>
@@ -1551,6 +1575,175 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
    "region": "국내",
    "basis": "증권사 리포트 5곳",
    "dividend": "확인 못함"
+  },
+  {
+   "region": "코인",
+   "name": "비트코인 (BTC)",
+   "sector": "코인 · 시가총액 1위",
+   "price": "43,180달러 (12/6 09:10)",
+   "mcap": "확인 못함",
+   "dividend": "없음",
+   "basis": "SC·펀드스트랫 2027 전망 (SC는 목표가 절반 하향)",
+   "targets": [
+    [
+     "스탠다드차타드",
+     "100,000달러",
+     "2027년 말, 12/4 20만에서 하향"
+    ],
+    [
+     "스탠다드차타드",
+     "60,000달러",
+     "2026년 말, 10만에서 하향"
+    ],
+    [
+     "펀드스트랫",
+     "신고가 전망",
+     "2027년, 목표가 숫자 없음, 비중확대 유지"
+    ]
+   ],
+   "consensus": "기관 전망이 크게 엇갈림",
+   "earnings": [
+    "2025년 10월 최고가 약 12.6만달러 대비 약 -66%",
+    "일주일 -27.2%, 공포탐욕지수 6 (12/4)",
+    "미국 현물 ETF 12/4 하루 -7.16억달러 유출"
+   ],
+   "thesis": [
+    "미국 현물 ETF로 기관 자금이 드나드는 가장 큰 코인",
+    "펀드스트랫은 금융자산 토큰화, 에이전트형 AI, 4년 주기를 2027년 상승 근거로 들었어요",
+    "SC도 목표가를 낮췄지만 2027년 말 10만달러는 지금보다 높은 수준이에요"
+   ],
+   "risks": [
+    "SC: 공개키가 노출된 약 200만 BTC(사토시 추정 110만 포함)가 양자·AI 공격에 취약, 2~3년에 걸친 지갑 이전 필요",
+    "탈중앙 구조라 보안 업그레이드 합의가 느릴 수 있어요",
+    "ETF 자금 유출이 이어지고 있어요"
+   ],
+   "sources": [
+    [
+     "The Block: SC 비트코인 목표가 절반 하향 (12/4)",
+     "https://www.theblock.co/news/markets/2026-12-04-standard-chartered-bitcoin-price-targets-revised-ai-quantum-risks-450663"
+    ],
+    [
+     "디지털투데이: 펀드스트랫 2027 전망",
+     "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720515"
+    ],
+    [
+     "코리안투데이 디지털자산 12/6",
+     "https://www.thekorean.today/62832"
+    ],
+    [
+     "블록미디어 공포탐욕지수 12/4",
+     "https://www.blockmedia.co.kr/archives/1174553"
+    ]
+   ]
+  },
+  {
+   "region": "코인",
+   "name": "이더리움 (ETH)",
+   "sector": "코인 · 스마트계약 플랫폼",
+   "price": "1,283달러 (12/5)",
+   "mcap": "확인 못함",
+   "dividend": "스테이킹 보상 있음 (수치 확인 못함)",
+   "basis": "SC ETH/BTC 비율 2배 전망 + 펀드스트랫 2027 신고가 전망",
+   "targets": [
+    [
+     "스탠다드차타드",
+     "ETH/BTC 비율 2배",
+     "향후 몇 달, 12/4 리포트"
+    ],
+    [
+     "펀드스트랫",
+     "신고가 전망",
+     "2027년, 숫자 없음"
+    ]
+   ],
+   "consensus": "확인 못함",
+   "earnings": [
+    "최고가 4,946달러(2025년 8월) 대비 -74%",
+    "미국 현물 ETF 보유액 76.5억달러, 11/5~12/4 거의 매일 유출"
+   ],
+   "thesis": [
+    "SC는 양자 문제를 비트코인 고유 문제로 보고, 이더리움은 상대적으로 덜 불리하다고 봤어요",
+    "토큰화 자산이 주로 올라가는 플랫폼"
+   ],
+   "risks": [
+    "글램스터담 업그레이드 지연 가능성 (테스트넷 12/15로 연기)",
+    "12/1 데드크로스, 200일 이동평균 약 2,086달러 아래",
+    "보유 기업이 대출 상환 위해 ETH 절반 넘게 매도한 사례"
+   ],
+   "sources": [
+    [
+     "The Block: SC 비트코인 목표가 절반 하향 (12/4)",
+     "https://www.theblock.co/news/markets/2026-12-04-standard-chartered-bitcoin-price-targets-revised-ai-quantum-risks-450663"
+    ],
+    [
+     "디지털투데이: 펀드스트랫 2027 전망",
+     "https://www.digitaltoday.co.kr/news/articleView.html?idxno=720515"
+    ],
+    [
+     "24/7 Wall St. 이더리움·솔라나 회복 비교 (12/5)",
+     "https://247wallst.com/investing/cryptocurrency/2026/12/05/solana-or-ethereum-which-crypto-could-recover-faster-after-a-70-crash/"
+    ]
+   ]
+  },
+  {
+   "region": "코인",
+   "name": "솔라나 (SOL)",
+   "sector": "코인 · 고속 블록체인",
+   "price": "54.21달러 (12/5)",
+   "mcap": "약 321억달러",
+   "dividend": "스테이킹 보상 있음 (수치 확인 못함)",
+   "basis": "24/7 Wall St. 분석: 과거 70% 폭락 후 회복이 더 빨랐음",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "최고가 293.31달러(2025년 1월) 대비 -81.5%",
+    "최근 30일 비트코인 대비 +10.3%",
+    "미국 현물 ETF 보유액 9.55억달러"
+   ],
+   "thesis": [
+    "과거 70% 폭락 뒤 이더리움보다 빨리 회복한 기록",
+    "Forward Industries가 공급량의 약 1.5%(870만 SOL)를 보유하며 계속 매수"
+   ],
+   "risks": [
+    "최고가 회복까지 약 355% 상승이 필요해요",
+    "12/2 데드크로스, 200일 이동평균 약 87달러 아래",
+    "4개 코인 중 변동성이 가장 커요"
+   ],
+   "sources": [
+    [
+     "24/7 Wall St. 이더리움·솔라나 회복 비교 (12/5)",
+     "https://247wallst.com/investing/cryptocurrency/2026/12/05/solana-or-ethereum-which-crypto-could-recover-faster-after-a-70-crash/"
+    ]
+   ]
+  },
+  {
+   "region": "코인",
+   "name": "엑스알피 (XRP)",
+   "sector": "코인 · 국제 송금",
+   "price": "약 0.60달러 (12/5 기사 기준)",
+   "mcap": "확인 못함",
+   "dividend": "없음",
+   "basis": "ETF 자금 유입 + 양자 대응 일정 앞당김",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "4분기에만 -46% 이상",
+    "12/3 XRP 현물 ETF 순유입 57만달러 (같은 날 비트코인 ETF -7.16억, 이더리움 ETF -1.55억달러)"
+   ],
+   "thesis": [
+    "리플이 양자내성 보안 목표를 2028년에서 2027년으로 앞당겼어요",
+    "하락장에서도 ETF로 돈이 들어온 유일한 코인"
+   ],
+   "risks": [
+    "ETF 유입 규모가 아주 작아요",
+    "가격이 2024년 대선 직후 수준으로 되돌아갔어요"
+   ],
+   "sources": [
+    [
+     "AMBCrypto: XRP 양자 대응·ETF 유입 (12/5)",
+     "https://ambcrypto.com/xrpl-targets-2027-for-quantum-resistance-as-xrp-etf-inflows-defy-price-weakness/"
+    ]
+   ]
   }
  ],
  "watch": [
@@ -1869,7 +2062,8 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
   "주식 비중 50% 미만 ETF는 100%까지 담을 수 있지만, 원금 보장은 아니에요.",
   "금융감독원은 2027년 1월부터 ETF 매매 화면에 투자한도와 위험등급을 함께 보여줄 계획이에요.",
   "70% 한도 완화는 논의 중이지만 확정되지 않았어요 (11월 기준)."
- ]
+ ],
+ "coinnote": "코인 분석가는 지금 하락 추세와 극단적 공포 때문에 자산배분 제안 비중을 0%로 두고 있어요. 아래는 장기 관점의 정보 정리이고, 추천이 아니에요."
 }
 </script>
 <script>
@@ -1904,6 +2098,44 @@ var on=TEAM.filter(function(p){return p.s!=='idle'}).length,dn=TEAM.filter(funct
 $('sum').innerHTML='<span class="chip">출근 <b>'+on+'/'+TEAM.length+'</b></span><span class="chip">완료 리포트 <b>'+dn+'건</b></span><span class="chip badge">'+esc(R.asof||'')+'</span>';
 $('bar').innerHTML=ALLOC.map(function(a){return '<div style="width:'+(+a[1]||0)+'%;background:'+a[2]+'"></div>'}).join('');
 $('rows').innerHTML=ALLOC.map(function(a){return '<div class="row"><span class="sw" style="background:'+a[2]+'"></span><span>'+esc(a[0])+'<small style="display:block;color:var(--muted)">'+esc(a[3])+'</small></span><b>'+(+a[1]||0)+'%</b></div>'}).join('');
+
+// ---- AI 사원 업무 재생
+var ST2={off:'출근 전',col:'자료 수집 중',ana:'분석 중',rep:'보고 중',done:'완료',idle:'대기'};
+function cardOf(i){return $('office').querySelector('.desk-card[data-i="'+i+'"]')}
+function setSt(i,st,bub){var c=cardOf(i);if(!c)return;c.className=c.className.replace(/\bst-\w+/g,'').replace(/\bs-\w+/g,'').trim()+' st-'+st+' s-'+(st==='done'?'done':st==='off'?'idle':st);
+ if(bub!=null){var b=c.querySelector('.bub');b.textContent=bub;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+ var sm=c.querySelector('.tag small');if(sm)sm.textContent=TEAM[i].r+' · '+(ST2[st]||'')}
+function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
+var RT=[],LOGN=0;
+function logLine(who,txt){var li=el('li');var b=el('b',null,who);li.appendChild(b);li.appendChild(document.createTextNode(' '+txt));$('o-log').appendChild(li);$('o-log').scrollTop=1e5;LOGN++}
+function plan(){var ev=[],t=300,chief=0,staff=[];TEAM.forEach(function(p,i){if(p.g==='c')chief=i;else staff.push(i)});
+ ev.push([0,function(){TEAM.forEach(function(p,i){setSt(i,'off','출근 전')});$('o-log').textContent='';LOGN=0;$('o-prog').style.width='0';setSt(chief,'idle','보고 기다리는 중');logLine('07:46','예약 작업 시작, 분석팀 출근')}]);
+ staff.forEach(function(i,k){var p=TEAM[i],r=p.rep,st=t+k*450;
+  if(!r){ev.push([st,function(){setSt(i,'idle','오늘은 대기');logLine(p.n,'오늘 맡은 조사 없음')}]);return}
+  var row=(r.table&&r.table[1])||[],q=row[0]||p.n,val=row.length>1?(row[1]+(row[2]?' ('+row[2]+')':'')):'';
+  ev.push([st,function(){setSt(i,'col','검색: '+short(q,10));logLine(p.n,'출근, '+q+' 자료 찾는 중')}]);
+  ev.push([st+1800,function(){setSt(i,'ana',short(val||'숫자 확인',12));logLine(p.n,(val?q+' '+val+' 확인, ':'')+'원인 분석 중')}]);
+  ev.push([st+3800,function(){setSt(i,'rep','팀장님께 보고');logLine(p.n,'→ 수석 전략가에게 보고: '+short(r.summary,46))}]);
+  ev.push([st+4800,function(){setSt(i,'done',r.bubble||'완료');$('o-prog').style.width=Math.round((k+1)/(staff.length+1)*100)+'%'}]);
+ });
+ var end=t+(staff.length-1)*450+5200,cr=TEAM[chief].rep;
+ ev.push([end,function(){setSt(chief,'ana','보고서 '+staff.length+'건 취합');logLine(TEAM[chief].n,'보고서 '+staff.length+'건 받아서 종합 중')}]);
+ ev.push([end+1800,function(){setSt(chief,'ana','비중 결정 중');logLine(TEAM[chief].n,'자산배분 결정: '+ALLOC.map(function(a){return a[0]+' '+a[1]+'%'}).join(', '))}]);
+ ev.push([end+3400,function(){setSt(chief,'done',cr?cr.bubble:'종합 끝');logLine(TEAM[chief].n,'오늘 결론: '+((R.view||{}).regime||''));logLine('완료','리포트 게시 · '+(R.asof||''));$('o-prog').style.width='100%';$('o-title').textContent='오늘 아침 작업 끝 ('+(R.updated||'')+')'}]);
+ return ev}
+function finalState(){$('o-log').textContent='';var ev=plan();ev.forEach(function(e){e[1]()})}
+function replay(){RT.forEach(clearTimeout);RT=[];$('o-title').textContent='오늘 아침 작업 다시 보는 중…';plan().forEach(function(e){RT.push(setTimeout(e[1],e[0]))})}
+$('o-replay').onclick=replay;
+(function(){var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,k='aiteam.seen',seen=null;try{seen=localStorage.getItem(k)}catch(e){}
+ if(!reduce&&seen!==R.updated){try{localStorage.setItem(k,R.updated||'')}catch(e){}replay()}else finalState()})();
+$('t-office').querySelector('.chips').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var q=b.dataset.q,a='';
+ var done=TEAM.filter(function(p){return p.rep&&p.rep.status==='done'}).length;
+ if(q==='att')a='출근 '+TEAM.length+'명 중 '+done+'명이 오늘 리포트를 냈어요. 기준: '+(R.asof||'')+', 작업일 '+(R.updated||'')+'.';
+ else if(q==='busy'){var m=TEAM.filter(function(p){return p.rep}).map(function(p){return [p.n,(p.rep.table||[]).length+(p.rep.sources||[]).length]}).sort(function(x,y){return y[1]-x[1]})[0];a=m?m[0]+'가 지표와 출처를 가장 많이('+m[1]+'개) 챙겼어요.':'아직 기록이 없어요.'}
+ else if(q==='sum')a=(R.view||{}).regime||'';
+ else if(q==='risk')a=((R.view||{}).next||[]).join(' · ');
+ $('o-ans').textContent=a});
+
 // 투자 관점
 (function(){var v=R.view||{};$('v-regime').textContent=v.regime||'';
  $('v-basis').innerHTML=(v.basis||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
@@ -1947,7 +2179,7 @@ $('office').addEventListener('click',function(e){
 (function(){var L=R.stocks||[];
  function sbtn(s,i){return '<button type="button" class="card scard" data-s="'+i+'"><b style="font-size:16px">'+esc(s.name)+'</b><span class="tag2">'+esc(s.sector)+'</span><p style="margin:6px 0 0">'+esc(s.price)+'</p><p style="margin:2px 0 0">배당: '+esc(s.dividend||'확인 못함')+(s.mcap&&s.mcap!=='확인 못함'?' · 시총 '+esc(s.mcap):'')+'</p><p style="margin:2px 0 0;font-size:12px;color:var(--muted)">근거: '+esc(s.basis||'')+'</p></button>'}
  var g={};L.forEach(function(s,i){(g[s.region||'기타']=g[s.region||'기타']||[]).push(sbtn(s,i))});
- $('s-list').innerHTML=['해외','국내','기타'].filter(function(k){return g[k]}).map(function(k){return '<h3 class="gh">'+(k==='해외'?'해외 장기 종목':k==='국내'?'국내 장기 종목':'기타')+'</h3>'+g[k].join('')}).join('');
+ $('s-list').innerHTML=['해외','국내','코인','기타'].filter(function(k){return g[k]}).map(function(k){return '<h3 class="gh">'+(k==='해외'?'해외 장기 종목':k==='국내'?'국내 장기 종목':k==='코인'?'코인 (장기 관점)':'기타')+'</h3>'+(k==='코인'&&R.coinnote?'<p class="warn">'+esc(R.coinnote)+'</p>':'')+g[k].join('')}).join('');
  var EL=R.etfs||[],eg={};EL.forEach(function(e){(eg[e.market]=eg[e.market]||[]).push(e)});
  $('e-list').innerHTML=Object.keys(eg).map(function(k){return '<p class="sh" style="margin:6px 2px">'+esc(k)+'</p>'+eg[k].map(function(e){return '<div class="card"><b>'+esc(e.name)+'</b><span class="tag2">'+esc(e.type)+'</span><table class="tbl" style="margin-top:6px"><tbody><tr><td>총보수</td><td>'+esc(e.fee)+'</td></tr><tr><td>배당(분배)</td><td>'+esc(e.dist)+'</td></tr><tr><td>순자산</td><td>'+esc(e.aum)+'</td></tr><tr><td>퇴직연금</td><td style="white-space:normal">'+esc(e.pension)+'</td></tr></tbody></table><p style="margin:6px 0 0;font-size:13px">'+esc(e.note)+'</p></div>'}).join('')}).join('');
  $('e-rule').innerHTML=(R.pensionrule||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
@@ -2040,6 +2272,30 @@ function aiPrompt(){var v=R.view||{};
  return '아래는 내 투자 자산 목록이야. 한국어로 분석해줘.\n\n[보유 자산]\n'+HOLD.map(function(h){return '- '+h.name+' | 계좌: '+h.account+' | 종류: '+h.group+' | 평가금액 '+Math.round(h.value)+'원'+(h.cost?' | 매입금액 '+Math.round(h.cost)+'원':'')}).join('\n')
  +'\n\n[오늘 시장 판단 ('+(R.asof||'')+')]\n'+(v.regime||'')+'\n제안 비중: '+ALLOC.map(function(a){return a[0]+' '+a[1]+'%'}).join(', ')
  +'\n\n분석해 줄 것: 1) 전체 구성과 분산 정도 평가 2) 계좌별(특히 퇴직연금 위험자산 70% 한도) 점검 3) 오늘 시장 상황에서 눈여겨볼 위험 4) 배당·비용(ETF 보수) 관점 5) 생각해볼 만한 조정 방향. 확인 못한 정보는 추측하지 말고, 투자 권유가 아닌 참고 의견으로 써줘.'}
+
+// ---- 종목 검색
+var BUILTIN=[['삼성전자','국내주식'],['SK하이닉스','국내주식'],['LG에너지솔루션','국내주식'],['삼성바이오로직스','국내주식'],['현대차','국내주식'],['기아','국내주식'],['셀트리온','국내주식'],['NAVER','국내주식'],['카카오','국내주식'],['KB금융','국내주식'],['신한지주','국내주식'],['POSCO홀딩스','국내주식'],['삼성SDS','국내주식'],['한화에어로스페이스','국내주식'],['HD현대중공업','국내주식'],['삼성SDI','국내주식'],['LG화학','국내주식'],
+['애플 (AAPL)','미국주식'],['마이크로소프트 (MSFT)','미국주식'],['엔비디아 (NVDA)','미국주식'],['아마존 (AMZN)','미국주식'],['알파벳 (GOOGL)','미국주식'],['메타 (META)','미국주식'],['테슬라 (TSLA)','미국주식'],['브로드컴 (AVGO)','미국주식'],['버크셔 해서웨이 (BRK.B)','미국주식'],['JP모건 (JPM)','미국주식'],['일라이릴리 (LLY)','미국주식'],['비자 (V)','미국주식'],
+['TIGER 200','국내주식'],['KODEX 코스닥150','국내주식'],['KODEX 미국나스닥100','미국주식'],['TIGER 미국테크TOP10','미국주식'],['SOL 미국배당다우존스','미국주식'],['ACE 미국배당다우존스','미국주식'],['KODEX 미국배당다우존스','미국주식'],['ACE 미국S&P500','미국주식'],['RISE 종합채권(A-이상)액티브','채권'],['TIGER KRX금현물','금'],['TIGER 머니마켓액티브','현금'],['KODEX CD금리액티브(합성)','현금'],
+['VOO','미국주식'],['SPY','미국주식'],['QQQ','미국주식'],['TLT','채권'],['GLD','금'],
+['예금','현금'],['CMA','현금'],['파킹통장','현금']];
+function typeGroup(t){t=String(t||'');if(/채권|국채/.test(t))return '채권';if(/금$|^금/.test(t))return '금';if(/현금|MMF|머니/.test(t))return '현금';if(/국내/.test(t))return '국내주식';return '미국주식'}
+function sugList(){var L=[],seen={};function add(n,g,k){var key=normName(n);if(!key||seen[key])return;seen[key]=1;L.push({n:n,g:g,k:k})}
+ (R.stocks||[]).forEach(function(s){add(s.name,s.region==='코인'?'코인':s.region==='국내'?'국내주식':'미국주식',s.region==='코인'?'코인':s.region==='국내'?'국내 종목':'해외 종목')});
+ (R.etfs||[]).forEach(function(e){add(e.name,typeGroup(e.type),'ETF · '+e.type)});
+ BUILTIN.forEach(function(b){add(b[0],b[1],b[1])});
+ return L}
+var SUG=null;
+function showSug(){var inp=$('m-form').name,box=$('m-sug'),q=normName(inp.value);SUG=SUG||sugList();box.textContent='';
+ if(!q){box.classList.remove('on');inp.setAttribute('aria-expanded','false');return}
+ var hit=SUG.filter(function(x){var n=normName(x.n),tk=(x.n.match(/\(([A-Z.]+)\)/)||[])[1];return n.indexOf(q)>=0||(tk&&tk.toLowerCase().indexOf(q)===0)}).slice(0,8);
+ if(!hit.length){box.classList.remove('on');inp.setAttribute('aria-expanded','false');return}
+ hit.forEach(function(x){var b=el('button');b.type='button';b.setAttribute('role','option');b.appendChild(el('span',null,x.n));b.appendChild(el('small',null,x.k));
+  b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){inp.value=x.n;$('m-form').group.value=x.g;box.classList.remove('on');inp.setAttribute('aria-expanded','false');$('m-form').value.focus()};box.appendChild(b)});
+ box.classList.add('on');inp.setAttribute('aria-expanded','true')}
+$('m-form').name.addEventListener('input',showSug);
+$('m-form').name.addEventListener('focus',showSug);
+$('m-form').name.addEventListener('blur',function(){setTimeout(function(){$('m-sug').classList.remove('on')},150)});
 $('m-cancel').onclick=resetForm;
 $('m-form').addEventListener('submit',function(e){
  e.preventDefault();if((!DB&&!LOCAL)||BUSY)return;var f=e.target;var val=num(f.value.value),cost=num(f.cost.value);
