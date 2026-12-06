@@ -66,6 +66,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
 .panel ul{padding-left:18px;margin:8px 0;color:var(--muted)}
 .mform{display:grid;gap:10px}.mform label{display:grid;gap:4px;font-size:13px;font-weight:600}.mform input,.mform select{font:400 15px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}.pbtn{flex:1;border:0;border-radius:10px;padding:10px;background:var(--ink);color:var(--bg);font:600 14px "IBM Plex Sans KR",sans-serif}.hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.hrow .nm{flex:1;min-width:0}.hrow .nm small{display:block;color:var(--muted);font-size:12px}.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 8px;font:13px "IBM Plex Sans KR",sans-serif}.up{color:var(--coral)}.dn{color:var(--col)}
 .gh{font:400 18px Jua,'IBM Plex Sans KR',sans-serif;margin:18px 2px 6px}.warn{background:var(--surface);border:1px solid var(--coral);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.fd{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}.fd i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}.fd .w{background:var(--coral)}.fd .o{background:var(--ok)}.fd .n{background:var(--col)}
 .sh{font:600 14px "IBM Plex Sans KR",sans-serif;margin:12px 0 4px}.ul{margin:4px 0;padding-left:18px;color:var(--muted)}.ul li{margin:3px 0}
 .detail{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}.detail.on{display:flex}
 .dtop{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}.dtop h2{font-size:20px}.dtop small{color:var(--muted);font-size:12px}
@@ -99,14 +100,21 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
       <div class="bar" id="bar"></div><div id="rows"></div></div>
   </section>
   <section id="t-stock">
-    <div class="card"><h2>장기투자 종목 노트</h2><p>국내외 고성장 후보와 대형 우량주를 모은 리서치 노트예요. 추천이 아니고, 종목을 누르면 실적, 10배 시나리오, 리스크를 볼 수 있어요.</p></div>
+    <div class="card"><h2>장기투자 종목·ETF</h2><p>국내외 장기 보유 후보와 ETF를 모은 리서치 노트예요. 종목마다 추천 근거를 표시했고, 누르면 실적, 배당, 리스크를 볼 수 있어요. 추천이 아니에요.</p></div>
     <div id="s-list"></div>
+    <h3 class="gh">ETF</h3><div id="e-list"></div>
+    <div class="card"><h2>퇴직연금 규칙</h2><ul class="ul" id="e-rule"></ul></div>
     <div class="card"><h2>주의 업종</h2><ul class="ul" id="s-watch"></ul></div>
+    <div class="card"><h2>ETF 출처</h2><div id="e-src"></div></div>
   </section>
   <section id="t-mine">
     <div class="card"><h2>내 자산</h2><p id="m-state">불러오는 중…</p>
       <div id="m-total" style="font:600 22px 'IBM Plex Sans KR',sans-serif;margin:6px 0"></div>
       <div class="bar" id="m-bar"></div><div id="m-groups"></div></div>
+    <div class="card" id="m-ana" style="display:none"><h2>자산 분석</h2><div id="m-find"></div>
+      <h3 class="sh">예상 연간 배당</h3><div id="m-div"></div>
+      <button type="button" class="pbtn" id="m-ai" style="width:100%;margin-top:12px">AI 분석 받기</button>
+      <p id="m-aist" style="font-size:12px;margin:6px 0 0"></p><div id="m-aiout" class="para" style="white-space:pre-wrap;color:var(--ink)"></div></div>
     <div class="card"><h2>계좌별</h2><div id="m-acc"><p>등록한 자산이 없어요.</p></div></div>
     <div class="card"><h2 id="m-ftitle">자산 추가</h2>
       <form id="m-form" class="mform">
@@ -126,7 +134,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
   </section>
 </main>
 <nav id="nav">
-  <button class="on" data-t="office">사무실</button><button data-t="view">투자 관점</button><button data-t="alloc">자산배분</button><button data-t="stock">종목 노트</button><button data-t="mine">내 자산</button>
+  <button class="on" data-t="office">사무실</button><button data-t="view">투자 관점</button><button data-t="alloc">자산배분</button><button data-t="stock">종목·ETF</button><button data-t="mine">내 자산</button>
 </nav>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="d-title"><div class="dtop"><button type="button" class="back" id="d-back" aria-label="뒤로">←</button><div style="flex:1;min-width:0"><h2 id="d-title"></h2><small id="d-sub"></small></div></div><div class="dbody" id="d-body"></div></div>
@@ -889,97 +897,97 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
   },
   "종목 발굴": {
    "status": "done",
-   "bubble": "국내외 12종목 정리",
+   "bubble": "국내외 장기·ETF 정리",
    "asof": "12/6 기준",
-   "summary": "국내 대형주에 더해 해외 고성장 후보 7종목을 추가했어요. 양자컴퓨터(아이온큐, 디웨이브), 휴머노이드(어질리티), AI 데이터센터·클라우드(어플라이드 디지털, 아이렌), 음성 AI(사운드하운드), 배달 로봇(서브)이에요. 대부분 적자라 변동성이 매우 커요. 추천이 아니에요.",
+   "summary": "장기 보유 관점으로 국내 5종목, 미국 7종목, ETF 14개를 정리했어요. 미국은 대형·고수익성·저변동·배당 조건을 통과한 우량주와 반도체 대표주로 골랐고, ETF는 보수, 배당률, 퇴직연금 가능 여부를 붙였어요. 각 종목에 추천 근거를 표시했어요.",
    "table": [
     [
-     "종목",
-     "시가총액·주가",
-     "핵심 숫자"
+     "구분",
+     "종목·ETF",
+     "근거"
     ],
     [
-     "아이온큐",
-     "34.65달러 (12/3)",
-     "3Q 매출 +336%, 수주잔고 12억달러"
+     "미국 배당 우량",
+     "펩시코·코카콜라·ADP",
+     "대형·고ROIC·저변동·배당 조건 검색"
     ],
     [
-     "디웨이브",
-     "약 36억달러",
-     "1~9월 수주 +611%, 고점 대비 -70%"
+     "미국 헬스케어",
+     "암젠",
+     "조건 검색 + Schwab 최선호 업종"
     ],
     [
-     "어질리티",
-     "약 20.7억달러",
-     "조건부 주문 약 3억달러"
+     "미국 산업재",
+     "유니온퍼시픽",
+     "모건스탠리 2027 최선호 업종"
     ],
     [
-     "어플라이드 디지털",
-     "약 34.7억달러",
-     "분기 매출 +322%"
+     "미국 반도체",
+     "퀄컴·KLA",
+     "AI 모델 선정 + 전문가 검증"
     ],
     [
-     "아이렌",
-     "약 50.2억달러",
-     "수주잔고 203억달러"
+     "국내 반도체",
+     "삼성전자·SK하이닉스",
+     "증권사 리포트·설문"
     ],
     [
-     "사운드하운드",
-     "약 14.1억달러",
-     "2027 매출 가이던스 3.5~4억달러"
+     "국내 헬스케어",
+     "셀트리온·삼성바이오로직스",
+     "증권사 리포트"
     ],
     [
-     "서브 로보틱스",
-     "약 2억달러",
-     "2026 매출 가이던스 1,200만달러"
+     "국내 AI 서비스",
+     "삼성SDS",
+     "증권사 리포트 5곳"
     ],
     [
-     "SK하이닉스",
-     "1,253,000원",
-     "목표가 105만~380만원"
+     "연금용 ETF",
+     "S&P500·나스닥100·배당다우존스",
+     "보수 0.01% 안팎"
     ],
     [
-     "셀트리온",
-     "약 21만원대",
-     "목표가 27만~35만원"
+     "배당 ETF",
+     "SCHD 3.6% · JEPI 7.4%",
+     "미국 상장, 연금 직접 매수 불가"
     ]
    ],
    "analysis": [
-    "고성장 후보는 세 테마로 모였어요. 첫째 양자컴퓨터: NSA의 양자내성암호 촉구로 12/3 아이온큐 +20%, 디웨이브 +13%, 리게티 +16% 급등했어요. 둘째 AI 인프라 소형주: 매출이 몇 배씩 늘지만 부채와 자금 조달이 부담이에요. 셋째 로봇: 아직 매출은 작지만 실제 현장 배치가 시작됐어요.",
-    "분석팀 해석: 10배가 되려면 시가총액이 작고, 매출이 몇 배로 커질 근거(수주잔고, 가이던스)가 있어야 해요. 수주잔고가 시가총액보다 큰 아이렌, 가이던스가 큰 사운드하운드가 숫자상 근거가 있는 편이고, 디웨이브와 어질리티는 아직 기대 비중이 커요.",
-    "국내 대형주(반도체, 헬스케어, AI 서비스)는 안정성 참고용으로 아래에 남겨뒀어요. 국내 소형 고성장주는 아직 출처를 확보하지 못해서 매일 아침 조사에 넣었어요."
+    "미국 장기 후보는 두 갈래예요. 하나는 시가총액 1,000억달러 이상, ROIC 12% 이상, 베타 1 미만, 배당을 주는 우량주 조건 검색을 통과한 펩시코, 코카콜라, 암젠, ADP, 유니온퍼시픽이에요. 펩시코는 배당 4.2%, PER 17.9배로 가장 싸고, ADP는 ROIC 34%로 가장 효율적이에요.",
+    "다른 하나는 성장 쪽 대형주예요. Investing.com의 AI 선정 모델과 전문가 검증에서 1위인 퀄컴(적정가치 대비 약 25% 상승여력)과 애널리스트 매도 의견이 없는 KLA를 넣었어요.",
+    "ETF는 연금 계좌용 국내 상장 상품과 미국 상장 배당 ETF로 나눴어요. TIGER 미국배당다우존스는 SCHD와 같은 지수를 따르고 연 2.91% 월배당이에요. JEPI는 분배금 7.4%로 높지만 상승장 수익이 제한되는 구조예요.",
+    "분석팀 해석: 장기 투자는 지수 ETF로 바탕을 깔고, 개별 종목은 일부로 더하는 구조가 흔하게 쓰여요. 퇴직연금은 70% 위험자산 한도가 있어 채권형 ETF로 30%를 채워야 해요."
    ],
    "outlook": [
-    "양자주는 테마 뉴스에 하루 ±20%씩 움직여서, 뉴스 확인이 특히 중요해요.",
-    "AI 인프라 소형주는 이번 주 FOMC 금리 결정과 AI 투자 회수 논란에 민감해요.",
-    "어질리티는 2027년 상반기 Digit 5 초기 공급이 첫 시험대예요.",
-    "스페이스X 보호예수 해제(12/8)가 성장주 전반 수급에 영향을 줄 수 있어요."
+    "FOMC에서 금리를 올리면 배당주와 장기채 ETF 가격이 흔들릴 수 있어요.",
+    "미국 우량주 가격은 12/1~12/2 기사 기준이라 오늘 가격과 다를 수 있어요.",
+    "퇴직연금 위험자산 70% 한도 완화 논의가 확정되면 반영할게요."
    ],
    "charts": [],
    "sources": [
     [
-     "IonQ 3분기 실적",
-     "https://finance.yahoo.com/technology/ai/articles/ionq-announces-record-3q26-revenues-210500840.html"
+     "Investing.com 2027 장기 보유 5종목 (야후 파이낸스)",
+     "https://finance.yahoo.com/markets/stocks/articles/2027-stock-picks-5-set-131317335.html"
     ],
     [
-     "D-Wave 3분기 실적",
-     "https://www.stocktitan.net/news/QBTS/d-wave-reports-third-quarter-2026-4l7rpx777rxa.html"
+     "Investing.com 2027 톱10 종목",
+     "https://www.investing.com/academy/stock-picks/top-10-stocks-for-2027/"
     ],
     [
-     "Motley Fool 12/3 양자주",
-     "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
+     "24/7 Wall St. 모건스탠리 2027 산업재",
+     "https://247wallst.com/investing/2026/12/04/morgan-stanley-names-industrials-its-top-sector-for-2027-these-3-dividend-stocks-stand-out/"
     ],
     [
-     "야후 파이낸스 소형 AI주",
-     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+     "Schwab 섹터 전망 (12/4)",
+     "https://www.schwab.com/learn/story/stock-sector-outlook"
     ],
     [
-     "Motley Fool 휴머노이드",
-     "https://www.fool.com/investing/2026/12/05/the-humanoid-robot-stock-nobody-is-talking-about-could-be-2027s-biggest-winner/"
+     "연금 ETF 비교 (해빗팩토리, 12/4 기준)",
+     "https://pension.habitfactory.co/retirement-pension-etf"
     ],
     [
-     "스페이스X 보호예수 일정",
-     "https://www.investing.com/analysis/spacex-lockup-countdown-when-shares-may-become-safer-to-buy-200682574"
+     "퇴직연금 70% 규칙 정리 (2026년 11월 기준)",
+     "https://tilnote.io/pages/6afa495e58258d5dd1ca5a8c"
     ],
     [
      "이투데이 2027 증시 대전망",
@@ -1070,221 +1078,211 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
  },
  "stocks": [
   {
-   "track": "high",
-   "name": "아이온큐 (IONQ)",
-   "sector": "미국 · 양자컴퓨터",
-   "price": "34.65달러 (12/3, +20.3%)",
+   "region": "해외",
+   "name": "펩시코 (PEP)",
+   "sector": "미국 · 필수소비재",
+   "price": "142.19달러 (12/1 기사 기준)",
+   "mcap": "약 1,960억달러",
+   "dividend": "약 4.2%",
+   "basis": "우량주 조건 검색(대형·고ROIC·저변동·배당) 통과",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "PER 17.9배로 검색 통과 5종목 중 가장 낮아요",
+    "5년 매출 연평균 성장 5.9%, ROIC 17.6%"
+   ],
+   "thesis": [
+    "경기에 덜 민감한 필수소비재, 주가 변동성(베타 0.32)이 낮아요",
+    "배당수익률이 5종목 중 가장 높아요"
+   ],
+   "risks": [
+    "성장 속도가 느려 큰 수익보다는 안정형이에요"
+   ],
+   "sources": [
+    [
+     "Investing.com 2027 장기 보유 5종목 (야후 파이낸스)",
+     "https://finance.yahoo.com/markets/stocks/articles/2027-stock-picks-5-set-131317335.html"
+    ]
+   ]
+  },
+  {
+   "region": "해외",
+   "name": "코카콜라 (KO)",
+   "sector": "미국 · 필수소비재",
+   "price": "95.94달러 (12/1 기사 기준)",
+   "mcap": "약 4,127억달러",
+   "dividend": "약 2.2%",
+   "basis": "우량주 조건 검색 통과",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "5년 매출 연평균 성장 7.7%, ROIC 16.3%",
+    "PER 28.5배"
+   ],
+   "thesis": [
+    "베타 0.27로 5종목 중 가장 덜 흔들려요",
+    "미국 배당다우존스 ETF의 상위 구성종목이기도 해요"
+   ],
+   "risks": [
+    "PER이 높은 편이라 가격 매력은 펩시코보다 낮아요"
+   ],
+   "sources": [
+    [
+     "Investing.com 2027 장기 보유 5종목 (야후 파이낸스)",
+     "https://finance.yahoo.com/markets/stocks/articles/2027-stock-picks-5-set-131317335.html"
+    ]
+   ]
+  },
+  {
+   "region": "해외",
+   "name": "암젠 (AMGN)",
+   "sector": "미국 · 헬스케어",
+   "price": "466.52달러 (12/1 기사 기준)",
+   "mcap": "약 2,524억달러",
+   "dividend": "약 2.2%",
+   "basis": "우량주 조건 검색 통과 + Schwab 헬스케어 최선호",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "5년 매출 연평균 성장 7.6%, ROIC 17.4%",
+    "PER 27.3배"
+   ],
+   "thesis": [
+    "Schwab이 헬스케어를 최선호로 올렸어요. 2027년 업종 이익 증가율 22.4% 예상",
+    "AI 테마와 상관이 낮아 분산 효과"
+   ],
+   "risks": [
+    "미국 약가 규제"
+   ],
+   "sources": [
+    [
+     "Investing.com 2027 장기 보유 5종목 (야후 파이낸스)",
+     "https://finance.yahoo.com/markets/stocks/articles/2027-stock-picks-5-set-131317335.html"
+    ],
+    [
+     "Schwab 섹터 전망 (12/4)",
+     "https://www.schwab.com/learn/story/stock-sector-outlook"
+    ]
+   ]
+  },
+  {
+   "region": "해외",
+   "name": "ADP (ADP)",
+   "sector": "미국 · 급여·인사 서비스",
+   "price": "315.16달러 (12/1 기사 기준)",
+   "mcap": "약 1,244억달러",
+   "dividend": "약 2.4%",
+   "basis": "우량주 조건 검색 통과",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "ROIC 34%로 5종목 중 가장 높아요",
+    "5년 매출 연평균 성장 7.9%, PER 27.9배"
+   ],
+   "thesis": [
+    "기업 급여 처리라는 반복 매출 구조"
+   ],
+   "risks": [
+    "고용이 줄면 고객사 직원 수 감소 영향 (11월 미국 고용 -6,000명)"
+   ],
+   "sources": [
+    [
+     "Investing.com 2027 장기 보유 5종목 (야후 파이낸스)",
+     "https://finance.yahoo.com/markets/stocks/articles/2027-stock-picks-5-set-131317335.html"
+    ]
+   ]
+  },
+  {
+   "region": "해외",
+   "name": "유니온퍼시픽 (UNP)",
+   "sector": "미국 · 철도(산업재)",
+   "price": "299.06달러 (12/1 기사 기준)",
+   "mcap": "약 1,777억달러",
+   "dividend": "약 1.9%",
+   "basis": "우량주 조건 검색 통과 + 모건스탠리 2027 최선호 업종(산업재)",
+   "targets": [],
+   "consensus": "확인 못함",
+   "earnings": [
+    "ROIC 16%, PER 23.3배"
+   ],
+   "thesis": [
+    "모건스탠리가 2027년 최선호 업종으로 산업재를 꼽았어요 (이익 전망 개선, 수주잔고 확대)"
+   ],
+   "risks": [
+    "경기 민감도가 5종목 중 가장 높아요 (베타 0.85)"
+   ],
+   "sources": [
+    [
+     "Investing.com 2027 장기 보유 5종목 (야후 파이낸스)",
+     "https://finance.yahoo.com/markets/stocks/articles/2027-stock-picks-5-set-131317335.html"
+    ],
+    [
+     "24/7 Wall St. 모건스탠리 2027 산업재",
+     "https://247wallst.com/investing/2026/12/04/morgan-stanley-names-industrials-its-top-sector-for-2027-these-3-dividend-stocks-stand-out/"
+    ]
+   ]
+  },
+  {
+   "region": "해외",
+   "name": "퀄컴 (QCOM)",
+   "sector": "미국 · 반도체",
+   "price": "약 168달러 (12/2 방송 기준)",
    "mcap": "확인 못함",
-   "targets": [],
+   "dividend": "확인 못함 (미국 배당다우존스 ETF 상위 구성종목)",
+   "basis": "Investing.com AI 모델 선정 + 전문가 검증 1위",
+   "targets": [
+    [
+     "InvestingPro 적정가치",
+     "약 210달러",
+     "약 25% 상승여력"
+    ]
+   ],
    "consensus": "확인 못함",
    "earnings": [
-    "3분기(7~9월) 매출 1억7,380만달러, 전년 대비 +336%",
-    "2026년 매출 가이던스 5억500만~5억1,500만달러로 상향",
-    "수주잔고 12억달러로 두 배 넘게 증가",
-    "조정 EBITDA -1억3,360만달러로 아직 영업 적자",
-    "현금 17억달러, 10월 20억달러 증자 반영 시 37억달러"
+    "데이터센터와 온디바이스 AI로 사업 확장, 수주가 2029년까지 잡혀 있다는 평가"
    ],
    "thesis": [
-    "양자컴퓨터 상장사 중 매출 규모가 가장 크고 빠르게 늘고 있어요.",
-    "12/3 NSA가 양자내성암호 전환을 촉구하자 하루 20% 넘게 올랐어요.",
-    "현금이 많아 당분간 자금 걱정은 적은 편이에요."
+    "스마트폰 의존에서 AI 칩으로 다변화"
    ],
-   "tenx": "이미 매출 5억달러대라 10배는 양자컴퓨터가 실제 상용 시장으로 크게 열려야 가능한 시나리오예요.",
    "risks": [
-    "영업 적자 지속, 대규모 증자로 주식 수가 늘어나는 희석",
-    "테마 뉴스에 따라 하루 ±20%씩 움직이는 높은 변동성",
-    "12/3 급등은 회사 뉴스가 아니라 업종 심리 때문이었어요."
+    "반도체 업종 전반의 AI 투자 회수 논란"
    ],
    "sources": [
     [
-     "IonQ 3분기 실적 발표 (야후 파이낸스)",
-     "https://finance.yahoo.com/technology/ai/articles/ionq-announces-record-3q26-revenues-210500840.html"
-    ],
-    [
-     "Motley Fool 12/3 양자주 급등",
-     "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
+     "Investing.com 2027 톱10 종목",
+     "https://www.investing.com/academy/stock-picks/top-10-stocks-for-2027/"
     ]
    ]
   },
   {
-   "track": "high",
-   "name": "디웨이브 (QBTS)",
-   "sector": "미국 · 양자컴퓨터",
-   "price": "9.51달러 (12/4, -10.6%) · 52주 6.08~32.39달러",
-   "mcap": "약 36억달러",
-   "targets": [],
-   "consensus": "확인 못함",
-   "earnings": [
-    "3분기 매출 450만달러, 전년 대비 +21%",
-    "3분기 수주 190만달러(-19%), 1~9월 누적 수주 3,740만달러(+611%)",
-    "3분기 순손실 4,820만달러",
-    "현금·유가증권 5억340만달러"
-   ],
-   "thesis": [
-    "NSA 경고 직후 하루 13% 급등, 콜옵션 거래가 평소의 두 배를 넘었어요.",
-    "누적 수주가 크게 늘어 장기 성장 신호로 보는 시각이 있어요."
-   ],
-   "tenx": "시가총액 약 36억달러에서 10배면 약 360억달러예요. 지금 매출(분기 450만달러)로는 설명이 안 돼서, 매출이 수십 배로 커져야 해요.",
-   "risks": [
-    "52주 고점 대비 약 -70%로, 이미 반토막 넘게 빠진 적이 있어요.",
-    "매출이 아주 작고 적자, 기대만으로 움직이는 종목",
-    "분기 수주는 오히려 줄었어요."
-   ],
-   "sources": [
-    [
-     "D-Wave 3분기 실적 (StockTitan)",
-     "https://www.stocktitan.net/news/QBTS/d-wave-reports-third-quarter-2026-4l7rpx777rxa.html"
-    ],
-    [
-     "Motley Fool 12/3 양자주 급등",
-     "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/"
-    ]
-   ]
-  },
-  {
-   "track": "high",
-   "name": "어질리티 로보틱스 (AGLT)",
-   "sector": "미국 · 휴머노이드 로봇",
-   "price": "8.54달러 (12/4) · 11월 상장",
-   "mcap": "약 20.7억달러",
-   "targets": [],
-   "consensus": "확인 못함",
-   "earnings": [
-    "1~9월 매출 36만달러로 전년(174만달러)보다 감소",
-    "1~9월 순손실 4억5,870만달러(상당 부분 주식보상)",
-    "조건부 다년 주문 약 3억달러",
-    "현금 6,490만달러 + 합병 자금 약 3억3,410만달러"
-   ],
-   "thesis": [
-    "휴머노이드 Digit가 GXO 물류창고에서 상자 10만 개 넘게 옮겼고, 2027년 초 두 곳에 추가 배치돼요.",
-    "도요타 캐나다, 셰플러, AGCO와도 협력하고 있어요.",
-    "5세대 Digit 5를 2027년 상반기 초기 공급, 연말 본격 판매 계획",
-    "연 1만 대 생산 가능한 공장 보유"
-   ],
-   "tenx": "시가총액 약 20억달러에서 10배면 약 200억달러예요. 조건부 주문 3억달러가 실제 매출로 바뀌고 반복 주문이 이어져야 가능한 시나리오예요.",
-   "risks": [
-    "매출이 아직 거의 없고 오히려 줄었어요.",
-    "현금 소진 속도가 전년의 두 배라 추가 증자 가능성",
-    "주문이 조건부라 취소될 수 있어요."
-   ],
-   "sources": [
-    [
-     "Motley Fool 휴머노이드 로봇주",
-     "https://www.fool.com/investing/2026/12/05/the-humanoid-robot-stock-nobody-is-talking-about-could-be-2027s-biggest-winner/"
-    ]
-   ]
-  },
-  {
-   "track": "high",
-   "name": "어플라이드 디지털 (APLD)",
-   "sector": "미국 · AI 데이터센터",
+   "region": "해외",
+   "name": "KLA (KLAC)",
+   "sector": "미국 · 반도체 장비",
    "price": "확인 못함",
-   "mcap": "약 34.7억달러 (11/24)",
-   "targets": [],
-   "consensus": "확인 못함",
-   "earnings": [
-    "회계 1분기 매출 3억4,190만달러, 전년 대비 +322%",
-    "이자 비용 때문에 예상보다 큰 적자"
-   ],
-   "thesis": [
-    "AI 데이터센터 단지를 지어 대형 클라우드 기업에 장기 임대해요.",
-    "매출 성장 속도가 매우 빨라요."
-   ],
-   "tenx": "시가총액 약 35억달러에서 10배면 약 350억달러예요. 임대 계약이 계속 늘고 부채 부담을 이겨내야 해요.",
-   "risks": [
-    "부채가 많아 금리 상승에 약해요.",
-    "이번 오픈AI발 AI 투자 회수 의문이 직접 악재가 될 수 있어요."
-   ],
-   "sources": [
+   "mcap": "확인 못함",
+   "dividend": "확인 못함",
+   "basis": "Investing.com AI 모델 선정 + 애널리스트 매도 의견 0",
+   "targets": [
     [
-     "야후 파이낸스 2027 소형 AI주 5선",
-     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+     "애널리스트 평균",
+     "약 45% 상승여력",
+     "매도 의견 없음"
     ]
-   ]
-  },
-  {
-   "track": "high",
-   "name": "아이렌 (IREN)",
-   "sector": "미국 · AI 클라우드",
-   "price": "확인 못함",
-   "mcap": "약 50.2억달러 (11/24)",
-   "targets": [],
-   "consensus": "확인 못함",
+   ],
+   "consensus": "매도 의견 없음",
    "earnings": [
-    "AI 클라우드 매출 2억달러, 전 분기 대비 +182%",
-    "수주잔고 203억달러"
+    "반도체 공정 검사·측정 장비 1위"
    ],
    "thesis": [
-    "전력, 데이터센터, GPU를 직접 갖고 AI 연산을 빌려줘요.",
-    "수주잔고가 시가총액의 4배 수준이에요(203억달러 대 50억달러)."
+    "어떤 칩이 이기든 장비는 필요하다는 구조"
    ],
-   "tenx": "시가총액 약 50억달러에서 10배면 약 500억달러예요. 수주잔고를 제때 매출로 바꿔야 해요.",
    "risks": [
-    "설비 구축이 지연되고 있어요.",
-    "약 60억달러의 신규 자금 조달이 필요해요.",
-    "AI 수요 둔화 시 직접 타격"
+    "중국 수출 규제"
    ],
    "sources": [
     [
-     "야후 파이낸스 2027 소형 AI주 5선",
-     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
-    ]
-   ]
-  },
-  {
-   "track": "high",
-   "name": "사운드하운드 AI (SOUN)",
-   "sector": "미국 · 음성 AI",
-   "price": "확인 못함",
-   "mcap": "약 14.1억달러 (11/24)",
-   "targets": [],
-   "consensus": "확인 못함",
-   "earnings": [
-    "2027년 매출 가이던스 3억5천만~4억달러",
-    "아직 적자, 이익률 하락 중"
-   ],
-   "thesis": [
-    "자동차, TV, 음식 주문용 음성 AI 에이전트를 공급해요.",
-    "회사 가이던스대로면 2027년 매출이 시가총액의 약 4분의 1 수준이에요."
-   ],
-   "tenx": "시가총액 약 14억달러에서 10배면 약 140억달러예요. 가이던스 달성과 흑자 전환이 함께 필요해요.",
-   "risks": [
-    "이익률이 떨어지고 있어요.",
-    "대형 기술 기업과 경쟁"
-   ],
-   "sources": [
-    [
-     "야후 파이낸스 2027 소형 AI주 5선",
-     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
-    ]
-   ]
-  },
-  {
-   "track": "high",
-   "name": "서브 로보틱스 (SERV)",
-   "sector": "미국 · 배달 로봇",
-   "price": "확인 못함",
-   "mcap": "약 2억달러 (11/24)",
-   "targets": [],
-   "consensus": "확인 못함",
-   "earnings": [
-    "3분기 매출 280만달러",
-    "2026년 매출 가이던스 1,200만달러로 상향",
-    "큰 적자"
-   ],
-   "thesis": [
-    "AI 인도 배달 로봇을 운영하고, 로봇 대수가 빠르게 늘고 있어요.",
-    "후보 중 시가총액이 가장 작아요."
-   ],
-   "tenx": "시가총액 약 2억달러에서 10배면 약 20억달러예요. 후보 중 숫자상 가장 가깝지만, 그만큼 실패 위험도 커요.",
-   "risks": [
-    "추가 자금 조달 가능성",
-    "매출 규모가 아주 작아요."
-   ],
-   "sources": [
-    [
-     "야후 파이낸스 2027 소형 AI주 5선",
-     "https://finance.yahoo.com/technology/ai/articles/5-best-small-cap-ai-144008304.html"
+     "Investing.com 2027 톱10 종목",
+     "https://www.investing.com/academy/stock-picks/top-10-stocks-for-2027/"
     ]
    ]
   },
@@ -1325,7 +1323,9 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "https://kbthink.com/investment/today-pick/2612/261204-2.html"
     ]
    ],
-   "track": "core"
+   "region": "국내",
+   "basis": "증권사 설문 + 노무라 리포트",
+   "dividend": "확인 못함"
   },
   {
    "name": "SK하이닉스",
@@ -1376,7 +1376,9 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "https://mbiz.heraldcorp.com/article/10956840"
     ]
    ],
-   "track": "core"
+   "region": "국내",
+   "basis": "증권사 리포트 3곳 + 컨센서스",
+   "dividend": "확인 못함"
   },
   {
    "name": "셀트리온",
@@ -1441,7 +1443,9 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "https://www.hankyung.com/article/2026120624061"
     ]
    ],
-   "track": "core"
+   "region": "국내",
+   "basis": "증권사 리포트 4곳",
+   "dividend": "확인 못함"
   },
   {
    "name": "삼성바이오로직스",
@@ -1475,7 +1479,9 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "https://www.hankyung.com/article/2026120624061"
     ]
    ],
-   "track": "core"
+   "region": "국내",
+   "basis": "증권사 리포트 1곳 (제목만 확인)",
+   "dividend": "확인 못함"
   },
   {
    "name": "삼성SDS",
@@ -1542,15 +1548,16 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
      "https://www.hankyung.com/article/2026120624061"
     ]
    ],
-   "track": "core"
+   "region": "국내",
+   "basis": "증권사 리포트 5곳",
+   "dividend": "확인 못함"
   }
  ],
  "watch": [
   "원전·발전설비: 12개월 선행 PER 40배대인데 내년 영업이익은 제자리",
   "로봇: 실적보다 미래 기대만으로 높은 밸류에이션",
   "배터리 소재: 실적 회복 가시성이 낮아 고평가 부담",
-  "바이오텍: 기대가 실적을 앞질러 추격 매수 경계",
-  "스페이스X(SPCX): 12/8 직원 보호예수 해제로 최대 약 8억 주가 풀릴 수 있다는 분석, 단기 매물 부담 (시가총액이 이미 커서 10배 후보에선 제외)"
+  "바이오텍: 기대가 실적을 앞질러 추격 매수 경계"
  ],
  "hist": {
   "KOSPI": {
@@ -1674,7 +1681,195 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
    ]
   }
  },
- "highnote": "10배 후보는 대부분 적자이고, 매출보다 기대로 움직여요. 디웨이브처럼 1년 안에 고점 대비 -70%까지 빠진 사례도 있어요. 후보 정리이지 추천이 아니에요."
+ "etfs": [
+  {
+   "market": "국내 상장",
+   "name": "TIGER 미국S&P500",
+   "type": "미국 주식",
+   "index": "S&P 500",
+   "fee": "0.0068%",
+   "dist": "확인 못함",
+   "aum": "20.4조",
+   "pension": "위험자산 (70% 한도 안에서 가능)",
+   "note": "미국 대형주 500개, 연금 계좌 대표 상품"
+  },
+  {
+   "market": "국내 상장",
+   "name": "KODEX 미국S&P500",
+   "type": "미국 주식",
+   "index": "S&P 500",
+   "fee": "0.0062%",
+   "dist": "확인 못함",
+   "aum": "10.3조",
+   "pension": "위험자산 (70% 한도 안에서 가능)",
+   "note": "TIGER와 같은 지수, 보수가 조금 더 낮아요"
+  },
+  {
+   "market": "국내 상장",
+   "name": "TIGER 미국나스닥100",
+   "type": "미국 기술주",
+   "index": "NASDAQ 100",
+   "fee": "0.0068%",
+   "dist": "확인 못함",
+   "aum": "11.1조",
+   "pension": "위험자산 (70% 한도 안에서 가능)",
+   "note": "기술주 비중이 커서 S&P500보다 변동성이 커요"
+  },
+  {
+   "market": "국내 상장",
+   "name": "TIGER 미국배당다우존스",
+   "type": "미국 배당성장",
+   "index": "다우존스 미국 배당 100",
+   "fee": "0.01% (12월 자료, 5월 자료는 0.05%)",
+   "dist": "연 2.91%, 월배당",
+   "aum": "4.64조",
+   "pension": "위험자산 (70% 한도 안에서 가능)",
+   "note": "SCHD와 같은 지수. 상위 종목 P&G, 텍사스인스트루먼트, 홈디포, 암젠, 코카콜라"
+  },
+  {
+   "market": "국내 상장",
+   "name": "KODEX 200",
+   "type": "국내 주식",
+   "index": "코스피 200",
+   "fee": "0.15%",
+   "dist": "확인 못함",
+   "aum": "21.1조",
+   "pension": "위험자산 (70% 한도 안에서 가능)",
+   "note": "국내 대형주 200개"
+  },
+  {
+   "market": "국내 상장",
+   "name": "KODEX 종합채권(AA-이상)액티브",
+   "type": "국내 채권",
+   "index": "KAP 한국종합채권",
+   "fee": "0.045%",
+   "dist": "확인 못함",
+   "aum": "3.2조",
+   "pension": "안전자산 (100%까지 가능)",
+   "note": "퇴직연금 30% 안전자산 칸을 채우는 용도"
+  },
+  {
+   "market": "국내 상장",
+   "name": "ACE 미국30년국채액티브(H)",
+   "type": "미국 장기채",
+   "index": "미국 국채 20년+",
+   "fee": "0.05%",
+   "dist": "확인 못함",
+   "aum": "1.4조",
+   "pension": "안전자산 (채권형, 100%까지 가능)",
+   "note": "환헤지(H). 금리가 내리면 크게 오르고, 오르면 크게 빠져요"
+  },
+  {
+   "market": "국내 상장",
+   "name": "ACE KRX금현물",
+   "type": "금",
+   "index": "KRX 금현물",
+   "fee": "0.19%",
+   "dist": "없음 (금은 배당 없음)",
+   "aum": "3.2조",
+   "pension": "확인 필요",
+   "note": "주식·채권과 다르게 움직이는 분산용"
+  },
+  {
+   "market": "국내 상장",
+   "name": "KODEX 머니마켓액티브",
+   "type": "현금성",
+   "index": "KAP MMF",
+   "fee": "0.05%",
+   "dist": "확인 못함",
+   "aum": "12.4조",
+   "pension": "확인 필요",
+   "note": "현금 대기 자금용"
+  },
+  {
+   "market": "미국 상장",
+   "name": "SCHD",
+   "type": "미국 배당성장",
+   "index": "다우존스 미국 배당 100",
+   "fee": "0.06%",
+   "dist": "약 3.6%",
+   "aum": "확인 못함",
+   "pension": "연금 계좌에서 직접 매수 불가 (국내 상장 미국배당다우존스로 대체)",
+   "note": "배당 성장형 대표 ETF"
+  },
+  {
+   "market": "미국 상장",
+   "name": "VYM",
+   "type": "미국 고배당",
+   "index": "FTSE 고배당",
+   "fee": "0.06%",
+   "dist": "약 2.8%",
+   "aum": "확인 못함",
+   "pension": "연금 계좌에서 직접 매수 불가",
+   "note": "고배당 대형주 분산"
+  },
+  {
+   "market": "미국 상장",
+   "name": "JEPI",
+   "type": "커버드콜",
+   "index": "액티브",
+   "fee": "0.35%",
+   "dist": "약 7.4%",
+   "aum": "확인 못함",
+   "pension": "연금 계좌에서 직접 매수 불가",
+   "note": "분배금은 높지만 상승장에서 수익이 제한돼요"
+  },
+  {
+   "market": "미국 상장",
+   "name": "SPYD",
+   "type": "미국 고배당",
+   "index": "S&P 500 고배당",
+   "fee": "0.07%",
+   "dist": "약 4.3%",
+   "aum": "확인 못함",
+   "pension": "연금 계좌에서 직접 매수 불가",
+   "note": "배당률 높은 80개 종목 동일 비중"
+  },
+  {
+   "market": "미국 상장",
+   "name": "VIG",
+   "type": "배당 성장",
+   "index": "S&P 미국 배당성장",
+   "fee": "0.06%",
+   "dist": "약 1.7%",
+   "aum": "확인 못함",
+   "pension": "연금 계좌에서 직접 매수 불가",
+   "note": "배당률은 낮지만 배당을 꾸준히 늘리는 기업"
+  }
+ ],
+ "etfsrc": [
+  [
+   "연금 ETF 비교 (해빗팩토리, 12/4 기준)",
+   "https://pension.habitfactory.co/retirement-pension-etf"
+  ],
+  [
+   "TIGER 미국배당다우존스 (ETF쇼핑, 12월 기준)",
+   "https://etfshopping.com/etf/458730"
+  ],
+  [
+   "국내 월배당 ETF 비교 (5/22 기준)",
+   "https://bigyocalc.com/reports/monthly-dividend-etf-2026/"
+  ],
+  [
+   "미국 배당 ETF 비교 (2026년 8월 기준)",
+   "https://dividendscope.com/best-dividend-etfs"
+  ],
+  [
+   "퇴직연금 70% 규칙 정리 (2026년 11월 기준)",
+   "https://tilnote.io/pages/6afa495e58258d5dd1ca5a8c"
+  ],
+  [
+   "SBS Biz 퇴직연금 ETF 투자 주의",
+   "https://biz.sbs.co.kr/amp/article/20000342417"
+  ]
+ ],
+ "pensionrule": [
+  "퇴직연금 DC·IRP는 적립금의 최대 70%까지만 위험자산(주식형 ETF 등)에 넣을 수 있어요. 나머지 30%는 채권형·채권혼합형 ETF, 적격 TDF, 예금 같은 안전자산이에요.",
+  "레버리지·인버스 ETF와 파생상품 비중이 큰 선물형 ETF는 살 수 없어요.",
+  "주식 비중 50% 미만 ETF는 100%까지 담을 수 있지만, 원금 보장은 아니에요.",
+  "금융감독원은 2027년 1월부터 ETF 매매 화면에 투자한도와 위험등급을 함께 보여줄 계획이에요.",
+  "70% 한도 완화는 논의 중이지만 확정되지 않았어요 (11월 기준)."
+ ]
 }
 </script>
 <script>
@@ -1750,13 +1945,17 @@ $('office').addEventListener('click',function(e){
 });
 // 종목 노트
 (function(){var L=R.stocks||[];
- function sbtn(s,i){var t=(s.targets||[]).map(function(x){return x[1]});return '<button type="button" class="card scard" data-s="'+i+'"><b style="font-size:16px">'+esc(s.name)+'</b><span class="tag2">'+esc(s.sector)+'</span><p style="margin:6px 0 0">'+esc(s.price)+'</p>'+(s.mcap?'<p style="margin:2px 0 0">시가총액: '+esc(s.mcap)+'</p>':'')+(t.length?'<p style="margin:2px 0 0">증권사 목표가: '+esc(t.join(' · '))+'</p>':'')+'</button>'}
- var hiH='',coH='';L.forEach(function(s,i){if(s.track==='high')hiH+=sbtn(s,i);else coH+=sbtn(s,i)});
- $('s-list').innerHTML=(hiH?'<h3 class="gh">10배 후보 · 고성장 고위험</h3><p class="warn">'+esc(R.highnote||'')+'</p>'+hiH:'')+(coH?'<h3 class="gh">대형 우량주 · 참고</h3>'+coH:'');
+ function sbtn(s,i){return '<button type="button" class="card scard" data-s="'+i+'"><b style="font-size:16px">'+esc(s.name)+'</b><span class="tag2">'+esc(s.sector)+'</span><p style="margin:6px 0 0">'+esc(s.price)+'</p><p style="margin:2px 0 0">배당: '+esc(s.dividend||'확인 못함')+(s.mcap&&s.mcap!=='확인 못함'?' · 시총 '+esc(s.mcap):'')+'</p><p style="margin:2px 0 0;font-size:12px;color:var(--muted)">근거: '+esc(s.basis||'')+'</p></button>'}
+ var g={};L.forEach(function(s,i){(g[s.region||'기타']=g[s.region||'기타']||[]).push(sbtn(s,i))});
+ $('s-list').innerHTML=['해외','국내','기타'].filter(function(k){return g[k]}).map(function(k){return '<h3 class="gh">'+(k==='해외'?'해외 장기 종목':k==='국내'?'국내 장기 종목':'기타')+'</h3>'+g[k].join('')}).join('');
+ var EL=R.etfs||[],eg={};EL.forEach(function(e){(eg[e.market]=eg[e.market]||[]).push(e)});
+ $('e-list').innerHTML=Object.keys(eg).map(function(k){return '<p class="sh" style="margin:6px 2px">'+esc(k)+'</p>'+eg[k].map(function(e){return '<div class="card"><b>'+esc(e.name)+'</b><span class="tag2">'+esc(e.type)+'</span><table class="tbl" style="margin-top:6px"><tbody><tr><td>총보수</td><td>'+esc(e.fee)+'</td></tr><tr><td>배당(분배)</td><td>'+esc(e.dist)+'</td></tr><tr><td>순자산</td><td>'+esc(e.aum)+'</td></tr><tr><td>퇴직연금</td><td style="white-space:normal">'+esc(e.pension)+'</td></tr></tbody></table><p style="margin:6px 0 0;font-size:13px">'+esc(e.note)+'</p></div>'}).join('')}).join('');
+ $('e-rule').innerHTML=(R.pensionrule||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
+ $('e-src').innerHTML=srcs(R.etfsrc);
  $('s-watch').innerHTML=(R.watch||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('');
  $('s-list').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(!b)return;var s=L[b.dataset.s];
   var h=card('주가와 목표가','<p class="lead">'+esc(s.price)+'</p>'+(s.mcap?'<p>시가총액: '+esc(s.mcap)+'</p>':'')+((s.targets||[]).length?tbl([['증권사','목표가','비고']].concat(s.targets)):'<p>증권사 목표가: 확인 못함</p>')+'<p style="margin-top:8px">컨센서스: '+esc(s.consensus)+'</p>');
-  if(s.tenx)h+=card('10배가 되려면','<p class="para">'+esc(s.tenx)+'</p>');
+  h+=card('배당과 추천 근거','<p>배당수익률: '+esc(s.dividend||'확인 못함')+'</p><p>추천 근거: '+esc(s.basis||'')+'</p>');
   h+=card('실적 전망','<ul class="ul">'+(s.earnings||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
   h+=card('투자 포인트','<ul class="ul">'+(s.thesis||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
   h+=card('리스크','<ul class="ul">'+(s.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
@@ -1810,6 +2009,37 @@ function renderMine(){
 }
 function startEdit(h){EDIT=h.id;var f=$('m-form');f.name.value=h.name;f.account.value=h.account;f.group.value=h.group;f.value.value=h.value;f.cost.value=h.cost||'';$('m-ftitle').textContent='자산 수정';$('m-save').textContent='저장';$('m-cancel').style.display='';f.scrollIntoView({behavior:'smooth'})}
 function resetForm(){EDIT=null;$('m-form').reset();$('m-ftitle').textContent='자산 추가';$('m-save').textContent='추가';$('m-cancel').style.display='none';$('m-err').textContent=''}
+
+function pctOf(t){var m=String(t||'').match(/(\d+(?:\.\d+)?)\s*%/);return m?parseFloat(m[1]):null}
+function normName(t){return String(t||'').replace(/\(.*?\)/g,'').replace(/\s+/g,'').toLowerCase()}
+function divInfo(h){var n=normName(h.name);if(!n)return null;var c=[];(R.etfs||[]).forEach(function(e){c.push({name:e.name,y:e.dist})});(R.stocks||[]).forEach(function(s){c.push({name:s.name,y:s.dividend})});
+ for(var i=0;i<c.length;i++){var k=normName(c[i].name),tk=(String(c[i].name).match(/\(([A-Z]+)\)/)||[])[1];if((k&&(n.indexOf(k)>=0||k.indexOf(n)>=0))||(tk&&n===tk.toLowerCase())){var y=pctOf(c[i].y);if(y!=null)return {name:c[i].name,y:y}}}return null}
+function analyze(){
+ var box=$('m-ana');if(!HOLD.length){box.style.display='none';return}box.style.display='';
+ var F=[],tot=HOLD.reduce(function(a,h){return a+h.value},0);function add(l,t){F.push([l,t])}
+ var wc=HOLD.filter(function(h){return h.cost>0});
+ if(wc.length){var cv=wc.reduce(function(a,h){return a+h.value},0),cc=wc.reduce(function(a,h){return a+h.cost},0),r=(cv-cc)/cc*100;add(r>=0?'o':'w','매입금액을 넣은 '+wc.length+'개 기준 전체 수익률 '+(r>=0?'+':'')+r.toFixed(1)+'% ('+won(cv-cc)+')');
+  var srt=wc.slice().sort(function(a,b){return (b.value-b.cost)/b.cost-(a.value-a.cost)/a.cost});if(srt.length>1){var be=srt[0],wo=srt[srt.length-1];add('n','수익률 최고 '+be.name+' '+((be.value-be.cost)/be.cost*100).toFixed(1)+'%, 최저 '+wo.name+' '+((wo.value-wo.cost)/wo.cost*100).toFixed(1)+'%')}}
+ else add('n','매입금액을 넣으면 수익률도 분석해요.');
+ var big=HOLD.slice().sort(function(a,b){return b.value-a.value})[0],bp=big.value/tot*100;
+ add(bp>50?'w':bp>30?'w':'o',(bp>30?'한 곳에 몰려 있어요: ':'가장 큰 보유: ')+big.name+' '+bp.toFixed(1)+'%'+(bp>50?' (절반 넘게 한 종목)':''));
+ var by={};HOLD.forEach(function(h){by[h.group]=(by[h.group]||0)+h.value});
+ var diffs=GROUPS.map(function(g){return [g,(by[g]||0)/tot*100-(AIP[g]||0)]}).filter(function(x){return Math.abs(x[1])>=10});
+ if(diffs.length)add('n','오늘 AI 제안 비중과 10%p 이상 차이: '+diffs.map(function(x){return x[0]+' '+(x[1]>0?'+':'')+x[1].toFixed(0)+'%p'}).join(', '));else add('o','자산 종류별 비중이 오늘 AI 제안과 10%p 안쪽이에요.');
+ var ov=(by['미국주식']||0)/tot*100;add('n','해외(미국) 주식 비중 '+ov.toFixed(1)+'%, 국내 주식 '+((by['국내주식']||0)/tot*100).toFixed(1)+'%');
+ var pen=HOLD.filter(function(h){return h.account==='퇴직연금'});
+ if(pen.length){var pt=pen.reduce(function(a,h){return a+h.value},0),risk=pen.filter(function(h){return h.group==='국내주식'||h.group==='미국주식'||h.group==='코인'}).reduce(function(a,h){return a+h.value},0),gold=pen.filter(function(h){return h.group==='금'}).reduce(function(a,h){return a+h.value},0),rp=pt?risk/pt*100:0;
+  add(rp>70?'w':'o','퇴직연금 위험자산(주식형) 비중 '+rp.toFixed(1)+'% / DC·IRP 한도 70%'+(rp>70?' — 한도를 넘었어요. 채권형 ETF 등 안전자산 비중을 확인하세요.':'')+(gold?' (금 '+(gold/pt*100).toFixed(1)+'%는 분류 확인 필요)':''))}
+ var dv=$('m-div');dv.textContent='';var sum=0,hit=0;
+ HOLD.forEach(function(h){var d=divInfo(h);if(!d)return;hit++;var y=h.value*d.y/100;sum+=y;var r=el('div','row');var n=el('span',null,h.name);n.style.flex='1';r.appendChild(n);r.appendChild(el('b',null,'연 '+d.y+'% · 약 '+won(y)));dv.appendChild(r)});
+ if(hit){var t=el('p',null,'합계 약 '+won(sum)+' / 연 (세전, 지금 평가금액 기준 추정)');t.style.fontWeight='600';dv.insertBefore(t,dv.firstChild)}else dv.appendChild(el('p',null,'종목·ETF 탭에 있는 이름과 같게 등록하면 배당을 계산해요. 예: TIGER 미국배당다우존스'));
+ var fd=$('m-find');fd.textContent='';F.forEach(function(x){var r=el('div','fd');var ic=el('i',x[0],x[0]==='w'?'!':x[0]==='o'?'✓':'i');r.appendChild(ic);r.appendChild(el('span',null,x[1]));fd.appendChild(r)});
+}
+var _rm=renderMine;renderMine=function(){_rm();analyze()};
+function aiPrompt(){var v=R.view||{};
+ return '아래는 내 투자 자산 목록이야. 한국어로 분석해줘.\n\n[보유 자산]\n'+HOLD.map(function(h){return '- '+h.name+' | 계좌: '+h.account+' | 종류: '+h.group+' | 평가금액 '+Math.round(h.value)+'원'+(h.cost?' | 매입금액 '+Math.round(h.cost)+'원':'')}).join('\n')
+ +'\n\n[오늘 시장 판단 ('+(R.asof||'')+')]\n'+(v.regime||'')+'\n제안 비중: '+ALLOC.map(function(a){return a[0]+' '+a[1]+'%'}).join(', ')
+ +'\n\n분석해 줄 것: 1) 전체 구성과 분산 정도 평가 2) 계좌별(특히 퇴직연금 위험자산 70% 한도) 점검 3) 오늘 시장 상황에서 눈여겨볼 위험 4) 배당·비용(ETF 보수) 관점 5) 생각해볼 만한 조정 방향. 확인 못한 정보는 추측하지 말고, 투자 권유가 아닌 참고 의견으로 써줘.'}
 $('m-cancel').onclick=resetForm;
 $('m-form').addEventListener('submit',function(e){
  e.preventDefault();if((!DB&&!LOCAL)||BUSY)return;var f=e.target;var val=num(f.value.value),cost=num(f.cost.value);
@@ -1828,9 +2058,15 @@ $('m-form').addEventListener('submit',function(e){
   loadLocal();
   $('m-export').onclick=function(){var b=new Blob([JSON.stringify({v:1,saved:new Date().toISOString(),holdings:lsGet()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ai-team-backup.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
   $('m-import').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);var h=Array.isArray(j)?j:j.holdings;if(!Array.isArray(h))throw 0;if(!confirm('백업의 자산 '+h.length+'개로 지금 목록을 바꿀까요?'))return;lsSet(h.map(clean));loadLocal()}catch(e){$('m-err').textContent='백업 파일을 읽지 못했어요'}};r.readAsText(f);this.value=''};
+  $('m-ai').textContent='분석 요청 문장 복사';
+  $('m-ai').onclick=function(){var t=aiPrompt();(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('m-aist').textContent='복사됐어요. Claude 대화창에 붙여넣으면 자세히 분석해 드려요.'},function(){$('m-aiout').textContent=t;$('m-aist').textContent='자동 복사가 안 돼서 아래에 표시했어요. 길게 눌러 복사하세요.'})};
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
   return}
  $('m-note').textContent='입력한 자산은 이 페이지의 저장소에 저장되고, 편집 권한이 있는 사람만 볼 수 있어요. 아침 리포트 때 비중 점검에 참고할게요.';
+ (async function(){var sm=null;try{sm=await claude.use('sample')}catch(e){}
+  if(!sm){$('m-ai').style.display='none';return}
+  $('m-ai').onclick=function(){if(!HOLD.length)return;var b=$('m-ai');b.disabled=true;$('m-aist').textContent='분석 중이에요…';$('m-aiout').textContent='';
+   sm(aiPrompt(),{onText:function(x){$('m-aiout').textContent=x.text},cache:false}).then(function(r){$('m-aiout').textContent=r.text;$('m-aist').textContent='AI 참고 의견이에요. 투자 권유가 아니에요.'},function(e){$('m-aist').textContent=e&&e.code==='not_granted'?'AI 분석 권한이 꺼져 있어요.':'분석하지 못했어요 ('+(e&&e.code||'오류')+')'}).then(function(){b.disabled=false})}})();
  var db=null;try{db=await claude.use('db')}catch(e){}
  if(!db){off('이 화면에서는 자산 저장을 쓸 수 없어요. Claude 앱에서 로그인한 상태로 열어 주세요.');return}
  DB=db;var timer=setTimeout(function(){st.textContent='저장된 자산을 아직 불러오지 못했어요. 연결을 확인하세요.'},10000);
