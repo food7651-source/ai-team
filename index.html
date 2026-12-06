@@ -161,7 +161,7 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
     <div class="card"><h2>ETF 출처</h2><div id="e-src"></div></div>
   </section>
   <section id="t-mine">
-    <div class="srch"><span aria-hidden="true">⌕</span><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="보유 종목 추가 — 이름이나 티커 검색" aria-label="보유 종목 검색"></div>
+    <div class="srch"><span aria-hidden="true">⌕</span><input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="보유 종목 추가 — 종목·ETF·코인 이름이나 티커" aria-label="보유 종목 검색"></div>
     <p id="q-src" class="qsrc"></p>
     <div id="q-res" class="qres" role="listbox" aria-label="검색 결과"></div>
     <div class="card addp" id="addp" style="display:none"></div>
@@ -2395,7 +2395,7 @@ function delHold(id){
  if(!lsSet(lsGet().filter(function(x){return x.id!==id})))return Promise.reject({code:'storage'});loadLocal();return Promise.resolve()}
 function rawOf(id){for(var i=0;i<RAW.length;i++)if(String(RAW[i].id)===String(id)){var o=JSON.parse(JSON.stringify(RAW[i]));delete o.id;return o}return null}
 function loadPrices(){return fetch('list.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||!d.items)return;PL.items=d.items;PL.src=d.src||{};PL.updated=d.updated||'';PL.map={};d.items.forEach(function(i){PL.map[i[0]]=i});showSrc();if(RAW.length)setHold()}).catch(function(){showSrc()})}
-function showSrc(){var s2=PL.src||{};$('q-src').textContent=PL.items.length?('종목 '+PL.items.length.toLocaleString('ko-KR')+'개 · 국내 '+(s2.kr||'-')+' 종가 · ETF '+(s2.etf||'준비 중')+' · 미국 '+(s2.us||'-')+' 기준'):'가격 목록을 불러오지 못해서 주요 종목만 검색돼요.'}
+function showSrc(){var s2=PL.src||{};$('q-src').textContent=PL.items.length?('종목 '+PL.items.length.toLocaleString('ko-KR')+'개 · 국내 '+(s2.kr||'-')+' 종가 · ETF '+(s2.etf||'준비 중')+' · 미국 '+(s2.us||'-')+' · 코인 '+(s2.coin||'준비 중')+' 기준'):'가격 목록을 불러오지 못해서 주요 종목만 검색돼요.'}
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
 function num(v){v=String(v||'').replace(/[^0-9.]/g,'');return v?Number(v):NaN}
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
@@ -2418,7 +2418,9 @@ function fP(v,cur){return cur==='USD'?'$'+(+v).toLocaleString('en-US',{maximumFr
 function sW(v){return (v<0?'-':'')+'₩'+Math.abs(Math.round(v)).toLocaleString('ko-KR')}
 function pct(v){return (v>0?'+':'')+(+v).toFixed(2)+'%'}
 function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10)}
-function flagOf(h){var us=h.cur==='USD',c=h.group==='현금';var f=el('span','flag',c?'₩':us?'US':'KR');f.style.background=c?'#8A9AA0':us?'#2F6FB0':'#D2495C';return f}
+function flagOf(h){var us=h.cur==='USD',c=h.group==='현금',k=h.group==='코인';var f=el('span','flag',c?'₩':k?'₿':us?'US':'KR');f.style.background=c?'#8A9AA0':k?'#D48A1C':us?'#2F6FB0':'#D2495C';return f}
+function unitOf(g){return g==='코인'?'개':'주'}
+function qtyS(q){return (+q).toLocaleString('ko-KR',{maximumFractionDigits:8})}
 function fld(label,inp){var l=el('label','fld',label);l.appendChild(inp);return l}
 function inp(v,mode,type){var i=document.createElement('input');i.value=v==null?'':v;if(mode)i.inputMode=mode;if(type)i.type=type;return i}
 function sel(opts,v){var s2=document.createElement('select');opts.forEach(function(o){var op=document.createElement('option');op.textContent=o;s2.appendChild(op)});s2.value=v;return s2}
@@ -2434,7 +2436,7 @@ function card2(h){var c=el('div','hc'+(OPEN[h.id]?' open':''));var top=el('div',
  else{l.appendChild(el('i',null,h.group));l.appendChild(el('b',null,'현금성'))}
  r.appendChild(el('i',null,'평가금액'));r.appendChild(el('b',null,sW(h.value)));if(h.cost>0){var tr=(h.value-h.cost)/h.cost*100,ts=el('div',tr>0?'up':tr<0?'dn':'',(h.value-h.cost>=0?'+':'')+sW(h.value-h.cost)+' ('+pct(tr)+')');ts.style.fontSize='14px';r.appendChild(ts)}
  pr.appendChild(l);pr.appendChild(r);top.appendChild(pr);c.appendChild(top);
- var mt=el('div','meta');mt.appendChild(el('span',null,h.qty>0?(h.qty.toLocaleString('ko-KR')+'주 · 평단 '+fP(h.avg,h.cur)):'금액 입력'));
+ var mt=el('div','meta');mt.appendChild(el('span',null,h.qty>0?(qtyS(h.qty)+unitOf(h.group)+' · 평단 '+fP(h.avg,h.cur)):'금액 입력'));
  if(h.day){var dd=el('b',h.day>0?'up':'dn','오늘 '+(h.day>0?'+':'')+sW(h.day));mt.appendChild(dd)}
  var tg=el('button','tg',OPEN[h.id]?'접기 ⌃':'펼치기 ⌄');tg.type='button';tg.onclick=function(){OPEN[h.id]=!OPEN[h.id];renderCards()};mt.appendChild(tg);c.appendChild(mt);
  var ed=el('div','ed');if(OPEN[h.id])buildEdit(ed,h);c.appendChild(ed);return c}
@@ -2452,7 +2454,7 @@ function buildEdit(ed,h){var raw=rawOf(h.id)||{};var msg=el('p');msg.style.cssTe
  var dl=el('button','close','삭제');dl.type='button';dl.style.margin='0';dl.onclick=function(){if(confirm(h.name+' 을(를) 삭제할까요?'))delHold(h.id).catch(function(e){msg.textContent='삭제하지 못했어요 ('+(e&&e.code)+')'})};
  bt.appendChild(sv);bt.appendChild(dl);ed.appendChild(bt);
  if(h.qty>0){var lot=el('div','lot');lot.appendChild(el('h4',null,'매수 기록 추가'));var aq=inp('','decimal'),ad=inp(today(),null,'date'),ap=inp(h.price>0?(h.cur==='USD'?h.price:Math.round(h.price)):'','decimal');aq.placeholder='0';
-  var r4=el('div','two');r4.appendChild(fld('몇 주?',aq));r4.appendChild(fld('언제 샀어요?',ad));lot.appendChild(r4);var r5=el('div');r5.style.marginTop='8px';r5.appendChild(fld('한 주에 얼마? ('+(h.cur==='USD'?'$':'₩')+')',ap));lot.appendChild(r5);
+  var r4=el('div','two');r4.appendChild(fld('몇 '+unitOf(h.group)+'?',aq));r4.appendChild(fld('언제 샀어요?',ad));lot.appendChild(r4);var r5=el('div');r5.style.marginTop='8px';r5.appendChild(fld('한 '+unitOf(h.group)+'에 얼마? ('+(h.cur==='USD'?'$':'₩')+')',ap));lot.appendChild(r5);
   if(h.price>0){var hn=el('p',null,'지금 가격이에요');hn.style.cssText='font-size:12px;color:var(--muted);margin:4px 0 0';lot.appendChild(hn)}
   var lb=el('button','pbtn','추가');lb.type='button';lb.style.cssText='margin-top:10px;width:100%';lb.onclick=function(){var q=num(aq.value),pp=num(ap.value);if(!(q>0&&pp>0)){msg.textContent='몇 주, 얼마에 샀는지 넣어주세요';return}raw.lots=(raw.lots&&raw.lots.length?raw.lots:h.lots.map(function(x){return {q:x.q,p:x.p,d:x.d}})).concat([{q:q,p:pp,d:ad.value||today()}]);delete raw.qty;delete raw.avg;saveHold(h.id,raw).catch(function(e){msg.textContent='저장하지 못했어요 ('+(e&&e.code)+')'})};
   lot.appendChild(lb);ed.appendChild(lot)}
@@ -2491,19 +2493,19 @@ function aiPrompt(){var v=R.view||{};
  +'\n\n분석해 줄 것: 1) 전체 구성과 분산 정도 평가 2) 계좌별(특히 퇴직연금 위험자산 70% 한도) 점검 3) 오늘 시장 상황에서 눈여겨볼 위험 4) 배당·비용(ETF 보수) 관점 5) 생각해볼 만한 조정 방향. 확인 못한 정보는 추측하지 말고, 투자 권유가 아닌 참고 의견으로 써줘.'}
 
 // ---- 종목 검색 (전 종목)
-var MK={KOSPI:'코스피',KOSDAQ:'코스닥',ETF:'국내 ETF',NASDAQ:'나스닥',NYSE:'뉴욕',AMEX:'AMEX','US ETF':'미국 ETF'};
-function fallbackItems(){var L=[];(R.etfs||[]).forEach(function(e){L.push(['',e.name,e.market==='미국 상장'?'US ETF':'ETF',e.market==='미국 상장'?'USD':'KRW',0,0,typeGroupE(e.type)])});(R.stocks||[]).forEach(function(s){var tk=(s.name.match(/\(([A-Z.]+)\)/)||[])[1]||'';L.push([tk,s.name,s.region==='국내'?'KOSPI':s.region==='코인'?'코인':'NASDAQ',s.region==='국내'?'KRW':'USD',0,0,s.region==='코인'?'코인':s.region==='국내'?'국내주식':'미국주식'])});return L}
+var MK={'업비트':'코인 · 업비트',KOSPI:'코스피',KOSDAQ:'코스닥',ETF:'국내 ETF',NASDAQ:'나스닥',NYSE:'뉴욕',AMEX:'AMEX','US ETF':'미국 ETF'};
+function fallbackItems(){var L=[];(R.etfs||[]).forEach(function(e){L.push(['',e.name,e.market==='미국 상장'?'US ETF':'ETF',e.market==='미국 상장'?'USD':'KRW',0,0,typeGroupE(e.type)])});(R.stocks||[]).forEach(function(s){var tk=(s.name.match(/\(([A-Z.]+)\)/)||[])[1]||'';L.push([tk,s.name,s.region==='국내'?'KOSPI':s.region==='코인'?'업비트':'NASDAQ',s.region==='국내'||s.region==='코인'?'KRW':'USD',0,0,s.region==='코인'?'코인':s.region==='국내'?'국내주식':'미국주식'])});return L}
 function typeGroupE(t){t=String(t||'');if(/채권|국채/.test(t))return '채권';if(/금/.test(t)&&!/금리/.test(t))return '금';if(/현금|MMF|머니/.test(t))return '현금';if(/국내/.test(t))return '국내주식';return '미국주식'}
-var QPRI={ETF:0,KOSPI:1,KOSDAQ:2,'US ETF':3,NASDAQ:4,NYSE:4,AMEX:5};
+var QPRI={'업비트':0,ETF:1,KOSPI:1,KOSDAQ:2,'US ETF':3,NASDAQ:4,NYSE:4,AMEX:5};
 function searchItems(q){var src=PL.items.length?PL.items:fallbackItems(),n=normName(q),u=q.trim().toUpperCase(),out=[];if(!n)return out;
- for(var i=0;i<src.length;i++){var it=src[i],nm=normName(it[1]),sc=-1;
-  if(it[0]&&it[0].toUpperCase()===u)sc=0;else if(nm===n)sc=1;else if(nm.indexOf(n)===0)sc=2;else if(it[0]&&it[0].toUpperCase().indexOf(u)===0&&u.length>=2)sc=3;else if(nm.indexOf(n)>0)sc=4;
+ for(var i=0;i<src.length;i++){var it=src[i],nm=normName(it[1]),alt=typeof it[7]==='string'?normName(it[7]):'',sc=-1;
+  if(it[0]&&it[0].toUpperCase()===u)sc=0;else if(nm===n)sc=1;else if(nm.indexOf(n)===0)sc=2;else if(it[0]&&it[0].toUpperCase().indexOf(u)===0&&u.length>=2)sc=3;else if(nm.indexOf(n)>0)sc=4;else if(alt&&alt.indexOf(n)===0)sc=3;else if(alt&&alt.indexOf(n)>0)sc=5;
   if(sc>=0)out.push([sc,(QPRI[it[2]]||6),it])}
  out.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2][1].length-b[2][1].length});return out.slice(0,25).map(function(x){return x[2]})}
 function showRes(){var q=$('q').value,box=$('q-res');box.textContent='';if(!q.trim()){box.style.display='none';return}
  var res=searchItems(q);
- res.forEach(function(it){var b=el('button');b.type='button';b.setAttribute('role','option');var us=it[3]==='USD',f=el('span','flag',it[2]==='ETF'||it[2]==='US ETF'?'ETF':us?'US':'KR');f.style.cssText='flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:'+(us?'#2F6FB0':'#D2495C');b.appendChild(f);
-  var nm=el('span','qn');nm.appendChild(el('b',null,it[1]));nm.appendChild(el('small',null,[it[0],MK[it[2]]||it[2]].filter(Boolean).join(' · ')));b.appendChild(nm);
+ res.forEach(function(it){var b=el('button');b.type='button';b.setAttribute('role','option');var us=it[3]==='USD',coin=it[6]==='코인',f=el('span','flag',coin?'₿':it[2]==='ETF'||it[2]==='US ETF'?'ETF':us?'US':'KR');f.style.cssText='flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:'+(coin?'14':'10')+'px;font-weight:700;color:#fff;background:'+(coin?'#D48A1C':us?'#2F6FB0':'#D2495C');b.appendChild(f);
+  var nm=el('span','qn');nm.appendChild(el('b',null,it[1]));nm.appendChild(el('small',null,[it[0],MK[it[2]]||it[2],typeof it[7]==='string'?it[7]:''].filter(Boolean).join(' · ')));b.appendChild(nm);
   var pp=el('span','qp',+it[4]>0?fP(it[4],it[3]):'');if(+it[4]>0){var c=+it[5]||0;pp.appendChild(el('small',c>0?'up':c<0?'dn':'',pct(c)))}b.appendChild(pp);b.onclick=function(){openAdd(it)};box.appendChild(b)});
  var mb=el('button');mb.type='button';var mn=el('span','qn');mn.appendChild(el('b',null,'"'+q.trim()+'" 직접 추가'));mn.appendChild(el('small',null,'목록에 없으면 이름과 가격을 직접 넣어요'));mb.appendChild(mn);mb.onclick=function(){openAdd(['',q.trim(),'','KRW',0,0,'국내주식'],true)};box.appendChild(mb);
  box.style.display='block'}
@@ -2517,10 +2519,10 @@ function openAdd(it,manual,cash){var bx=$('addp');bx.textContent='';bx.style.dis
  if(cash){var vI=inp('','numeric'),cI=inp('','numeric');vI.placeholder='지금 금액';var r2=el('div','two');r2.style.marginTop='8px';r2.appendChild(fld('금액(원)',vI));r2.appendChild(fld('넣은 돈(원, 선택)',cI));bx.appendChild(r2);
   save=function(){var v=num(vI.value);if(!(v>0)){msg.textContent='금액을 넣어주세요';return}return {name:nameI.value.trim()||'예금',account:acc.value,group:grp.value,cur:'KRW',value:v,cost:num(cI.value)||0,added:Date.now()}}}
  else{var qI=inp('','decimal'),dI=inp(today(),null,'date'),pI=inp(+it[4]>0?(it[3]==='USD'?it[4]:Math.round(it[4])):'','decimal');qI.placeholder='0';
-  var r3=el('div','two');r3.style.marginTop='8px';r3.appendChild(fld('몇 주?',qI));r3.appendChild(fld('언제 샀어요?',dI));bx.appendChild(r3);
-  var r4=el('div',manual?'two':'');r4.style.marginTop='8px';r4.appendChild(fld('한 주에 얼마?',pI));if(manual)r4.appendChild(fld('통화',curS));bx.appendChild(r4);
+  var r3=el('div','two');r3.style.marginTop='8px';var un=unitOf(it[6]);r3.appendChild(fld('몇 '+un+'?',qI));r3.appendChild(fld('언제 샀어요?',dI));bx.appendChild(r3);
+  var r4=el('div',manual?'two':'');r4.style.marginTop='8px';r4.appendChild(fld('한 '+un+'에 얼마?',pI));if(manual)r4.appendChild(fld('통화',curS));bx.appendChild(r4);
   if(+it[4]>0){var hn=el('p',null,'지금 가격이에요. 산 가격으로 바꿔 넣으세요.');hn.style.cssText='font-size:12px;color:var(--muted);margin:4px 0 0';bx.appendChild(hn)}
-  save=function(){var q=num(qI.value),pp=num(pI.value);if(!(q>0&&pp>0)){msg.textContent='몇 주를 얼마에 샀는지 넣어주세요';return}
+  save=function(){var q=num(qI.value),pp=num(pI.value);if(!(q>0&&pp>0)){msg.textContent='몇 '+un+'를 얼마에 샀는지 넣어주세요';return}
    var cur=manual?(curS.value==='달러'?'USD':'KRW'):it[3],nm=(manual?nameI.value:it[1]).trim();if(!nm){msg.textContent='이름을 넣어주세요';return}
    var ex=it[0]?RAW.filter(function(r){return r.code===it[0]&&(r.account||'일반')===acc.value})[0]:null;
    if(ex){var o=rawOf(ex.id);o.lots=(clean(ex).lots||[]).map(function(x){return {q:x.q,p:x.p,d:x.d}}).concat([{q:q,p:pp,d:dI.value||today()}]);delete o.qty;delete o.avg;return {_id:ex.id,d:o}}
