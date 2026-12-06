@@ -90,7 +90,9 @@ def over(r, code, reg):
         return
     if st and st != "OPEN" and lab in ("프리장", "애프터장"):
         lab += " 마감"
-    t = str(o.get("localTradedAt") or "")[11:16]
+    t = str(o.get("localTradedAt") or "")[11:16] if st == "OPEN" else ""
+    if code.isdigit():
+        lab = "NXT " + lab
     EXT[code] = [lab, px, round((px / reg - 1) * 100, 2), t]
 
 
