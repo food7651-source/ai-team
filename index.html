@@ -2339,7 +2339,81 @@ button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
    "코인": []
   },
   "note": "내가 가진 종목은 추매로 먼저 넣고, 나머지는 분석팀 상품안이에요. 장기는 ETF로 바탕을 깔고 개별 유망주를 더했어요. 참고용이며 추천이 아니에요."
- }
+ },
+ "mystocks": [
+  {
+   "code": "LPTH",
+   "name": "라이트패스 테크놀로지스 (LPTH)",
+   "sector": "미국 · 광학·적외선 부품 (방산·드론)",
+   "asof": "12/7 분석",
+   "price": "7.14달러 (12/4 종가)",
+   "mcap": "약 4.8억달러 (11/13 기준)",
+   "range52": "5.83~18.94달러",
+   "tgtAvg": 14.38,
+   "targets": [
+    [
+     "애널리스트 평균 (4명)",
+     "14.38달러",
+     "11/14 기준, 강력 매수"
+    ],
+    [
+     "Piper Sandler",
+     "13달러",
+     "10/23, 15달러에서 하향, 비중확대 유지"
+    ],
+    [
+     "Lake Street",
+     "12달러",
+     "11/11, 15달러에서 하향, 매수 유지"
+    ]
+   ],
+   "consensus": "강력 매수 (4명), 평균 목표가 14.38달러",
+   "earnings": [
+    "FY2026(6월 결산) 매출 7,170만달러, 전년 대비 +93%. 매출총이익률 36% (전년 27%)",
+    "FY2027 1분기(7~9월) 매출 2,080만달러 +38%, 매출총이익률 41.4%. 다만 시장 예상(2,217만달러)에는 못 미쳤어요",
+    "순손실 170만달러(주당 -0.02달러)로 아직 적자. 조정 EBITDA는 130만달러로 5분기 연속 흑자",
+    "수주잔고 1억3,290만달러로 사상 최대, 이 중 1억1,080만달러가 12개월 안 납품 예정",
+    "현금 8,290만달러, 부채는 사실상 없음 (6월 말 9,320만달러에서 재료 선구매·설비투자로 감소)"
+   ],
+   "thesis": [
+    "대드론(C-UAS) 수요: 7~10월 후속 수주 3,000만달러 이상, 10월에 드론 카메라용 광학 조립품 5만 개 넘는 주문",
+    "부품 회사에서 조립품·적외선 카메라 회사로 전환 중 (고부가 제품 매출 비중 23% → 44%)",
+    "게르마늄 대체 BlackDiamond 유리: 미 국방부 CLEAR 프로그램 시제품 계약 확보",
+    "10월 중국 법인 매각 완료, 생산은 미국·라트비아로 옮겨 방산 공급망 요건에 맞췄어요"
+   ],
+   "risks": [
+    "시가총액 약 5억달러 소형주. 52주 범위 5.83~18.94달러로 고점 대비 60% 넘게 빠진 상태라 변동이 매우 커요",
+    "아직 순손실이고 선행 PER이 200배 넘어 기대가 많이 반영된 가격이에요",
+    "방산 수주는 정부 예산·일정에 따라 들쭉날쭉하고, 록히드마틴 미사일 탐색기 프로그램은 몇 달 지연됐어요",
+    "설비 확대로 현금이 줄고 있고, 핵심 검출기 조달에 10개월 이상 걸려요",
+    "1분기 매출이 예상에 못 미친 뒤 증권사 목표가가 잇따라 내려갔어요"
+   ],
+   "verdict": {
+    "action": "보유 유지 · 추매는 소량 분할",
+    "long": "수주잔고 사상 최대와 대드론·방산 수요는 장기 성장 근거가 있어요. 다만 흑자 전환 전 소형 성장주라 전체 자산의 일부(5% 안쪽)로 두는 게 일반적이에요.",
+    "short": "실적 미스 뒤 목표가 하향, 기술주 급락장이 겹쳐 1~3개월은 변동이 클 수 있어요. 산다면 여러 번 나눠서.",
+    "cap": 5
+   },
+   "sources": [
+    [
+     "LightPath FY2027 1분기 실적 (SEC 8-K, 11/10)",
+     "https://www.sec.gov/Archives/edgar/data/0000889971/000143774926036165/ex_1018621.htm"
+    ],
+    [
+     "FY2026 4분기 실적 콜 정리 (Investing.com, 9/10)",
+     "https://www.investing.com/news/transcripts/earnings-call-transcript-lightpath-technologies-tops-revenue-in-q4-2026-93CH-4897009"
+    ],
+    [
+     "LPTH 주가·목표가·뉴스 (StockAnalysis)",
+     "https://stockanalysis.com/stocks/lpth/"
+    ],
+    [
+     "LPTH 애널리스트 전망 (WallStreetZen)",
+     "https://www.wallstreetzen.com/stocks/us/nasdaq/lpth/stock-forecast"
+    ]
+   ]
+  }
+ ]
 }
 </script>
 <script>
@@ -2554,6 +2628,20 @@ function renderCards(){var box=$('h-list');box.textContent='';
  if(!HOLD.length){var e0=el('p',null,'위 검색창에 종목 이름이나 티커를 입력해서 보유 종목을 추가하세요.');e0.style.cssText='color:var(--muted);font-size:13px;margin:4px';box.appendChild(e0);return}
  var L2=HOLD.slice();if(SORT==='value')L2.sort(function(a,b){return b.value-a.value});else if(SORT==='day')L2.sort(function(a,b){return b.chg-a.chg});else L2.sort(function(a,b){return b.added-a.added});
  L2.forEach(function(h){box.appendChild(card2(h))})}
+var MYC={};function myS(h){if(!h.code)return null;var L=R.mystocks||[];for(var i=0;i<L.length;i++)if(L[i].code===h.code)return L[i];
+ if(MYC[h.code])return MYC[h.code];var S=R.stocks||[];for(var j=0;j<S.length;j++){var s=S[j],tk=(String(s.name).match(/\(([^)]+)\)/)||[])[1];if(tk===h.code||String(s.name).replace(/\s*\(.*\)/,'')===h.name){return MYC[h.code]={code:h.code,name:s.name,sector:s.sector,asof:'분석팀 장기 추천 목록',price:s.price,targets:s.targets,consensus:s.consensus,earnings:s.earnings,thesis:s.thesis,risks:s.risks,sources:s.sources,verdict:{action:'분석팀 장기 추천 종목',long:'추천 근거: '+(s.basis||''),short:'단기 판단은 투자 관점 탭의 국면을 함께 보세요.',cap:10}}}}return null}
+function isInd(h){return (h.group==='국내주식'||h.group==='미국주식')&&h.qty>0&&!/ETF/.test(h.market)&&!/ETF|KODEX|TIGER|ACE |RISE |SOL |PLUS |KIWOOM|HANARO|TIME /.test(h.name)}
+function myDetail(h){var a=myS(h),tot=HOLD.reduce(function(x,y){return x+y.value},0),w=tot?h.value/tot*100:0;
+ if(!a){openDetail(h.name,'분석 대기','<div class="card"><p class="lead">아직 분석팀 리포트에 없는 종목이에요.</p><p>채팅에서 이 종목을 샀다고 알려주시면 다음 아침 리포트부터 매일 분석해요.</p><p>지금 비중: 전체 자산의 '+w.toFixed(1)+'%</p></div>');return}
+ var v=a.verdict||{},up=a.tgtAvg&&h.price>0?(a.tgtAvg/h.price-1)*100:null,r=h.cost>0?(h.value/h.cost-1)*100:null;
+ var me=[['항목','값','비고'],['내 수익률',r===null?'-':(r>=0?'+':'')+r.toFixed(1)+'%',h.qty>0?qtyS(h.qty)+'주 · 평단 '+fP(h.avg,h.cur):''],['지금 가격',h.price>0?fP(h.price,h.cur):'-',h.live?'최근 가격':''],['평균 목표가까지',up===null?'-':(up>=0?'+':'')+up.toFixed(0)+'%',a.tgtAvg?a.tgtAvg+'달러':''],['전체 자산 중 비중',w.toFixed(1)+'%',v.cap?'분석팀 기준 '+v.cap+'% 안쪽':''],['52주 범위',a.range52||'-','']];
+ var h2=card('분석팀 의견','<p class="lead"><b>'+esc(v.action||'')+'</b></p><p class="para"><b>장기 (5년 이상)</b> '+esc(v.long||'')+'</p><p class="para"><b>단기 (1~3개월)</b> '+esc(v.short||'')+'</p>'+(v.cap&&w>v.cap?'<p class="warn">지금 비중 '+w.toFixed(1)+'%로 분석팀 기준 '+v.cap+'%를 넘었어요. 추매보다 비중 관리가 먼저예요.</p>':''))+card('내 보유 현황',tbl(me));
+ h2+=card('증권사 목표가',(a.targets||[]).length?tbl([['증권사','목표가','비고']].concat(a.targets)):'<p>확인 못함</p>');
+ h2+=card('실적','<ul class="ul">'+(a.earnings||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
+ h2+=card('투자 포인트','<ul class="ul">'+(a.thesis||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
+ h2+=card('리스크','<ul class="ul">'+(a.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>');
+ h2+=card('출처',srcs(a.sources))+'<p style="color:var(--muted);font-size:12px">참고용 분석이며 매수·매도 권유가 아니에요. 목표가는 각 증권사 의견이에요.</p>';
+ openDetail(a.name,(a.sector||'')+' · '+(a.asof||''),h2)}
 function card2(h){var c=el('div','hc'+(OPEN[h.id]?' open':''));var top=el('div','top');var nm=el('div','nm');nm.appendChild(flagOf(h));var t=el('div');t.appendChild(el('b',null,h.name));
  t.appendChild(el('small',null,[h.code,h.market||(h.cur==='USD'?'미국':h.group==='현금'?'':'한국'),h.account].filter(Boolean).join(' · ')));nm.appendChild(t);top.appendChild(nm);
  var pr=el('div','pr'),l=el('div'),r=el('div','r');
@@ -2564,6 +2652,8 @@ function card2(h){var c=el('div','hc'+(OPEN[h.id]?' open':''));var top=el('div',
  var mt=el('div','meta');mt.appendChild(el('span',null,h.qty>0?(qtyS(h.qty)+unitOf(h.group)+' · 평단 '+fP(h.avg,h.cur)):'금액 입력'));
  if(h.day){var dd=el('b',h.day>0?'up':'dn','오늘 '+(h.day>0?'+':'')+sW(h.day));mt.appendChild(dd)}
  var tg=el('button','tg',OPEN[h.id]?'접기 ⌃':'펼치기 ⌄');tg.type='button';tg.onclick=function(){OPEN[h.id]=!OPEN[h.id];renderCards()};mt.appendChild(tg);c.appendChild(mt);
+ if(isInd(h)){var a=myS(h),ab=el('button','tg');ab.type='button';ab.style.cssText='display:flex;width:100%;gap:8px;align-items:center;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:10px 14px;font:13px "IBM Plex Sans KR",sans-serif;text-align:left';
+  ab.appendChild(el('b',null,'분석팀 의견'));ab.appendChild(el('span',null,a?(a.verdict||{}).action||'':'분석 대기 중'));var ar=el('span',null,'›');ar.style.marginLeft='auto';ab.appendChild(ar);ab.onclick=function(){myDetail(h)};c.appendChild(ab)}
  var ed=el('div','ed');if(OPEN[h.id])buildEdit(ed,h);c.appendChild(ed);return c}
 function buildEdit(ed,h){var raw=rawOf(h.id)||{};var msg=el('p');msg.style.cssText='font-size:12px;color:var(--coral);margin:6px 0 0';
  var acc=sel(ACCS,h.account),grp=sel(GROUPS,h.group);var r0=el('div','two');r0.appendChild(fld('계좌',acc));r0.appendChild(fld('자산 종류',grp));ed.appendChild(r0);
@@ -2602,6 +2692,7 @@ function analyze(){
  var by={};HOLD.forEach(function(h){by[h.group]=(by[h.group]||0)+h.value});
  var diffs=GROUPS.map(function(g){return [g,(by[g]||0)/tot*100-(AIP[g]||0)]}).filter(function(x){return Math.abs(x[1])>=10});
  if(diffs.length)add('n','오늘 AI 제안 비중과 10%p 이상 차이: '+diffs.map(function(x){return x[0]+' '+(x[1]>0?'+':'')+x[1].toFixed(0)+'%p'}).join(', '));else add('o','자산 종류별 비중이 오늘 AI 제안과 10%p 안쪽이에요.');
+ HOLD.filter(isInd).forEach(function(h){var a=myS(h),w=h.value/tot*100,cap=a&&a.verdict&&a.verdict.cap;add(cap&&w>cap?'w':a?'n':'n','개별 종목 '+h.name+' '+w.toFixed(1)+'% · '+(a?'분석팀: '+(a.verdict||{}).action+(cap&&w>cap?' (기준 '+cap+'% 넘음)':''):'아직 분석 전이에요. 채팅에서 알려주시면 매일 분석해요.'))});
  var ov=(by['미국주식']||0)/tot*100;add('n','해외(미국) 주식 비중 '+ov.toFixed(1)+'%, 국내 주식 '+((by['국내주식']||0)/tot*100).toFixed(1)+'%');
  var pen=HOLD.filter(function(h){return h.account==='퇴직연금'});
  if(pen.length){var pt=pen.reduce(function(a,h){return a+h.value},0),risk=pen.filter(function(h){return h.group==='국내주식'||h.group==='미국주식'||h.group==='코인'}).reduce(function(a,h){return a+h.value},0),gold=pen.filter(function(h){return h.group==='금'}).reduce(function(a,h){return a+h.value},0),rp=pt?risk/pt*100:0;
@@ -2667,22 +2758,24 @@ function splitMoney(X,T,H){var gs=GROUPS.filter(function(g){return (T[g]||0)>0})
  gs.forEach(function(g){out[g]=S>=X?(S?X*need[g]/S:0):need[g]+(X-S)*T[g]/sumT});
  var tot=0,big=gs[0];gs.forEach(function(g){out[g]=Math.floor(out[g]/10000)*10000;tot+=out[g];if(out[g]>out[big])big=g});if(big)out[big]+=X-tot;return out}
 function candHtml(g){var c=((R.plan||{}).candidates||{})[g]||[];return c.length?'<small style="display:block;color:var(--muted)">'+esc(c.join(' · '))+'</small>':''}
-function ownVerdict(h,g,a,k){var r=h.cost>0?(h.value/h.cost-1)*100:null,t=[];
+function ownVerdict(h,g,a,k){var r=h.cost>0?(h.value/h.cost-1)*100:null,t=[],ms=myS(h);if(ms&&ms.capped)return '전체 자산의 '+ms.w.toFixed(1)+'% · 분석팀 기준 '+(ms.verdict||{}).cap+'% 넘어서 추매 보류';
  if(r!==null)t.push((r>=0?'수익 +':'손실 ')+r.toFixed(1)+'%');
  if(!a)t.push('목표 비중을 넘어서 이번엔 추매 보류');
  else if(r!==null&&r<-10)t.push(k==='long'?'장기라면 평단 낮추는 추매 구간':'단기 손실 커서 나눠서 조금씩만');
  else if(r!==null&&r>30)t.push('수익 구간이라 목표 비중까지만 추매');
  else t.push('비중 맞추는 추매');
+ if(ms&&ms.verdict)t.push('분석팀: '+ms.verdict.action);
  return t.join(' · ')}
 function splitTable(out,H,X,T,k,own,pen){var V=GROUPS.reduce(function(a,g){return a+(H[g]||0)},0)+X,P=((R.plan||{})[k||'long'])||{};own=own||[];
  function row(name,sub,amt,px,cur,w){var pk=px>0?px*(cur==='USD'?fxRate():1):0,sh=pk>0?Math.floor(amt/pk):0,st='';
-  if(amt>0&&pk>0)st=sh>=1?'약 '+sh+'주 (1주 '+won(pk)+')':cur==='USD'?'소수점 약 '+(amt/pk).toFixed(2)+'주 (1주 '+won(pk)+')':'1주 '+won(pk)+'라 이번 금액으론 부족, 다음 달과 합쳐 사기';
+  if(amt>0&&pk>0)st=sh>=1?'약 '+sh+'주 (1주 '+won(pk)+')':cur==='USD'?'소수점 약 '+(amt/pk).toFixed(2)+'주 (1주 '+won(pk)+')':'1주가 '+won(pk)+'이라 이번 금액으론 부족, 다음 달과 합쳐 사기';
   return '<tr><td style="padding-left:12px">└ '+name+'<small style="display:block;color:var(--muted)">'+esc(sub)+'</small></td><td>'+(amt>0?won(amt):'-')+(st?'<small style="display:block;color:var(--muted)">'+st+'</small>':'')+'</td><td>'+w+'</td></tr>'}
  var rows=GROUPS.filter(function(g){return out[g]>0||(T[g]||0)>0}).map(function(g){var a=out[g]||0,after=V?((H[g]||0)+a)/V*100:0;
   var head='<tr><td><b>'+esc(g)+'</b></td><td><b>'+won(a)+'</b></td><td style="white-space:nowrap">'+after.toFixed(0)+'% / '+(T[g]||0)+'%</td></tr>';
+  var TT=HOLD.reduce(function(x,y){return x+y.value},0)||1;own.forEach(function(h){var ms=myS(h);if(ms){ms.w=h.value/TT*100;ms.capped=!!(ms.verdict&&ms.verdict.cap&&ms.w>=ms.verdict.cap)}});
   var mine=own.filter(function(h){return h.group===g&&h.qty>0}),codes=mine.map(function(h){return h.code}),pr=(P[g]||[]).filter(function(x){var pi=PL.map[x[1]];return codes.indexOf(x[1])<0&&(!pen||!pi||pi[2]==='ETF')});
-  var aOwn=!mine.length?0:!pr.length?a:Math.floor(a*0.6/1000)*1000,aNew=a-aOwn,mv=mine.reduce(function(s2,h){return s2+h.value},0)||1,tw=pr.reduce(function(s2,x){return s2+(+x[2]||0)},0)||1;
-  var html=mine.map(function(h){var amt=Math.floor(aOwn*h.value/mv/1000)*1000,inPlan=(P[g]||[]).some(function(x){return x[1]===h.code});
+  var live=mine.filter(function(h){var ms=myS(h);return !(ms&&ms.capped)}).length,aOwn=!live?0:!pr.length?a:Math.floor(a*0.6/1000)*1000,aNew=a-aOwn,mv=mine.reduce(function(s2,h){var ms=myS(h);return s2+(ms&&ms.capped?0:h.value)},0)||1,tw=pr.reduce(function(s2,x){return s2+(+x[2]||0)},0)||1;
+  var html=mine.map(function(h){var ms=myS(h),amt=ms&&ms.capped?0:Math.floor(aOwn*h.value/mv/1000)*1000,inPlan=(P[g]||[]).some(function(x){return x[1]===h.code});
    return row('<b>내 보유</b> '+esc(h.name),ownVerdict(h,g,amt,k)+(inPlan?' · 분석팀 상품안에도 있어요':''),amt,h.price,h.cur,'추매')}).join('');
   if(!a)return head+html;
   return head+html+pr.map(function(x){var amt=Math.floor(aNew*(+x[2]||0)/tw/1000)*1000,pi=PL.map[x[1]];var ind=pi&&pi[2]!=='ETF'&&pi[2]!=='US ETF';return row(esc(x[0])+(ind?' <span class="tag2" style="margin-left:2px">개별</span>':''),x[3]||'',amt,pi?+pi[4]:0,pi&&pi[3]==='USD'?'USD':'KRW',(mine.length?'새로 ':'')+(+x[2])+'%')}).join('')}).join('');
