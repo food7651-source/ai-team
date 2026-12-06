@@ -124,6 +124,16 @@ def us_etfs(old_map):
     for sym, name, grp in US_ETFS:
         px, ch = None, 0.0
         try:
+            j = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5d&interval=1d", headers=UA, timeout=20).json()
+            meta = j["chart"]["result"][0]["meta"]
+            close = float(meta["regularMarketPrice"])
+            prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or 0)
+            if close > 0:
+                items.append([sym, name, "US ETF", "USD", close, round((close / prev - 1) * 100, 2) if prev else 0.0, grp])
+                continue
+        except Exception:
+            pass
+        try:
             t = requests.get(f"https://stooq.com/q/l/?s={sym.lower()}.us&f=sd2t2ohlcvp&h&e=csv", headers=UA, timeout=20).text
             row = list(csv.DictReader(io.StringIO(t)))[0]
             close = float(row["Close"])
