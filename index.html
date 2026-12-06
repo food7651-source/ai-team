@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 분석팀</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14262E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8EFEA;--surface:#F6F9F7;--ink:#14262E;--muted:#5B6F77;--line:#C9D6D0;--floor:#DCE6DF;--desk:#C9A37A;--ok:#2E8B57;--work:#D48A1C;--col:#2F6FB0;--idle:#8A9AA0;--coral:#D2495C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A1F;--surface:#17262D;--ink:#E6F0EC;--muted:#93A7AE;--line:#2A3C44;--floor:#14222A;--desk:#5A4632;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A1F;--surface:#17262D;--ink:#E6F0EC;--muted:#93A7AE;--line:#2A3C44;--floor:#14222A;--desk:#5A4632;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 14px/1.5 "IBM Plex Sans KR",system-ui,sans-serif;padding-bottom:76px}
+h1,h2{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400;margin:0}
+header{padding:16px 16px 8px}
+h1{font-size:24px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px}
+.chip b{font-weight:600}
+.badge{color:var(--coral);border-color:var(--coral)}
+main{padding:8px 16px}
+section{display:none}
+section.on{display:block}
+.office{background:var(--floor);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px 10px}
+.desk-card{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.desk-card.chief{grid-column:1/-1}
+.bub{display:inline-block;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;position:relative;margin-bottom:8px}
+.bub::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:var(--surface);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.char{width:34px;margin:0 auto;position:relative;z-index:1}
+.head{width:26px;height:22px;background:var(--c);border-radius:6px;margin:0 auto;position:relative}
+.head::before,.head::after{content:"";position:absolute;top:8px;width:4px;height:5px;background:#14262E;border-radius:1px}
+.head::before{left:6px}.head::after{right:6px}
+.body{width:32px;height:16px;background:var(--c);filter:brightness(.8);border-radius:6px 6px 3px 3px;margin-top:2px}
+.desk{height:16px;background:var(--desk);border-radius:5px;margin:-8px 14% 0;position:relative;z-index:2}
+.desk::before{content:"";position:absolute;left:50%;top:-12px;width:24px;height:12px;transform:translateX(-50%);background:#20343D;border:2px solid #44606B;border-radius:2px}
+.work .head{animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.work .head{animation:none}}
+.tag{margin-top:6px;font-size:13px;font-weight:600}
+.tag small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--idle)}
+.s-done .dot{background:var(--ok)}.s-work .dot{background:var(--work)}.s-col .dot{background:var(--col)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:18px;margin-bottom:6px}
+.card p{margin:4px 0;color:var(--muted)}
+.bar{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:10px 0}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.sw{width:12px;height:12px;border-radius:3px}
+.row span:nth-child(2){flex:1}
+.stock{border-top:1px solid var(--line);padding:10px 0;color:var(--muted)}
+.stock b{color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;min-width:0;border:0;background:none;color:var(--muted);font:600 13px "IBM Plex Sans KR",sans-serif;padding:14px 4px}
+nav button.on{color:var(--ink);box-shadow:inset 0 3px 0 var(--ink)}
+button:focus-visible{outline:2px solid var(--col);outline-offset:2px}
+.sheet{position:fixed;inset:0;background:rgba(10,20,25,.5);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.panel{background:var(--surface);width:100%;max-height:70%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.panel ul{padding-left:18px;margin:8px 0;color:var(--muted)}
+.mform{display:grid;gap:10px}.mform label{display:grid;gap:4px;font-size:13px;font-weight:600}.mform input,.mform select{font:400 15px "IBM Plex Sans KR",sans-serif;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}.pbtn{flex:1;border:0;border-radius:10px;padding:10px;background:var(--ink);color:var(--bg);font:600 14px "IBM Plex Sans KR",sans-serif}.hrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.hrow .nm{flex:1;min-width:0}.hrow .nm small{display:block;color:var(--muted);font-size:12px}.mini{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 8px;font:13px "IBM Plex Sans KR",sans-serif}.up{color:var(--coral)}.dn{color:var(--col)}
+.close{margin-top:8px;width:100%;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;padding:10px;font:600 14px "IBM Plex Sans KR",sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 분석팀</h1>
+  <div class="sum" id="sum"></div>
+</header>
+<main>
+  <section id="t-office" class="on"><div class="office" id="office"></div></section>
+  <section id="t-view">
+    <div class="card"><h2>오늘의 투자 관점</h2>
+      <p>시장 국면: 방어 우위. AI 수익화 우려로 한·미 증시가 함께 급락했어요 (12/4 마감 기준).</p>
+      <p>근거: ① 코스피 -5.01%, 나스닥 -2.37% ② 미 고용은 -6,000명이지만 추가 금리 인상 전망은 유지(94% 보도) ③ 금은 변동성이 큰 흐름</p>
+      <p>다음 일정: 12/10 새벽 FOMC 결과, 12/10 밤 미국 CPI, 12/9 브로드컴 실적 (출처 기준, 직접 확인을 권해요)</p></div>
+    <div class="card"><h2>자산군별 한 줄 의견</h2>
+      <p>국내주식: 매도 사이드카까지 나온 급락, 외국인 순매도로 전환</p><p>미국주식: 반도체 중심 급락, 주간으로는 보합권</p><p>금·원자재: 금은 변동성 큼, 유가는 하락</p><p>환율: 출처별 1,316~1,326원대, 월요일 재확인</p><p>코인: 비트코인 43,180달러, 7일간 -27%</p><p>채권·금리: 위험회피로 금리 하락, 미 10년물은 5%대</p><p>종목 발굴: 반도체 주도 유지, 헬스케어 선호 상승 (종목 노트 탭)</p></div>
+    <p style="color:var(--muted);font-size:12px">참고용 리서치 노트이며 투자 권유가 아닙니다. 수치는 출처마다 기준 시각이 달라 다를 수 있으니 원문을 확인하세요.</p>
+  </section>
+  <section id="t-alloc">
+    <div class="card"><h2>자산배분 제안</h2><p>오늘 조사한 범위(분석가 9명 전체)만 근거로 한 보수적 시나리오예요. 투자 권유가 아닙니다.</p>
+      <div class="bar" id="bar"></div><div id="rows"></div></div>
+  </section>
+  <section id="t-stock">
+    <div class="card"><h2>장기투자 종목 노트</h2><p>증권사 설문과 전망에서 자주 언급된 업종·종목을 모은 리서치 노트예요. 추천이 아니고, 종목별 밸류에이션은 아직 확인하지 못했어요 (12/6 기준).</p>
+      <div class="stock"><b>반도체 (삼성전자, SK하이닉스)</b><br>산업 흐름: 증권사 10곳 중 8곳이 2027년 주도 업종으로 꼽음 (이투데이 설문)<br>밸류에이션: 확인 못함<br>핵심 리스크: AI 투자 축소, 메모리 가격 약세. 12/4에 두 종목 모두 약 -6%</div>
+      <div class="stock"><b>헬스케어 (셀트리온, SK바이오팜 / 관심: 삼성바이오로직스, 알테오젠)</b><br>산업 흐름: 국내 증권사 23곳 설문에서 선호도가 가장 크게 오름 (한국경제). 미국도 Schwab이 헬스케어를 최선호로 올림, 2027년 이익 증가율 22.4% 예상(S&P500 16.4%)<br>밸류에이션: 확인 못함<br>핵심 리스크: 바이오텍은 기대가 실적을 앞선다는 경고, 미국 약가·규제</div>
+      <div class="stock"><b>AI 서비스 (삼성SDS, NHN, LG CNS)</b><br>산업 흐름: 기업 AI 도입 수혜주로 언급 (한국경제)<br>밸류에이션: 확인 못함<br>핵심 리스크: 이번 오픈AI 수익화 우려의 직접 영향권. LG CNS 12/4 -6.39%</div>
+      <div class="stock"><b>주의 업종</b><br>원전·발전설비: 12개월 선행 PER 40배대인데 내년 이익은 제자리 (이투데이)<br>로봇·배터리 소재: 실적보다 기대가 앞선 고평가 지적</div>
+      <p style="font-size:12px;margin-top:8px">출처: <a href="https://www.etoday.co.kr/news/view/2654796" target="_blank" rel="noopener" style="color:var(--col)">이투데이 2027 증시 대전망</a> · <a href="https://www.hankyung.com/article/2026120624061" target="_blank" rel="noopener" style="color:var(--col)">한국경제 증권가 선호주</a> · <a href="https://www.schwab.com/learn/story/stock-sector-outlook" target="_blank" rel="noopener" style="color:var(--col)">Schwab 섹터 전망</a></p></div>
+  </section>
+  <section id="t-mine">
+    <div class="card"><h2>내 자산</h2><p id="m-state">불러오는 중…</p>
+      <div id="m-total" style="font:600 22px 'IBM Plex Sans KR',sans-serif;margin:6px 0"></div>
+      <div class="bar" id="m-bar"></div><div id="m-groups"></div></div>
+    <div class="card"><h2>계좌별</h2><div id="m-acc"><p>등록한 자산이 없어요.</p></div></div>
+    <div class="card"><h2 id="m-ftitle">자산 추가</h2>
+      <form id="m-form" class="mform">
+        <label>이름<input name="name" required maxlength="60" placeholder="예: TIGER 미국S&amp;P500"></label>
+        <label>계좌<select name="account"><option>일반</option><option>퇴직연금</option><option>연금저축</option><option>ISA</option><option>예금·현금</option></select></label>
+        <label>자산 종류<select name="group"><option>국내주식</option><option>미국주식</option><option>채권</option><option>금</option><option>코인</option><option>현금</option></select></label>
+        <p style="font-size:12px;margin:0">ETF는 담고 있는 자산 기준으로 고르세요. 예: 미국S&amp;P500 ETF는 미국주식</p>
+        <label>평가금액(원)<input name="value" required inputmode="numeric" placeholder="지금 가치"></label>
+        <label>매입금액(원, 선택)<input name="cost" inputmode="numeric" placeholder="산 금액"></label>
+        <div style="display:flex;gap:8px"><button type="submit" class="pbtn" id="m-save">추가</button><button type="button" class="close" id="m-cancel" style="display:none;margin:0">취소</button></div>
+        <p id="m-err" style="color:var(--coral);margin:0"></p>
+      </form></div>
+    <div class="card"><h2>보유 목록</h2><div id="m-list"><p>등록한 자산이 없어요.</p></div></div>
+    <div class="card" id="m-backup" style="display:none"><h2>백업</h2><p>자산은 이 폰 안에만 저장돼요. 앱을 지우거나 폰을 바꾸기 전에 백업 파일을 저장해 두세요.</p>
+      <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="pbtn" id="m-export">백업 저장</button><label class="close" style="margin:0;text-align:center;flex:1;cursor:pointer">백업 불러오기<input type="file" id="m-import" accept="application/json,.json" style="display:none"></label></div></div>
+    <p style="color:var(--muted);font-size:12px" id="m-note"></p>
+  </section>
+</main>
+<nav id="nav">
+  <button class="on" data-t="office">사무실</button><button data-t="view">투자 관점</button><button data-t="alloc">자산배분</button><button data-t="stock">종목 노트</button><button data-t="mine">내 자산</button>
+</nav>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<script>
+var ST={done:'완료',work:'분석 중',col:'수집 중',idle:'대기'};
+var COL={m:'#0F5C6B',a:'#2F6FB0',r:'#D48A1C',k:'#D2495C',c:'#6B4FA3'};
+var TEAM=[
+{n:'수석 전략가',r:'팀장',g:'c',s:'work',t:'분석가 의견 종합 중',d:['투자 관점과 시장 국면 판단','자산배분 비율과 변경 사유','관심 종목 편입 의견']},
+{n:'국내주식',r:'시니어',g:'m',s:'done',t:'수급·업종 정리 끝',d:['코스피·코스닥 흐름','외국인·기관 수급','강세·약세 업종']},
+{n:'미국주식',r:'시니어',g:'m',s:'work',t:'지수·빅테크 분석 중',d:['나스닥·S&P500 흐름','주요 실적 일정','금리와의 관계']},
+{n:'코인',r:'주니어',g:'a',s:'col',t:'시세 수집 중',d:['비트코인·이더리움 흐름','거래량과 시장 심리','규제·이슈']},
+{n:'채권·금리',r:'주니어',g:'a',s:'done',t:'금리 방향 정리 끝',d:['국채 금리 변화','금리 인상·인하 전망']},
+{n:'금·원자재',r:'주니어',g:'a',s:'col',t:'금·유가 수집 중',d:['금 가격 흐름','유가와 원자재','달러와의 관계']},
+{n:'환율',r:'주니어',g:'a',s:'done',t:'원/달러 정리 끝',d:['원/달러 흐름','달러 인덱스']},
+{n:'뉴스 분석가',r:'시니어',g:'r',s:'work',t:'오늘 이슈 정리 중',d:['시장을 움직인 뉴스','이슈 해석과 영향 범위']},
+{n:'종목 발굴',r:'시니어',g:'r',s:'idle',t:'대기 중…',d:['재무 지표로 장기 후보 거르기','산업 흐름과 밸류에이션','후보 종목 노트']},
+{n:'리스크 담당',r:'시니어',g:'k',s:'idle',t:'대기 중…',d:['이번 주 발표·실적 일정','위험 요인 점검']}
+];
+var ALLOC=[['국내주식',15,'#0F5C6B','급락 직후라 변동성이 커서 낮게'],['미국주식',25,'#2F6FB0','반도체 쏠림 하락, FOMC 전 관망'],['채권',20,'#6B4FA3','위험회피로 국내외 금리 하락, FOMC 앞둬 중립'],['금',15,'#D48A1C','변동성은 크지만 고용 쇼크 때 상승'],['코인',0,'#D2495C','7일간 -27%, 하락 추세 확인 전까지 제외'],['현금',25,'#8A9AA0','FOMC·CPI 이후 대응 여력']];
+var REAL={
+'수석 전략가':{s:'done',t:'종합 끝',sum:'4일 한·미 증시가 AI 수익화 우려로 함께 급락했어요. 고용은 약해졌는데도 시장은 연준의 추가 인상을 94%로 반영한 것으로 보도돼, 호재와 부담이 엇갈리는 구간이에요.',pts:['국면: 방어 우위. 12/9 FOMC와 12/10 CPI 전까지 관망 비중을 두는 시나리오','코인은 7일간 -27%라 비중 0, 채권은 위험회피 흐름으로 중립','종목 노트는 증권사 설문 정리이며 추천이 아니에요'],src:[['월가 레이더 (고용·금리 인상 전망)','https://www.foeconomy.co.kr/id/pUaPyCOuY4elp4jcusgX'],['미국 증시 주요 일정','https://stockmarkethours.org/ko/market-moving-events']]},
+'국내주식':{s:'done',t:'급락 마감 정리',sum:'12/4 코스피는 5,241(-5.01%), 코스닥은 711(-5.92%)로 마감했어요 (KB증권, 15시 30분 기준). 오픈AI 매출 정체 보도로 AI 수익화 우려가 커지며 장 초반 강세가 급락으로 바뀌었고, 양 시장에 매도 사이드카가 발동됐어요.',pts:['외국인 1조3,378억 순매도(7거래일 만에 매도 전환), 기관 +2,488억, 개인 +2,176억','삼성전자·SK하이닉스 약 -6%, KRX 반도체·기계장비 업종 -7%대','출처 차이: MTN은 코스피를 5067.44로 보도했고 본문에 “오른”이라고 적어 KB 수치와 맞지 않아요. 확인이 필요해요'],src:[['KB증권 마감 코멘트 12/4','https://kbthink.com/investment/today-pick/2612/261204-2.html'],['MTN 마감시황 12/4','https://news.mtn.co.kr/article/2026120416000154087']]},
+'미국주식':{s:'done',t:'반도체 급락 정리',sum:'12/4 S&P500 7,297.07(-1.47%), 나스닥 24,186.78(-2.37%), 다우 50,760.79(-0.77%)로 마감했어요. 엔비디아 분기보고서 제출 지연 보도와 오픈AI 매출 부진 보도가 겹치며 반도체가 무너졌어요.',pts:['필라델피아 반도체지수 -6.40%, 엔비디아 -7.8%, S&P500 기술 업종 -3.84%','주간으로는 S&P500 -0.01%, 나스닥 +0.24%로 주 초반 상승분을 하루에 반납','11월 고용 -6,000명(예상 +9만, 실업률 4.0%), 연준 목표금리 3.75~4.00%'],src:[['뉴스핌 뉴욕증시 마감','https://m.news.nate.com/view/20261205n01900'],['콕스뉴스 뉴욕증시 마감','https://www.coxnews.co.kr/news/articleView.html?idxno=7203'],['이데일리 월스트리트in','https://m.news.nate.com/view/20261205n02076']]},
+'금·원자재':{s:'done',t:'금·유가 정리',sum:'국제 금은 고용 쇼크 뒤 1.4% 올랐다는 보도가 있었고, 같은 날 한국시간 낮에는 달러 강세로 현물이 3,689달러(-1.1%)로 내렸다는 보도도 있어요. 시점마다 달라서 한 숫자로 말하기 어려워요.',pts:['12/3 뉴욕 마감 금 3,733.48달러(+1.96%), 국내 KRX 금 12/4 1g 155,090원 (출처별 기준일이 달라요)','유가는 12/3 WTI 84.36달러(-3.02%), 12/4에도 하락했다고 보도됐어요','수치 불일치가 커서 확인용 원문 링크를 같이 남겼어요'],src:[['톱스타뉴스 금시세 12/4','https://www.topstarnews.net/news/articleView.html?idxno=16293300'],['코리안투데이 금값 12/4','https://www.thekorean.today/62732'],['환율·글로벌 뉴스 12/4','https://utransfer.com/blog/261204-%EC%98%A4%EB%8A%98%EC%9D%98-%ED%99%98%EC%9C%A8-%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EB%89%B4%EC%8A%A4/']]},
+'환율':{s:'done',t:'원/달러 정리 끝',sum:'12/4 원/달러는 출처마다 1,316.8원(하나은행 매매기준율, 전일 -9.0원), 1,322.7원(MTN, 서울 외환시장), 1,326.1원(12/3 고시)으로 달라요. 고용 쇼크 직후 달러인덱스는 105선 아래로 내려갔다고 보도됐어요.',pts:['세 숫자는 기준 시각이 달라서 생긴 차이일 가능성이 커요','외국인은 12/4 코스피에서 7거래일 만에 순매도로 돌아섰어요 (KB증권)','월요일 개장 후 환율 재확인 필요'],src:[['하나은행 매매기준율 12/4','https://utransfer.com/blog/261204-%EC%98%A4%EB%8A%98%EC%9D%98-%ED%99%98%EC%9C%A8-%EA%B8%80%EB%A1%9C%EB%B2%8C%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4%EB%89%B4%EC%8A%A4/'],['코리안투데이 환율','https://www.thekorean.today/62740'],['MTN 마감시황','https://news.mtn.co.kr/article/2026120416000154087'],['연합인포맥스 고용·달러','https://kbthink.com/news-list/view.html?newsId=20261204234019602']]},
+'코인':{s:'done',t:'급락 정리',sum:'12/6(일) 09:10 기준 비트코인 43,180달러(24시간 -3.6%, 7일 -27.2%), 이더리움 1,334.80달러(24시간 -5.1%, 7일 -18.9%)예요 (CoinMarketCap 기준). 4일 미국장에서 5만달러가 깨진 뒤 주말에도 밀렸어요.',pts:['미국 현물 비트코인 ETF에서 이틀간 12.5억달러 순유출, 실현가 아래 마감이라는 보도가 있어요 (기사 제목 기준, 본문 확인 못함)','AI·기술주 매도와 같은 방향으로 움직이는 위험자산 흐름','주말에도 24시간 거래돼 월요일 아침 수치는 다를 수 있어요'],src:[['코리안투데이 디지털자산 12/6','https://www.thekorean.today/62832'],['토큰포스트 12/6 아침','https://www.tokenpost.kr/news/insights/450058'],['이데일리 월스트리트in','https://m.news.nate.com/view/20261205n02076']]},
+'채권·금리':{s:'done',t:'금리 하락 정리',sum:'12/4 국고채 3년물 3.741%(-2.5bp), 10년물 3.929%(-2.7bp)로 내렸어요. 증시 급락에 위험회피가 커진 영향이에요. 같은 날 미국 10년물은 5.036%(-4bp), 2년물 4.813%(-4.9bp)로 고용 쇼크 뒤 내려갔어요.',pts:['미 10년물은 고용 발표 직후 5.0076%까지 하락, 그래도 5%대 유지','다음 주 연준 0.25%p 인상 전망은 유지, 내년 추가 인상 기대는 약해짐 (로이터 보도)','국내 채권은 당분간 주식과 반대로 움직이는 흐름 (신한투자증권 코멘트)'],src:[['스페셜타임스 국고채 12/4','https://www.specialtimes.co.kr/news/articleView.html?idxno=494170'],['글로벌이코노믹 미 국채금리','https://www.g-enews.com/article/World/2026/12/2026120517455225139a1f309431_1']]},
+'리스크 담당':{s:'done',t:'이번 주 일정 점검',sum:'이번 주(12/7~11)는 FOMC, 미국 CPI, 브로드컴 실적이 몰린 주예요. 증권가가 보는 코스피 예상 밴드는 5,000~5,900이에요 (글로벌이코노믹 정리).',pts:['12/9(미국) 브로드컴·어도비 실적, 12/10 새벽(한국) FOMC 결과, 0.25%p 인상 예상과 2027년 점도표가 핵심','12/10(미국 저녁) 11월 CPI, 같은 날 국내 선물·옵션 동시 만기','12/11 미국 임시예산 만료, 코스피200·코스닥150 정기 변경. 일정은 출처 기준이라 직접 확인을 권해요'],src:[['글로벌이코노믹 주간증시전망','https://www.g-enews.com/article/Securities/2026/12/202612041530535827923c501012_1'],['서울파이낸스 뉴욕증시 주간전망','https://www.seoulfn.com/news/articleView.html?idxno=645048']]},
+'종목 발굴':{s:'done',t:'후보 노트 정리',sum:'증권사 설문과 전망에서 자주 언급된 업종을 정리했어요. 반도체가 여전히 주도주 1순위이고, 헬스케어 선호가 가장 크게 오르고 있어요. 종목별 밸류에이션은 아직 확인하지 못했어요.',pts:['반도체: 증권사 10곳 중 8곳이 2027년 주도 업종으로 선정','헬스케어: 국내 설문 선호도 최대 상승, 미국 Schwab도 최선호로 상향','주의: 원전·발전설비 선행 PER 40배대, 로봇·배터리 소재 고평가 지적'],src:[['이투데이 2027 증시 대전망','https://www.etoday.co.kr/news/view/2654796'],['한국경제 증권가 선호주','https://www.hankyung.com/article/2026120624061'],['Schwab 섹터 전망','https://www.schwab.com/learn/story/stock-sector-outlook']]},
+'뉴스 분석가':{s:'done',t:'이슈 정리 끝',sum:'오늘 시장의 중심은 AI 수익화 논란이에요. WSJ 보도로는 오픈AI 연환산 매출이 500억달러로 두 달째 제자리이고 내부 목표를 약 20% 밑돈다고 해요 (로이터는 독자적으로 확인하지 못함).',pts:['엔비디아가 분기보고서(10-Q) 제출을 미룰 수 있다는 보도, 주가 -7.8%','미국 11월 비농업 고용 -6,000명, 7월 이후 첫 감소, 9~10월은 합계 7.8만 하향','비트코인 5만달러 붕괴 보도(이데일리). 호르무즈 해협 충돌 속보도 있었지만 세부는 확인하지 못했어요'],src:[['뉴스핌 유럽증시·속보','https://www.newspim.com/news/view/20261205000012'],['뉴스핌 뉴욕증시 마감','https://m.news.nate.com/view/20261205n01900'],['월가 레이더','https://www.foeconomy.co.kr/id/pUaPyCOuY4elp4jcusgX']]}
+};
+TEAM.forEach(function(p){var r=REAL[p.n];if(r){p.s=r.s;p.t=r.t;p.sum=r.sum;p.pts=r.pts;p.src=r.src}else{p.s='idle';p.t='대기 중…'}});
+var $=function(i){return document.getElementById(i)};
+$('office').innerHTML=TEAM.map(function(p,i){
+ return '<button class="desk-card s-'+p.s+(p.g==='c'?' chief':'')+(p.s==='work'||p.s==='col'?' work':'')+'" data-i="'+i+'" aria-label="'+p.n+' 리포트 열기">'
+ +'<div class="bub">'+p.t+'</div><div class="char" style="--c:'+COL[p.g]+'"><div class="head"></div><div class="body"></div></div><div class="desk"></div>'
+ +'<div class="tag"><span class="dot"></span>'+p.n+'<small>'+p.r+' · '+ST[p.s]+'</small></div></button>';
+}).join('');
+var on=TEAM.filter(function(p){return p.s!=='idle'}).length,dn=TEAM.filter(function(p){return p.s==='done'}).length;
+$('sum').innerHTML='<span class="chip">출근 <b>'+on+'/'+TEAM.length+'</b></span><span class="chip">완료 리포트 <b>'+dn+'건</b></span><span class="chip badge">12/4 마감 · 코인 12/6 기준</span>';
+$('bar').innerHTML=ALLOC.map(function(a){return '<div style="width:'+a[1]+'%;background:'+a[2]+'"></div>'}).join('');
+$('rows').innerHTML=ALLOC.map(function(a){return '<div class="row"><span class="sw" style="background:'+a[2]+'"></span><span>'+a[0]+'<small style="display:block;color:var(--muted)">'+a[3]+'</small></span><b>'+a[1]+'%</b></div>'}).join('');
+$('office').addEventListener('click',function(e){
+ var b=e.target.closest('.desk-card');if(!b)return;var p=TEAM[b.dataset.i];
+ $('panel').innerHTML='<h2>'+p.n+'</h2><p style="margin:2px 0;color:var(--muted)">'+p.r+' · '+ST[p.s]+'</p>'+(p.sum?'<p style="margin:8px 0">'+p.sum+'</p><ul>'+p.pts.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><b>출처</b><ul>'+p.src.map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener" style="color:var(--col)">'+s[0]+'</a></li>'}).join('')+'</ul>':'<b>이 분석가가 채울 내용</b><ul>'+p.d.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><p style="color:var(--muted)">아직 조사하지 않았어요 (2차 범위).</p>')+'<button class="close" id="cl">닫기</button>';
+ $('sheet').classList.add('on');$('cl').focus();
+});
+function shut(){$('sheet').classList.remove('on')}
+$('sheet').addEventListener('click',function(e){if(e.target===$('sheet')||e.target.id==='cl')shut()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+$('nav').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('nav button,section').forEach(function(x){x.classList.remove('on')});
+ b.classList.add('on');$('t-'+b.dataset.t).classList.add('on');window.scrollTo(0,0);
+});
+
+var GROUPS=['국내주식','미국주식','채권','금','코인','현금'];
+var GCOL={};ALLOC.forEach(function(a){GCOL[a[0]]=a[2]});
+var AIP={};ALLOC.forEach(function(a){AIP[a[0]]=a[1]});
+var HOLD=[],DB=null,LOCAL=false,EDIT=null,BUSY=false,LSK='aiteam.holdings';
+function lsGet(){try{var a=JSON.parse(localStorage.getItem(LSK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function lsSet(a){try{localStorage.setItem(LSK,JSON.stringify(a));return true}catch(e){return false}}
+function clean(x){return {id:String(x.id||('h'+Date.now()+Math.floor(Math.random()*1e4))),name:String(x.name||'').slice(0,60),account:String(x.account||'일반'),group:GROUPS.indexOf(x.group)>=0?x.group:'현금',value:Number(x.value)||0,cost:Number(x.cost)||0}}
+function loadLocal(){HOLD=lsGet().map(clean);$('m-state').textContent=HOLD.length?'보유 '+HOLD.length+'개 · 평가금액은 직접 입력한 값이에요':'아직 등록한 자산이 없어요. 아래에서 추가하세요.';renderMine()}
+function saveHold(id,d){
+ if(DB){return (id?DB.collection('holdings').doc(id):DB.collection('holdings').doc()).set(d)}
+ var a=lsGet(),nd=clean(Object.assign({},d,{id:id||undefined}));
+ if(id){a=a.map(function(x){return x.id===id?nd:x})}else a.push(nd);
+ if(!lsSet(a))return Promise.reject({code:'storage'});loadLocal();return Promise.resolve()}
+function delHold(id){
+ if(DB)return DB.collection('holdings').doc(id).delete();
+ if(!lsSet(lsGet().filter(function(x){return x.id!==id})))return Promise.reject({code:'storage'});loadLocal();return Promise.resolve()}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
+function num(v){v=String(v||'').replace(/[^0-9.]/g,'');return v?Number(v):NaN}
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function renderMine(){
+ var total=HOLD.reduce(function(s,h){return s+(h.value||0)},0);
+ $('m-total').textContent=HOLD.length?'총 '+won(total):'';
+ var bar=$('m-bar'),gr=$('m-groups'),acc=$('m-acc'),list=$('m-list');
+ bar.textContent='';gr.textContent='';acc.textContent='';list.textContent='';
+ if(!HOLD.length){acc.appendChild(el('p',null,'등록한 자산이 없어요.'));list.appendChild(el('p',null,'아래에서 첫 자산을 추가하세요.'));return}
+ var by={};HOLD.forEach(function(h){by[h.group]=(by[h.group]||0)+(h.value||0)});
+ GROUPS.forEach(function(g){if(!by[g])return;var d=el('div');d.style.width=(by[g]/total*100)+'%';d.style.background=GCOL[g];bar.appendChild(d)});
+ var hd=el('div','row');hd.appendChild(el('span'));var h2=el('span',null,'자산 종류');hd.appendChild(h2);var h3=el('b',null,'내 비중 / AI 제안');h3.style.fontWeight='400';h3.style.color='var(--muted)';h3.style.fontSize='12px';hd.appendChild(h3);gr.appendChild(hd);
+ GROUPS.forEach(function(g){var v=by[g]||0;var r=el('div','row');var sw=el('span','sw');sw.style.background=GCOL[g];r.appendChild(sw);var n=el('span');n.appendChild(document.createTextNode(g));var sm=el('small',null,won(v));sm.style.display='block';sm.style.color='var(--muted)';n.appendChild(sm);r.appendChild(n);var pct=total?Math.round(v/total*1000)/10:0;r.appendChild(el('b',null,pct+'% / '+AIP[g]+'%'));gr.appendChild(r)});
+ var ba={};HOLD.forEach(function(h){var a=ba[h.account]||(ba[h.account]={v:0,c:0,hasC:true});a.v+=h.value||0;if(h.cost>0)a.c+=h.cost;else a.hasC=false});
+ Object.keys(ba).forEach(function(k){var a=ba[k];var r=el('div','row');var n=el('span',null,k);n.style.flex='1';r.appendChild(n);var t=won(a.v);if(a.hasC&&a.c>0){var pr=(a.v-a.c)/a.c*100;t+=' ('+(pr>=0?'+':'')+pr.toFixed(1)+'%)'}r.appendChild(el('b',null,t));acc.appendChild(r)});
+ HOLD.slice().sort(function(a,b){return (b.value||0)-(a.value||0)}).forEach(function(h){
+  var r=el('div','hrow');var n=el('div','nm');n.appendChild(document.createTextNode(h.name));n.appendChild(el('small',null,h.account+' · '+h.group));r.appendChild(n);
+  var v=el('div');v.style.textAlign='right';v.appendChild(el('div',null,won(h.value)));if(h.cost>0){var pr=(h.value-h.cost)/h.cost*100;var s2=el('small',pr>=0?'up':'dn',(pr>=0?'+':'')+pr.toFixed(1)+'%');s2.style.fontSize='12px';v.appendChild(s2)}r.appendChild(v);
+  if(DB||LOCAL){var eb=el('button','mini','수정');eb.type='button';eb.onclick=function(){startEdit(h)};r.appendChild(eb);var db2=el('button','mini','삭제');db2.type='button';db2.onclick=function(){if(confirm(h.name+' 을(를) 삭제할까요?'))delHold(h.id).catch(function(e){$('m-err').textContent='삭제하지 못했어요 ('+e.code+')'})};r.appendChild(db2)}
+  list.appendChild(r)});
+}
+function startEdit(h){EDIT=h.id;var f=$('m-form');f.name.value=h.name;f.account.value=h.account;f.group.value=h.group;f.value.value=h.value;f.cost.value=h.cost||'';$('m-ftitle').textContent='자산 수정';$('m-save').textContent='저장';$('m-cancel').style.display='';f.scrollIntoView({behavior:'smooth'})}
+function resetForm(){EDIT=null;$('m-form').reset();$('m-ftitle').textContent='자산 추가';$('m-save').textContent='추가';$('m-cancel').style.display='none';$('m-err').textContent=''}
+$('m-cancel').onclick=resetForm;
+$('m-form').addEventListener('submit',function(e){
+ e.preventDefault();if((!DB&&!LOCAL)||BUSY)return;var f=e.target;var val=num(f.value.value),cost=num(f.cost.value);
+ if(!f.name.value.trim()){$('m-err').textContent='이름을 입력하세요';return}
+ if(!(val>=0)){$('m-err').textContent='평가금액을 숫자로 입력하세요';return}
+ var d={name:f.name.value.trim(),account:f.account.value,group:f.group.value,value:val,cost:cost>0?cost:0,updated:new Date().toISOString()};
+ BUSY=true;$('m-save').disabled=true;
+ saveHold(EDIT,d).then(resetForm,function(er){$('m-err').textContent=er.code==='invalid_argument'?'저장 권한이 없어요':'저장하지 못했어요 ('+er.code+')'}).then(function(){BUSY=false;$('m-save').disabled=false});
+});
+(async function(){
+ var st=$('m-state');var fs=$('m-form').querySelectorAll('input,select,button');
+ function off(msg){st.textContent=msg;fs.forEach(function(x){x.disabled=true})}
+ var inClaude=!!(window.claude&&claude.use);
+ if(!inClaude){
+  LOCAL=true;$('m-backup').style.display='';$('m-note').textContent='자산은 이 폰 안에만 저장되고 어디에도 올라가지 않아요.';
+  loadLocal();
+  $('m-export').onclick=function(){var b=new Blob([JSON.stringify({v:1,saved:new Date().toISOString(),holdings:lsGet()},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ai-team-backup.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)};
+  $('m-import').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);var h=Array.isArray(j)?j:j.holdings;if(!Array.isArray(h))throw 0;if(!confirm('백업의 자산 '+h.length+'개로 지금 목록을 바꿀까요?'))return;lsSet(h.map(clean));loadLocal()}catch(e){$('m-err').textContent='백업 파일을 읽지 못했어요'}};r.readAsText(f);this.value=''};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+  return}
+ $('m-note').textContent='입력한 자산은 이 페이지의 저장소에 저장되고, 편집 권한이 있는 사람만 볼 수 있어요. 아침 리포트 때 비중 점검에 참고할게요.';
+ var db=null;try{db=await claude.use('db')}catch(e){}
+ if(!db){off('이 화면에서는 자산 저장을 쓸 수 없어요. Claude 앱에서 로그인한 상태로 열어 주세요.');return}
+ DB=db;var timer=setTimeout(function(){st.textContent='저장된 자산을 아직 불러오지 못했어요. 연결을 확인하세요.'},10000);
+ db.collection('holdings').onSnapshot(function(snap){
+  if(!snap.metadata.fromCache){clearTimeout(timer)}
+  HOLD=snap.docs.map(function(d){var x=d.data()||{};return {id:d.id,name:String(x.name||''),account:String(x.account||'일반'),group:GROUPS.indexOf(x.group)>=0?x.group:'현금',value:Number(x.value)||0,cost:Number(x.cost)||0}});
+  st.textContent=HOLD.length?'보유 '+HOLD.length+'개 · 평가금액은 직접 입력한 값이에요':'아직 등록한 자산이 없어요. 아래에서 추가하세요.';
+  renderMine();
+ },function(e){clearTimeout(timer);st.textContent='자산을 불러오지 못했어요 ('+e.code+')'});
+})();
+</script>
+</body>
+</html>
